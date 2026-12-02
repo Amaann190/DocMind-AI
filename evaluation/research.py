@@ -36,6 +36,7 @@ K = 10
 CUTOFF = 0.3
 FLOORS = (0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70)
 DEFAULT_FLOOR = 0.50
+SCIDOCS_CALIBRATION_SEED = 20261125
 
 
 @contextmanager
@@ -187,7 +188,7 @@ def score(rows, qrels, offtopic_rows, calib_rows, calib_qrels, names, k):
 def calibration_split(dataset, split):
     """Query split used to calibrate the floor and the convex alpha for an evaluation split.
 
-    Never the evaluation split itself. None means no other split exists (ArguAna): the caller
+    Never the evaluation split itself. None means no other split exists (ArguAna and SciDocs): the caller
     then carves a calibration sample out of the evaluation queries and removes it from them.
     """
     if dataset == "scifact":
@@ -264,11 +265,23 @@ def sweep(args):
         raise SystemExit("--nomic-prefixes only applies to nomic-embed-text")
     if args.dataset != "labelled" and args.split not in beir.available_splits(args.dataset):
         raise SystemExit(f"{args.dataset} has no {args.split!r} split")
+    if args.refill and not args.round4_scores:
+        raise SystemExit("--refill requires --round4-scores")
+    if args.round4_scores:
+        from evaluation import round4
+        if args.dataset not in {"scifact", "nfcorpus", "scidocs"} or args.keyword_min_terms != 1:
+            raise SystemExit("--round4-scores uses the standard DocMind configurations on SciFact, NFCorpus or SciDocs")
+        if args.plain and args.dataset != "scidocs":
+            raise SystemExit("--plain with --round4-scores is supported on SciDocs")
+        if args.out == "output/research":
+            args.out = "paper/results/round4"
     offtopic = beir.sample(beir.load_split(beir.ensure_beir("fiqa"), "test")[0], args.offtopic)
     plain_info, calib_name = None, None
     with live_state(args.endpoint, args.model) as st:
         tmpdir = None
         try:
+            if args.round4_scores:
+                round4.limit_embedding_threads(st.session_state["embedding_model"])
             if args.nomic_prefixes:
                 st.session_state["embedding_model"] = retrieval_ext.prefixed_embedding(st.session_state["embedding_model"])
             if args.dataset == "labelled":
@@ -292,7 +305,10 @@ def sweep(args):
                     calib_all, calib_qrels = beir.load_split(folder, calib_name)
                     calib = beir.sample(calib_all, args.calib)
                 else:
-                    calib = beir.sample(test, args.calib)
+                    if args.dataset == "scidocs":
+                        calib = beir.sample(test, args.calib, seed=SCIDOCS_CALIBRATION_SEED)
+                    else:
+                        calib = beir.sample(test, args.calib)
                     calib_qrels = {qid: qrels[qid] for qid in calib}
                     test = {qid: text for qid, text in test.items() if qid not in calib}
                     qrels = {qid: qrels[qid] for qid in test}
@@ -307,8 +323,11 @@ def sweep(args):
             print(f"  indexed in {index_seconds:.0f}s", flush=True)
             cache_query_embeddings(index)
             exclude_self = args.dataset == "arguana"
-            rows = run_queries(index, {"test": test, "offtopic": offtopic, "calib": calib}, k, strip,
-                               args.keyword_min_terms, exclude_self)
+            query_sets = {"test": test, "offtopic": offtopic, "calib": calib}
+            if args.round4_scores:
+                rows = round4.run_queries(index, query_sets, qrels, k, args.refill)
+            else:
+                rows = run_queries(index, query_sets, k, strip, args.keyword_min_terms, exclude_self)
             if args.plain:
                 if args.dataset == "labelled":
                     raise SystemExit("--plain needs a BEIR dataset")
@@ -316,7 +335,7 @@ def sweep(args):
         finally:
             if tmpdir:
                 shutil.rmtree(tmpdir, ignore_errors=True)
-    names = list(next(iter(rows["test"].values())).keys() - {"query"})
+    names = list(next(iter(rows["test"].values())).keys() - {"query", "scores", "near_topic"})
     names.sort(key=config_order)
     summary = score(rows["test"], qrels, rows["offtopic"], rows["calib"], calib_qrels, names, k)
     if args.dataset == "labelled":
@@ -331,8 +350,15 @@ def sweep(args):
                "generated": time.strftime("%Y-%m-%d %H:%M"), "split": args.split, "calibration_split": calib_name,
                "keyword_min_terms": args.keyword_min_terms, "nomic_prefixes": args.nomic_prefixes,
                "excluded_self_ids": args.dataset == "arguana", "plain": plain_info}
-    write(args.out, sweep_output_name(args.dataset, args.model, args.split, args.plain, args.keyword_min_terms,
-                                      args.nomic_prefixes), payload)
+    if args.dataset == "scidocs":
+        payload["calibration_seed"] = SCIDOCS_CALIBRATION_SEED
+    output_name = sweep_output_name(args.dataset, args.model, args.split, args.plain, args.keyword_min_terms,
+                                   args.nomic_prefixes)
+    if args.round4_scores:
+        payload["round4"] = {"near_topic_dense_depth": round4.NEAR_DEPTH, "refill": args.refill}
+        suffix = "-round4-refill" if args.refill else "-round4"
+        output_name = output_name.removesuffix(".json") + suffix + ".json"
+    write(args.out, output_name, payload)
     for name in names:
         s = summary["configurations"][name]
         print(f"  {name:20s} nDCG@10 {s['ndcg@10']:.3f}  hit@{k} {s[f'hit@{k}']:.0%}  recall@{k} {s[f'true_recall@{k}']:.0%}  "
@@ -558,7 +584,7 @@ def main(argv=None):
         p.add_argument("--model", default="nomic-embed-text:latest", help="Embedding model")
         p.add_argument("--out", default="output/research")
     p = sub.choices["sweep"]
-    p.add_argument("--dataset", choices=["scifact", "nfcorpus", "arguana", "labelled"], default="scifact")
+    p.add_argument("--dataset", choices=["scifact", "nfcorpus", "arguana", "scidocs", "labelled"], default="scifact")
     p.add_argument("--split", choices=["train", "dev", "test"], default="test", help="Query split to evaluate")
     p.add_argument("--plain", action="store_true",
                    help="Add plain baselines: bm25_plain, dense_plain, rrf_plain, convex, rerank")
@@ -570,6 +596,10 @@ def main(argv=None):
     p.add_argument("--offtopic", type=int, default=300, help="FiQA questions used as off-topic queries")
     p.add_argument("--calib", type=int, default=100, help="Held-out queries used to calibrate the floor")
     p.add_argument("--max-queries", type=int, default=0, help="Evaluate only a seeded sample of this many queries (smoke tests)")
+    p.add_argument("--round4-scores", action="store_true",
+                   help="Capture ungated chunk scores, ungated RRF and leave-relevant-out gate signals")
+    p.add_argument("--refill", action="store_true",
+                   help="With --round4-scores, continue each ranked list to ten distinct documents")
     p = sub.choices["answers"]
     p.add_argument("--chat-model", required=True)
     p.add_argument("--retrieval", choices=["full", "no_floor", "vector_only"], default="full")

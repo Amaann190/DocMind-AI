@@ -1,0 +1,2708 @@
+{
+  "queries": {
+    "evaluation": 900,
+    "calibration": 100,
+    "fiqa": 300
+  },
+  "bootstrap": "10,000 paired percentile resamples with thresholds fixed, seed 20261125.",
+  "matching": "Highest max-sim cutoff retaining at least as many evaluation queries. Ties are retained.",
+  "near_topic": "Remove all positively judged chunks from the top 200 dense and all BM25 candidates. Remaining documents may still be relevant.",
+  "runs": [
+    {
+      "extra": {
+        "table": {
+          "vector_only": {
+            "ndcg": 0.20055609932319302,
+            "hits": 534,
+            "depth": 9.341111111111111
+          },
+          "bm25_only": {
+            "ndcg": 0.12133348029104078,
+            "hits": 344,
+            "depth": 8.113333333333333
+          },
+          "hybrid_no_floor": {
+            "ndcg": 0.19718467128404354,
+            "hits": 533,
+            "depth": 9.412222222222223
+          },
+          "floor_0.40": {
+            "ndcg": 0.1964572676856304,
+            "hits": 527,
+            "depth": 9.351111111111111
+          },
+          "bm25_plain": {
+            "ndcg": 0.15372235410469032,
+            "hits": 434,
+            "depth": 9.99
+          },
+          "dense_plain": {
+            "ndcg": 0.20447547894816037,
+            "hits": 541,
+            "depth": 10.0
+          },
+          "rrf_plain": {
+            "ndcg": 0.1943987758114915,
+            "hits": 533,
+            "depth": 10.0
+          },
+          "convex": {
+            "ndcg": 0.20805025194253776,
+            "hits": 550,
+            "depth": 10.0
+          },
+          "rerank": {
+            "ndcg": 0.1740263662808694,
+            "hits": 480,
+            "depth": 10.0
+          },
+          "refill_vector_only": {
+            "ndcg": 0.20447547894816037,
+            "hits": 541,
+            "depth": 9.998888888888889
+          },
+          "refill_hybrid_no_floor": {
+            "ndcg": 0.20193468873369744,
+            "hits": 549,
+            "depth": 9.998888888888889
+          },
+          "refill_floor_0.40": {
+            "ndcg": 0.20110286160579563,
+            "hits": 542,
+            "depth": 9.92
+          }
+        },
+        "best_plain": "convex",
+        "fiqa_rejected": {
+          "hybrid_no_floor": 14,
+          "floor_0.35": 53,
+          "floor_0.40": 85,
+          "floor_0.45": 103,
+          "floor_0.50": 111,
+          "floor_0.55": 112,
+          "floor_0.60": 112,
+          "floor_0.65": 112,
+          "floor_0.70": 112
+        },
+        "fiqa_ceiling": "floor_0.55",
+        "bm25_fiqa_rejected": 112,
+        "shares": {
+          "hit98": [
+            "0.00%",
+            "0.00%",
+            "76.48%",
+            "23.40%",
+            "0.02%",
+            "0.10%",
+            "0.00%",
+            "0.00%",
+            "0.00%"
+          ],
+          "quality_bounded": [
+            "0.00%",
+            "0.00%",
+            "76.48%",
+            "23.44%",
+            "0.02%",
+            "0.06%",
+            "0.00%",
+            "0.00%",
+            "0.00%"
+          ]
+        },
+        "seconds": {
+          "index": 2456.0,
+          "test_queries": 370.8,
+          "fiqa_queries": 168.5,
+          "calib_queries": 101.5,
+          "plain_candidates": 1863.3,
+          "plain_rerank": 14050.2
+        },
+        "disjoint": true
+      },
+      "calibrated_gate_eval_hits": [
+        533,
+        505
+      ],
+      "matched_eval_hits": {
+        "hybrid_no_floor": [
+          533,
+          533
+        ],
+        "floor_0.35": [
+          532,
+          533
+        ],
+        "floor_0.40": [
+          527,
+          532
+        ],
+        "floor_0.45": [
+          524,
+          532
+        ],
+        "floor_0.50": [
+          516,
+          530
+        ],
+        "floor_0.55": [
+          488,
+          523
+        ],
+        "floor_0.60": [
+          446,
+          518
+        ],
+        "floor_0.65": [
+          409,
+          512
+        ],
+        "floor_0.70": [
+          394,
+          507
+        ]
+      },
+      "calibrated_threshold": 0.5130625694067767,
+      "calibrated_gate_calib_hits": 58,
+      "embedding": "all-minilm:latest",
+      "seconds": 19400.2,
+      "index_seconds": 2455.9,
+      "convex_alpha": 0.8,
+      "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "docmind_ndcg": {
+        "bm25_only": 0.12133348029104078,
+        "hybrid_no_floor": 0.19718467128404354,
+        "vector_only": 0.20055609932319307,
+        "floor_0.35": 0.19699291605967034,
+        "floor_0.40": 0.1964572676856304,
+        "floor_0.45": 0.19431660365456443,
+        "floor_0.50": 0.19011723817756923,
+        "floor_0.55": 0.1785077913063435,
+        "floor_0.60": 0.16367484228212564,
+        "floor_0.65": 0.14838565871646994,
+        "floor_0.70": 0.14169427759324404,
+        "refill_bm25_only": 0.12247941474011659,
+        "refill_floor_0.35": 0.20174744251964818,
+        "refill_floor_0.40": 0.20110286160579563,
+        "refill_floor_0.45": 0.19893872182538458,
+        "refill_floor_0.50": 0.19367711156822923,
+        "refill_floor_0.55": 0.18104666418975204,
+        "refill_floor_0.60": 0.1657815633188823,
+        "refill_floor_0.65": 0.1495106332046467,
+        "refill_floor_0.70": 0.14260138700179562,
+        "refill_hybrid_no_floor": 0.20193468873369744,
+        "refill_vector_only": 0.20447547894816037,
+        "rrf_ungated": 0.1970536166851522
+      },
+      "plain_ndcg": {
+        "bm25_plain": 0.15372235410469035,
+        "dense_plain": 0.20447547894816037,
+        "rrf_plain": 0.19439877581149154,
+        "convex": 0.20805025194253776,
+        "rerank": 0.17402636628086937
+      },
+      "hybrid_minus_dense": {
+        "mean": -0.0033714280391494993,
+        "ci95": [
+          -0.010829784628896924,
+          0.003999991077022818
+        ]
+      },
+      "refill_hybrid_minus_dense": {
+        "mean": -0.0025407902144629,
+        "ci95": [
+          -0.009937946701098713,
+          0.004930913725283968
+        ]
+      },
+      "selected": {
+        "hit98": "floor_0.40",
+        "quality_bounded": "floor_0.40",
+        "default": "floor_0.50"
+      },
+      "operating_points": {
+        "hybrid_no_floor": {
+          "calibration_hits": 59,
+          "calibration_ndcg_delta": 0.0,
+          "calibration_empty": 0,
+          "calibration_newly_empty": 0,
+          "evaluation_hits": 533,
+          "evaluation_empty": 0,
+          "evaluation_newly_empty": 0,
+          "evaluation_ndcg": 0.19718467128404354,
+          "evaluation_ndcg_delta": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "matched": {
+            "floor": null,
+            "threshold": 0.37570446906251387,
+            "retained": [
+              900,
+              900
+            ],
+            "ndcg": {
+              "docmind": {
+                "mean": 0.19718467128404354,
+                "ci95": [
+                  0.1830210373552304,
+                  0.21158934122535988
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.1970536166851522,
+                "ci95": [
+                  0.18284494094773973,
+                  0.21143716719923564
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": -0.00013105459889136022,
+                "ci95": [
+                  -0.00038099045596856916,
+                  0.0
+                ]
+              }
+            },
+            "fiqa_rejection": {
+              "docmind": {
+                "mean": 0.04666666666666667,
+                "ci95": [
+                  0.023333333333333334,
+                  0.07
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.5233333333333333,
+                "ci95": [
+                  0.4666666666666667,
+                  0.58
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.4766666666666667,
+                "ci95": [
+                  0.42,
+                  0.5333333333333333
+                ]
+              }
+            },
+            "near_topic_rejection": {
+              "docmind": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.0011111111111111111,
+                "ci95": [
+                  0.0,
+                  0.0033333333333333335
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.0011111111111111111,
+                "ci95": [
+                  0.0,
+                  0.0033333333333333335
+                ]
+              }
+            },
+            "fiqa_rejected_counts": [
+              14,
+              157
+            ],
+            "near_topic_rejected_counts": [
+              0,
+              1
+            ]
+          }
+        },
+        "floor_0.35": {
+          "calibration_hits": 59,
+          "calibration_ndcg_delta": 4.8957372443521606e-05,
+          "calibration_empty": 0,
+          "calibration_newly_empty": 0,
+          "evaluation_hits": 532,
+          "evaluation_empty": 0,
+          "evaluation_newly_empty": 0,
+          "evaluation_ndcg": 0.19699291605967034,
+          "evaluation_ndcg_delta": {
+            "mean": -0.0001917552243732214,
+            "ci95": [
+              -0.0007308980633913575,
+              0.000345162992312633
+            ]
+          },
+          "matched": {
+            "floor": 0.35,
+            "threshold": 0.37570446906251387,
+            "retained": [
+              900,
+              900
+            ],
+            "ndcg": {
+              "docmind": {
+                "mean": 0.19699291605967034,
+                "ci95": [
+                  0.18282237715155805,
+                  0.21147111562579615
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.1970536166851522,
+                "ci95": [
+                  0.18284494094773973,
+                  0.21143716719923564
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 6.070062548186116e-05,
+                "ci95": [
+                  -0.0003965502267010032,
+                  0.0005312855531922172
+                ]
+              }
+            },
+            "fiqa_rejection": {
+              "docmind": {
+                "mean": 0.17666666666666667,
+                "ci95": [
+                  0.13333333333333333,
+                  0.22
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.5233333333333333,
+                "ci95": [
+                  0.4666666666666667,
+                  0.58
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.3466666666666667,
+                "ci95": [
+                  0.29333333333333333,
+                  0.4
+                ]
+              }
+            },
+            "near_topic_rejection": {
+              "docmind": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.0011111111111111111,
+                "ci95": [
+                  0.0,
+                  0.0033333333333333335
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.0011111111111111111,
+                "ci95": [
+                  0.0,
+                  0.0033333333333333335
+                ]
+              }
+            },
+            "fiqa_rejected_counts": [
+              53,
+              157
+            ],
+            "near_topic_rejected_counts": [
+              0,
+              1
+            ]
+          }
+        },
+        "floor_0.40": {
+          "calibration_hits": 59,
+          "calibration_ndcg_delta": 0.0012714696822078717,
+          "calibration_empty": 0,
+          "calibration_newly_empty": 0,
+          "evaluation_hits": 527,
+          "evaluation_empty": 2,
+          "evaluation_newly_empty": 2,
+          "evaluation_ndcg": 0.1964572676856304,
+          "evaluation_ndcg_delta": {
+            "mean": -0.0007274035984131544,
+            "ci95": [
+              -0.0021977260136259867,
+              0.0005948956103643553
+            ]
+          },
+          "matched": {
+            "floor": 0.4,
+            "threshold": 0.38296584110028703,
+            "retained": [
+              898,
+              898
+            ],
+            "ndcg": {
+              "docmind": {
+                "mean": 0.1964572676856304,
+                "ci95": [
+                  0.18234693565565419,
+                  0.21099283988024925
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.19667677201262596,
+                "ci95": [
+                  0.18259026688214605,
+                  0.21112209129630266
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.00021950432699555396,
+                "ci95": [
+                  -0.0012928913087155063,
+                  0.001708458119068939
+                ]
+              }
+            },
+            "fiqa_rejection": {
+              "docmind": {
+                "mean": 0.2833333333333333,
+                "ci95": [
+                  0.23333333333333334,
+                  0.33666666666666667
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.5933333333333334,
+                "ci95": [
+                  0.5366666666666666,
+                  0.65
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.31,
+                "ci95": [
+                  0.25333333333333335,
+                  0.36666666666666664
+                ]
+              }
+            },
+            "near_topic_rejection": {
+              "docmind": {
+                "mean": 0.0022222222222222222,
+                "ci95": [
+                  0.0,
+                  0.005555555555555556
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.0033333333333333335,
+                "ci95": [
+                  0.0,
+                  0.0077777777777777776
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.0011111111111111111,
+                "ci95": [
+                  -0.0033333333333333335,
+                  0.005555555555555556
+                ]
+              }
+            },
+            "fiqa_rejected_counts": [
+              85,
+              178
+            ],
+            "near_topic_rejected_counts": [
+              2,
+              3
+            ]
+          }
+        },
+        "floor_0.45": {
+          "calibration_hits": 56,
+          "calibration_ndcg_delta": 0.00034646101057043635,
+          "calibration_empty": 0,
+          "calibration_newly_empty": 0,
+          "evaluation_hits": 524,
+          "evaluation_empty": 4,
+          "evaluation_newly_empty": 4,
+          "evaluation_ndcg": 0.19431660365456443,
+          "evaluation_ndcg_delta": {
+            "mean": -0.0028680676294791456,
+            "ci95": [
+              -0.00530856425527326,
+              -0.0006117915305038885
+            ]
+          },
+          "matched": {
+            "floor": 0.45,
+            "threshold": 0.39457795053314604,
+            "retained": [
+              896,
+              896
+            ],
+            "ndcg": {
+              "docmind": {
+                "mean": 0.19431660365456443,
+                "ci95": [
+                  0.18029571164907468,
+                  0.20867559165266325
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.19667677201262596,
+                "ci95": [
+                  0.18259026688214605,
+                  0.21112209129630266
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.0023601683580615454,
+                "ci95": [
+                  1.0380066818565252e-05,
+                  0.004844504425129679
+                ]
+              }
+            },
+            "fiqa_rejection": {
+              "docmind": {
+                "mean": 0.3433333333333333,
+                "ci95": [
+                  0.29,
+                  0.39666666666666667
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.64,
+                "ci95": [
+                  0.5866666666666667,
+                  0.6933333333333334
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.2966666666666667,
+                "ci95": [
+                  0.23,
+                  0.36333333333333334
+                ]
+              }
+            },
+            "near_topic_rejection": {
+              "docmind": {
+                "mean": 0.005555555555555556,
+                "ci95": [
+                  0.0011111111111111111,
+                  0.011111111111111112
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.005555555555555556,
+                "ci95": [
+                  0.0011111111111111111,
+                  0.011111111111111112
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.0,
+                "ci95": [
+                  -0.005555555555555556,
+                  0.006666666666666667
+                ]
+              }
+            },
+            "fiqa_rejected_counts": [
+              103,
+              192
+            ],
+            "near_topic_rejected_counts": [
+              5,
+              5
+            ]
+          }
+        },
+        "floor_0.50": {
+          "calibration_hits": 49,
+          "calibration_ndcg_delta": -0.020168452676631525,
+          "calibration_empty": 0,
+          "calibration_newly_empty": 0,
+          "evaluation_hits": 516,
+          "evaluation_empty": 9,
+          "evaluation_newly_empty": 9,
+          "evaluation_ndcg": 0.19011723817756926,
+          "evaluation_ndcg_delta": {
+            "mean": -0.007067433106474324,
+            "ci95": [
+              -0.010573618930124474,
+              -0.0036556231280588866
+            ]
+          },
+          "matched": {
+            "floor": 0.5,
+            "threshold": 0.43373107774148123,
+            "retained": [
+              891,
+              891
+            ],
+            "ndcg": {
+              "docmind": {
+                "mean": 0.19011723817756926,
+                "ci95": [
+                  0.1761331118033073,
+                  0.20424449321450333
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.19635411489558563,
+                "ci95": [
+                  0.18223925564139534,
+                  0.21084542177654356
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.006236876718016388,
+                "ci95": [
+                  0.0027883115918029768,
+                  0.009754222469424898
+                ]
+              }
+            },
+            "fiqa_rejection": {
+              "docmind": {
+                "mean": 0.37,
+                "ci95": [
+                  0.31666666666666665,
+                  0.42333333333333334
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.8,
+                "ci95": [
+                  0.7533333333333333,
+                  0.8433333333333334
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.43,
+                "ci95": [
+                  0.36333333333333334,
+                  0.49666666666666665
+                ]
+              }
+            },
+            "near_topic_rejection": {
+              "docmind": {
+                "mean": 0.014444444444444444,
+                "ci95": [
+                  0.006666666666666667,
+                  0.022222222222222223
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.014444444444444444,
+                "ci95": [
+                  0.006666666666666667,
+                  0.022222222222222223
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.0,
+                "ci95": [
+                  -0.01,
+                  0.008888888888888889
+                ]
+              }
+            },
+            "fiqa_rejected_counts": [
+              111,
+              240
+            ],
+            "near_topic_rejected_counts": [
+              13,
+              13
+            ]
+          }
+        },
+        "floor_0.55": {
+          "calibration_hits": 48,
+          "calibration_ndcg_delta": -0.026286318986704478,
+          "calibration_empty": 0,
+          "calibration_newly_empty": 0,
+          "evaluation_hits": 488,
+          "evaluation_empty": 24,
+          "evaluation_newly_empty": 24,
+          "evaluation_ndcg": 0.1785077913063435,
+          "evaluation_ndcg_delta": {
+            "mean": -0.018676879977700053,
+            "ci95": [
+              -0.024219390716822345,
+              -0.013332126763856878
+            ]
+          },
+          "matched": {
+            "floor": 0.55,
+            "threshold": 0.47565587242077517,
+            "retained": [
+              876,
+              876
+            ],
+            "ndcg": {
+              "docmind": {
+                "mean": 0.1785077913063435,
+                "ci95": [
+                  0.16487664090998322,
+                  0.1924292521457962
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.19329646737751843,
+                "ci95": [
+                  0.17917394281547094,
+                  0.20762746697479068
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.014788676071174942,
+                "ci95": [
+                  0.00936734483114052,
+                  0.020359926196298436
+                ]
+              }
+            },
+            "fiqa_rejection": {
+              "docmind": {
+                "mean": 0.37333333333333335,
+                "ci95": [
+                  0.32,
+                  0.4266666666666667
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.9166666666666666,
+                "ci95": [
+                  0.8833333333333333,
+                  0.9466666666666667
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.5433333333333333,
+                "ci95": [
+                  0.48333333333333334,
+                  0.6033333333333334
+                ]
+              }
+            },
+            "near_topic_rejection": {
+              "docmind": {
+                "mean": 0.034444444444444444,
+                "ci95": [
+                  0.023333333333333334,
+                  0.04666666666666667
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.034444444444444444,
+                "ci95": [
+                  0.022222222222222223,
+                  0.04666666666666667
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.0,
+                "ci95": [
+                  -0.014444444444444444,
+                  0.014444444444444444
+                ]
+              }
+            },
+            "fiqa_rejected_counts": [
+              112,
+              275
+            ],
+            "near_topic_rejected_counts": [
+              31,
+              31
+            ]
+          }
+        },
+        "floor_0.60": {
+          "calibration_hits": 44,
+          "calibration_ndcg_delta": -0.042501445053843546,
+          "calibration_empty": 1,
+          "calibration_newly_empty": 1,
+          "evaluation_hits": 446,
+          "evaluation_empty": 40,
+          "evaluation_newly_empty": 40,
+          "evaluation_ndcg": 0.16367484228212562,
+          "evaluation_ndcg_delta": {
+            "mean": -0.03350982900191793,
+            "ci95": [
+              -0.04098049902291314,
+              -0.02620281974561159
+            ]
+          },
+          "matched": {
+            "floor": 0.6,
+            "threshold": 0.49200528452849773,
+            "retained": [
+              860,
+              860
+            ],
+            "ndcg": {
+              "docmind": {
+                "mean": 0.16367484228212562,
+                "ci95": [
+                  0.1502845470495465,
+                  0.17747890441281247
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.19153484227305806,
+                "ci95": [
+                  0.17737602455237428,
+                  0.2058192504244294
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.027859999990932423,
+                "ci95": [
+                  0.020261614450461537,
+                  0.035474793326281326
+                ]
+              }
+            },
+            "fiqa_rejection": {
+              "docmind": {
+                "mean": 0.37333333333333335,
+                "ci95": [
+                  0.32,
+                  0.4266666666666667
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.93,
+                "ci95": [
+                  0.9,
+                  0.9566666666666667
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.5566666666666666,
+                "ci95": [
+                  0.49666666666666665,
+                  0.6166666666666667
+                ]
+              }
+            },
+            "near_topic_rejection": {
+              "docmind": {
+                "mean": 0.05333333333333334,
+                "ci95": [
+                  0.03888888888888889,
+                  0.06888888888888889
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.056666666666666664,
+                "ci95": [
+                  0.04111111111111111,
+                  0.07222222222222222
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.0033333333333333335,
+                "ci95": [
+                  -0.015555555555555555,
+                  0.022222222222222223
+                ]
+              }
+            },
+            "fiqa_rejected_counts": [
+              112,
+              279
+            ],
+            "near_topic_rejected_counts": [
+              48,
+              51
+            ]
+          }
+        },
+        "floor_0.65": {
+          "calibration_hits": 38,
+          "calibration_ndcg_delta": -0.05527963165830793,
+          "calibration_empty": 3,
+          "calibration_newly_empty": 3,
+          "evaluation_hits": 409,
+          "evaluation_empty": 48,
+          "evaluation_newly_empty": 48,
+          "evaluation_ndcg": 0.14838565871646994,
+          "evaluation_ndcg_delta": {
+            "mean": -0.04879901256757363,
+            "ci95": [
+              -0.05721318992568047,
+              -0.040663391801079404
+            ]
+          },
+          "matched": {
+            "floor": 0.65,
+            "threshold": 0.5038743216526451,
+            "retained": [
+              852,
+              852
+            ],
+            "ndcg": {
+              "docmind": {
+                "mean": 0.14838565871646994,
+                "ci95": [
+                  0.1356650159161681,
+                  0.16138133930892742
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.19004372918094561,
+                "ci95": [
+                  0.17597963208632278,
+                  0.20441492480233028
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.04165807046447567,
+                "ci95": [
+                  0.033171560422376734,
+                  0.05039579119597312
+                ]
+              }
+            },
+            "fiqa_rejection": {
+              "docmind": {
+                "mean": 0.37333333333333335,
+                "ci95": [
+                  0.32,
+                  0.4266666666666667
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.9533333333333334,
+                "ci95": [
+                  0.9266666666666666,
+                  0.9766666666666667
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.58,
+                "ci95": [
+                  0.5233333333333333,
+                  0.6366666666666667
+                ]
+              }
+            },
+            "near_topic_rejection": {
+              "docmind": {
+                "mean": 0.06222222222222222,
+                "ci95": [
+                  0.04666666666666667,
+                  0.07888888888888888
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.06666666666666667,
+                "ci95": [
+                  0.051111111111111114,
+                  0.08333333333333333
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.0044444444444444444,
+                "ci95": [
+                  -0.015555555555555555,
+                  0.024444444444444446
+                ]
+              }
+            },
+            "fiqa_rejected_counts": [
+              112,
+              286
+            ],
+            "near_topic_rejected_counts": [
+              56,
+              60
+            ]
+          }
+        },
+        "floor_0.70": {
+          "calibration_hits": 38,
+          "calibration_ndcg_delta": -0.06030434286798729,
+          "calibration_empty": 4,
+          "calibration_newly_empty": 4,
+          "evaluation_hits": 394,
+          "evaluation_empty": 55,
+          "evaluation_newly_empty": 55,
+          "evaluation_ndcg": 0.14169427759324407,
+          "evaluation_ndcg_delta": {
+            "mean": -0.0554903936907995,
+            "ci95": [
+              -0.06455274691334274,
+              -0.04658817897878064
+            ]
+          },
+          "matched": {
+            "floor": 0.7,
+            "threshold": 0.5118725136976569,
+            "retained": [
+              845,
+              845
+            ],
+            "ndcg": {
+              "docmind": {
+                "mean": 0.14169427759324407,
+                "ci95": [
+                  0.12912220763906665,
+                  0.1544636414936279
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.18864499944024835,
+                "ci95": [
+                  0.1744401786994842,
+                  0.2030497102965474
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.04695072184700429,
+                "ci95": [
+                  0.03769399695128848,
+                  0.05630298232224613
+                ]
+              }
+            },
+            "fiqa_rejection": {
+              "docmind": {
+                "mean": 0.37333333333333335,
+                "ci95": [
+                  0.32,
+                  0.4266666666666667
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.9533333333333334,
+                "ci95": [
+                  0.9266666666666666,
+                  0.9766666666666667
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.58,
+                "ci95": [
+                  0.5233333333333333,
+                  0.6366666666666667
+                ]
+              }
+            },
+            "near_topic_rejection": {
+              "docmind": {
+                "mean": 0.07111111111111111,
+                "ci95": [
+                  0.05444444444444444,
+                  0.08780555555555515
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.07666666666666666,
+                "ci95": [
+                  0.058888888888888886,
+                  0.09444444444444444
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.005555555555555556,
+                "ci95": [
+                  -0.015555555555555555,
+                  0.027777777777777776
+                ]
+              }
+            },
+            "fiqa_rejected_counts": [
+              112,
+              286
+            ],
+            "near_topic_rejected_counts": [
+              64,
+              69
+            ]
+          }
+        }
+      },
+      "max_similarity_calibrated_on_ungated_rrf": {
+        "calibration_hits": 58,
+        "reference_hits": 59,
+        "comparison": {
+          "floor": 0.4,
+          "threshold": 0.5130625694067767,
+          "retained": [
+            898,
+            841
+          ],
+          "ndcg": {
+            "docmind": {
+              "mean": 0.1964572676856304,
+              "ci95": [
+                0.18234693565565419,
+                0.21099283988024925
+              ]
+            },
+            "max_similarity": {
+              "mean": 0.18783439915661979,
+              "ci95": [
+                0.1736162140036704,
+                0.20221616610234439
+              ]
+            },
+            "max_minus_docmind": {
+              "mean": -0.008622868529010634,
+              "ci95": [
+                -0.01304060400521892,
+                -0.004743152337391561
+              ]
+            }
+          },
+          "fiqa_rejection": {
+            "docmind": {
+              "mean": 0.2833333333333333,
+              "ci95": [
+                0.23333333333333334,
+                0.33666666666666667
+              ]
+            },
+            "max_similarity": {
+              "mean": 0.9533333333333334,
+              "ci95": [
+                0.9266666666666666,
+                0.9766666666666667
+              ]
+            },
+            "max_minus_docmind": {
+              "mean": 0.67,
+              "ci95": [
+                0.6166666666666667,
+                0.7233333333333334
+              ]
+            }
+          },
+          "near_topic_rejection": {
+            "docmind": {
+              "mean": 0.0022222222222222222,
+              "ci95": [
+                0.0,
+                0.005555555555555556
+              ]
+            },
+            "max_similarity": {
+              "mean": 0.08222222222222222,
+              "ci95": [
+                0.06444444444444444,
+                0.10002777777777738
+              ]
+            },
+            "max_minus_docmind": {
+              "mean": 0.08,
+              "ci95": [
+                0.06222222222222222,
+                0.09777777777777778
+              ]
+            }
+          },
+          "fiqa_rejected_counts": [
+            85,
+            286
+          ],
+          "near_topic_rejected_counts": [
+            2,
+            74
+          ]
+        }
+      },
+      "qpp": {
+        "dense": {
+          "max": {
+            "auroc": 0.9856111111111111,
+            "matched": {
+              "floor_0.40": {
+                "threshold": 0.38296584110028703,
+                "retained": 898,
+                "fiqa_rejected": 178
+              },
+              "floor_0.50": {
+                "threshold": 0.43373107774148123,
+                "retained": 891,
+                "fiqa_rejected": 240
+              }
+            }
+          },
+          "gap": {
+            "auroc": 0.5519,
+            "matched": {
+              "floor_0.40": {
+                "threshold": 0.00020977539018096625,
+                "retained": 898,
+                "fiqa_rejected": 1
+              },
+              "floor_0.50": {
+                "threshold": 0.0005851579230083948,
+                "retained": 891,
+                "fiqa_rejected": 5
+              }
+            }
+          },
+          "nqc": {
+            "auroc": 0.3100074074074074,
+            "matched": {
+              "floor_0.40": {
+                "threshold": 0.01575935606730545,
+                "retained": 898,
+                "fiqa_rejected": 0
+              },
+              "floor_0.50": {
+                "threshold": 0.018795159549544825,
+                "retained": 891,
+                "fiqa_rejected": 1
+              }
+            }
+          },
+          "wig": {
+            "auroc": 0.9783148148148149,
+            "matched": {
+              "floor_0.40": {
+                "threshold": 0.3297731283190559,
+                "retained": 898,
+                "fiqa_rejected": 169
+              },
+              "floor_0.50": {
+                "threshold": 0.33752425501752015,
+                "retained": 891,
+                "fiqa_rejected": 186
+              }
+            }
+          }
+        },
+        "bm25": {
+          "max": {
+            "auroc": 0.5984037037037037,
+            "matched": {
+              "floor_0.40": {
+                "threshold": 20.479311284070086,
+                "retained": 898,
+                "fiqa_rejected": 6
+              },
+              "floor_0.50": {
+                "threshold": 23.949845140338034,
+                "retained": 891,
+                "fiqa_rejected": 13
+              }
+            }
+          },
+          "gap": {
+            "auroc": 0.5861055555555555,
+            "matched": {
+              "floor_0.40": {
+                "threshold": 0.00458372209048008,
+                "retained": 898,
+                "fiqa_rejected": 2
+              },
+              "floor_0.50": {
+                "threshold": 0.013875935205135193,
+                "retained": 891,
+                "fiqa_rejected": 3
+              }
+            }
+          },
+          "nqc": {
+            "auroc": 0.5502444444444444,
+            "matched": {
+              "floor_0.40": {
+                "threshold": 0.00742429227445469,
+                "retained": 898,
+                "fiqa_rejected": 0
+              },
+              "floor_0.50": {
+                "threshold": 0.014319043534583948,
+                "retained": 891,
+                "fiqa_rejected": 10
+              }
+            }
+          },
+          "wig": {
+            "auroc": 0.811737037037037,
+            "matched": {
+              "floor_0.40": {
+                "threshold": 9.644876341926707,
+                "retained": 898,
+                "fiqa_rejected": 10
+              },
+              "floor_0.50": {
+                "threshold": 10.523884618099176,
+                "retained": 891,
+                "fiqa_rejected": 20
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "extra": {
+        "table": {
+          "vector_only": {
+            "ndcg": 0.19330042240605186,
+            "hits": 521,
+            "depth": 9.37111111111111
+          },
+          "bm25_only": {
+            "ndcg": 0.12133348029104078,
+            "hits": 344,
+            "depth": 8.113333333333333
+          },
+          "hybrid_no_floor": {
+            "ndcg": 0.19024945883045177,
+            "hits": 520,
+            "depth": 9.444444444444445
+          },
+          "floor_0.65": {
+            "ndcg": 0.18694082650417576,
+            "hits": 512,
+            "depth": 9.313333333333333
+          },
+          "bm25_plain": {
+            "ndcg": 0.15372235410469032,
+            "hits": 434,
+            "depth": 9.99
+          },
+          "dense_plain": {
+            "ndcg": 0.19687987551132222,
+            "hits": 531,
+            "depth": 10.0
+          },
+          "rrf_plain": {
+            "ndcg": 0.19030937515630703,
+            "hits": 508,
+            "depth": 10.0
+          },
+          "convex": {
+            "ndcg": 0.2013555344221444,
+            "hits": 544,
+            "depth": 10.0
+          },
+          "rerank": {
+            "ndcg": 0.17343118784986766,
+            "hits": 483,
+            "depth": 10.0
+          },
+          "refill_vector_only": {
+            "ndcg": 0.19687987551132222,
+            "hits": 531,
+            "depth": 10.0
+          },
+          "refill_hybrid_no_floor": {
+            "ndcg": 0.1935064565963498,
+            "hits": 528,
+            "depth": 10.0
+          },
+          "refill_floor_0.65": {
+            "ndcg": 0.19041568934969905,
+            "hits": 521,
+            "depth": 9.837777777777777
+          }
+        },
+        "best_plain": "convex",
+        "fiqa_rejected": {
+          "hybrid_no_floor": 0,
+          "floor_0.35": 0,
+          "floor_0.40": 0,
+          "floor_0.45": 0,
+          "floor_0.50": 1,
+          "floor_0.55": 11,
+          "floor_0.60": 63,
+          "floor_0.65": 106,
+          "floor_0.70": 112
+        },
+        "fiqa_ceiling": "floor_0.70",
+        "bm25_fiqa_rejected": 112,
+        "shares": {
+          "hit98": [
+            "0.00%",
+            "0.00%",
+            "0.00%",
+            "0.00%",
+            "0.00%",
+            "0.00%",
+            "7.66%",
+            "91.24%",
+            "1.10%"
+          ],
+          "quality_bounded": [
+            "0.00%",
+            "0.00%",
+            "0.00%",
+            "0.00%",
+            "0.00%",
+            "0.00%",
+            "7.68%",
+            "91.68%",
+            "0.64%"
+          ]
+        },
+        "seconds": {
+          "index": 1391.0,
+          "test_queries": 579.5,
+          "fiqa_queries": 128.5,
+          "calib_queries": 44.6,
+          "plain_candidates": 2992.7,
+          "plain_rerank": 14901.5
+        },
+        "disjoint": true
+      },
+      "calibrated_gate_eval_hits": [
+        520,
+        487
+      ],
+      "matched_eval_hits": {
+        "hybrid_no_floor": [
+          520,
+          520
+        ],
+        "floor_0.35": [
+          520,
+          520
+        ],
+        "floor_0.40": [
+          520,
+          520
+        ],
+        "floor_0.45": [
+          520,
+          520
+        ],
+        "floor_0.50": [
+          520,
+          520
+        ],
+        "floor_0.55": [
+          520,
+          520
+        ],
+        "floor_0.60": [
+          520,
+          520
+        ],
+        "floor_0.65": [
+          512,
+          519
+        ],
+        "floor_0.70": [
+          481,
+          516
+        ]
+      },
+      "calibrated_threshold": 0.6902275150637059,
+      "calibrated_gate_calib_hits": 55,
+      "embedding": "nomic-embed-text:latest",
+      "seconds": 20295.2,
+      "index_seconds": 1391.4,
+      "convex_alpha": 0.7,
+      "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "docmind_ndcg": {
+        "bm25_only": 0.12133348029104078,
+        "hybrid_no_floor": 0.19024945883045177,
+        "vector_only": 0.19330042240605189,
+        "floor_0.35": 0.19024945883045177,
+        "floor_0.40": 0.19024945883045177,
+        "floor_0.45": 0.19024945883045177,
+        "floor_0.50": 0.19024945883045177,
+        "floor_0.55": 0.19024945883045177,
+        "floor_0.60": 0.1901557122092348,
+        "floor_0.65": 0.1869408265041757,
+        "floor_0.70": 0.174507300751831,
+        "refill_bm25_only": 0.12247941474011659,
+        "refill_floor_0.35": 0.1935064565963498,
+        "refill_floor_0.40": 0.1935064565963498,
+        "refill_floor_0.45": 0.1935064565963498,
+        "refill_floor_0.50": 0.1935064565963498,
+        "refill_floor_0.55": 0.1935064565963498,
+        "refill_floor_0.60": 0.19341270997513282,
+        "refill_floor_0.65": 0.19041568934969905,
+        "refill_floor_0.70": 0.17712065199722654,
+        "refill_hybrid_no_floor": 0.1935064565963498,
+        "refill_vector_only": 0.19687987551132222,
+        "rrf_ungated": 0.1902449498201278
+      },
+      "plain_ndcg": {
+        "bm25_plain": 0.15372235410469035,
+        "dense_plain": 0.19687987551132222,
+        "rrf_plain": 0.19030937515630703,
+        "convex": 0.2013555344221444,
+        "rerank": 0.17343118784986766
+      },
+      "hybrid_minus_dense": {
+        "mean": -0.0030509635756001143,
+        "ci95": [
+          -0.00992742969256865,
+          0.0036418581567400376
+        ]
+      },
+      "refill_hybrid_minus_dense": {
+        "mean": -0.0033734189149724108,
+        "ci95": [
+          -0.010156956264931934,
+          0.003251681117226891
+        ]
+      },
+      "selected": {
+        "hit98": "floor_0.65",
+        "quality_bounded": "floor_0.65",
+        "default": "floor_0.50"
+      },
+      "operating_points": {
+        "hybrid_no_floor": {
+          "calibration_hits": 56,
+          "calibration_ndcg_delta": 0.0,
+          "calibration_empty": 0,
+          "calibration_newly_empty": 0,
+          "evaluation_hits": 520,
+          "evaluation_empty": 0,
+          "evaluation_newly_empty": 0,
+          "evaluation_ndcg": 0.19024945883045177,
+          "evaluation_ndcg_delta": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "matched": {
+            "floor": null,
+            "threshold": 0.5611547390588744,
+            "retained": [
+              900,
+              900
+            ],
+            "ndcg": {
+              "docmind": {
+                "mean": 0.19024945883045177,
+                "ci95": [
+                  0.17621506775054885,
+                  0.2045874225139423
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.1902449498201278,
+                "ci95": [
+                  0.17621506775054885,
+                  0.20457400820822852
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": -4.509010323949421e-06,
+                "ci95": [
+                  -1.3527030971848265e-05,
+                  0.0
+                ]
+              }
+            },
+            "fiqa_rejection": {
+              "docmind": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.15,
+                "ci95": [
+                  0.11,
+                  0.19
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.15,
+                "ci95": [
+                  0.11,
+                  0.19
+                ]
+              }
+            },
+            "near_topic_rejection": {
+              "docmind": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "fiqa_rejected_counts": [
+              0,
+              45
+            ],
+            "near_topic_rejected_counts": [
+              0,
+              0
+            ]
+          }
+        },
+        "floor_0.35": {
+          "calibration_hits": 56,
+          "calibration_ndcg_delta": 0.0,
+          "calibration_empty": 0,
+          "calibration_newly_empty": 0,
+          "evaluation_hits": 520,
+          "evaluation_empty": 0,
+          "evaluation_newly_empty": 0,
+          "evaluation_ndcg": 0.19024945883045177,
+          "evaluation_ndcg_delta": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "matched": {
+            "floor": 0.35,
+            "threshold": 0.5611547390588744,
+            "retained": [
+              900,
+              900
+            ],
+            "ndcg": {
+              "docmind": {
+                "mean": 0.19024945883045177,
+                "ci95": [
+                  0.17621506775054885,
+                  0.2045874225139423
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.1902449498201278,
+                "ci95": [
+                  0.17621506775054885,
+                  0.20457400820822852
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": -4.509010323949421e-06,
+                "ci95": [
+                  -1.3527030971848265e-05,
+                  0.0
+                ]
+              }
+            },
+            "fiqa_rejection": {
+              "docmind": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.15,
+                "ci95": [
+                  0.11,
+                  0.19
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.15,
+                "ci95": [
+                  0.11,
+                  0.19
+                ]
+              }
+            },
+            "near_topic_rejection": {
+              "docmind": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "fiqa_rejected_counts": [
+              0,
+              45
+            ],
+            "near_topic_rejected_counts": [
+              0,
+              0
+            ]
+          }
+        },
+        "floor_0.40": {
+          "calibration_hits": 56,
+          "calibration_ndcg_delta": 0.0,
+          "calibration_empty": 0,
+          "calibration_newly_empty": 0,
+          "evaluation_hits": 520,
+          "evaluation_empty": 0,
+          "evaluation_newly_empty": 0,
+          "evaluation_ndcg": 0.19024945883045177,
+          "evaluation_ndcg_delta": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "matched": {
+            "floor": 0.4,
+            "threshold": 0.5611547390588744,
+            "retained": [
+              900,
+              900
+            ],
+            "ndcg": {
+              "docmind": {
+                "mean": 0.19024945883045177,
+                "ci95": [
+                  0.17621506775054885,
+                  0.2045874225139423
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.1902449498201278,
+                "ci95": [
+                  0.17621506775054885,
+                  0.20457400820822852
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": -4.509010323949421e-06,
+                "ci95": [
+                  -1.3527030971848265e-05,
+                  0.0
+                ]
+              }
+            },
+            "fiqa_rejection": {
+              "docmind": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.15,
+                "ci95": [
+                  0.11,
+                  0.19
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.15,
+                "ci95": [
+                  0.11,
+                  0.19
+                ]
+              }
+            },
+            "near_topic_rejection": {
+              "docmind": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "fiqa_rejected_counts": [
+              0,
+              45
+            ],
+            "near_topic_rejected_counts": [
+              0,
+              0
+            ]
+          }
+        },
+        "floor_0.45": {
+          "calibration_hits": 56,
+          "calibration_ndcg_delta": 0.0,
+          "calibration_empty": 0,
+          "calibration_newly_empty": 0,
+          "evaluation_hits": 520,
+          "evaluation_empty": 0,
+          "evaluation_newly_empty": 0,
+          "evaluation_ndcg": 0.19024945883045177,
+          "evaluation_ndcg_delta": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "matched": {
+            "floor": 0.45,
+            "threshold": 0.5611547390588744,
+            "retained": [
+              900,
+              900
+            ],
+            "ndcg": {
+              "docmind": {
+                "mean": 0.19024945883045177,
+                "ci95": [
+                  0.17621506775054885,
+                  0.2045874225139423
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.1902449498201278,
+                "ci95": [
+                  0.17621506775054885,
+                  0.20457400820822852
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": -4.509010323949421e-06,
+                "ci95": [
+                  -1.3527030971848265e-05,
+                  0.0
+                ]
+              }
+            },
+            "fiqa_rejection": {
+              "docmind": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.15,
+                "ci95": [
+                  0.11,
+                  0.19
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.15,
+                "ci95": [
+                  0.11,
+                  0.19
+                ]
+              }
+            },
+            "near_topic_rejection": {
+              "docmind": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "fiqa_rejected_counts": [
+              0,
+              45
+            ],
+            "near_topic_rejected_counts": [
+              0,
+              0
+            ]
+          }
+        },
+        "floor_0.50": {
+          "calibration_hits": 56,
+          "calibration_ndcg_delta": 0.0,
+          "calibration_empty": 0,
+          "calibration_newly_empty": 0,
+          "evaluation_hits": 520,
+          "evaluation_empty": 0,
+          "evaluation_newly_empty": 0,
+          "evaluation_ndcg": 0.19024945883045177,
+          "evaluation_ndcg_delta": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "matched": {
+            "floor": 0.5,
+            "threshold": 0.5611547390588744,
+            "retained": [
+              900,
+              900
+            ],
+            "ndcg": {
+              "docmind": {
+                "mean": 0.19024945883045177,
+                "ci95": [
+                  0.17621506775054885,
+                  0.2045874225139423
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.1902449498201278,
+                "ci95": [
+                  0.17621506775054885,
+                  0.20457400820822852
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": -4.509010323949421e-06,
+                "ci95": [
+                  -1.3527030971848265e-05,
+                  0.0
+                ]
+              }
+            },
+            "fiqa_rejection": {
+              "docmind": {
+                "mean": 0.0033333333333333335,
+                "ci95": [
+                  0.0,
+                  0.01
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.15,
+                "ci95": [
+                  0.11,
+                  0.19
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.14666666666666667,
+                "ci95": [
+                  0.10666666666666667,
+                  0.18666666666666668
+                ]
+              }
+            },
+            "near_topic_rejection": {
+              "docmind": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "fiqa_rejected_counts": [
+              1,
+              45
+            ],
+            "near_topic_rejected_counts": [
+              0,
+              0
+            ]
+          }
+        },
+        "floor_0.55": {
+          "calibration_hits": 56,
+          "calibration_ndcg_delta": 0.0,
+          "calibration_empty": 0,
+          "calibration_newly_empty": 0,
+          "evaluation_hits": 520,
+          "evaluation_empty": 0,
+          "evaluation_newly_empty": 0,
+          "evaluation_ndcg": 0.19024945883045177,
+          "evaluation_ndcg_delta": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "matched": {
+            "floor": 0.55,
+            "threshold": 0.5611547390588744,
+            "retained": [
+              900,
+              900
+            ],
+            "ndcg": {
+              "docmind": {
+                "mean": 0.19024945883045177,
+                "ci95": [
+                  0.17621506775054885,
+                  0.2045874225139423
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.1902449498201278,
+                "ci95": [
+                  0.17621506775054885,
+                  0.20457400820822852
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": -4.509010323949421e-06,
+                "ci95": [
+                  -1.3527030971848265e-05,
+                  0.0
+                ]
+              }
+            },
+            "fiqa_rejection": {
+              "docmind": {
+                "mean": 0.03666666666666667,
+                "ci95": [
+                  0.016666666666666666,
+                  0.06
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.15,
+                "ci95": [
+                  0.11,
+                  0.19
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.11333333333333333,
+                "ci95": [
+                  0.08,
+                  0.15
+                ]
+              }
+            },
+            "near_topic_rejection": {
+              "docmind": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "fiqa_rejected_counts": [
+              11,
+              45
+            ],
+            "near_topic_rejected_counts": [
+              0,
+              0
+            ]
+          }
+        },
+        "floor_0.60": {
+          "calibration_hits": 56,
+          "calibration_ndcg_delta": 0.0010699313236726376,
+          "calibration_empty": 0,
+          "calibration_newly_empty": 0,
+          "evaluation_hits": 520,
+          "evaluation_empty": 0,
+          "evaluation_newly_empty": 0,
+          "evaluation_ndcg": 0.1901557122092348,
+          "evaluation_ndcg_delta": {
+            "mean": -9.374662121697445e-05,
+            "ci95": [
+              -0.0003307841047521389,
+              4.954424110121554e-05
+            ]
+          },
+          "matched": {
+            "floor": 0.6,
+            "threshold": 0.5611547390588744,
+            "retained": [
+              900,
+              900
+            ],
+            "ndcg": {
+              "docmind": {
+                "mean": 0.1901557122092348,
+                "ci95": [
+                  0.17611302855482489,
+                  0.2045267345437337
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.1902449498201278,
+                "ci95": [
+                  0.17621506775054885,
+                  0.20457400820822852
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 8.923761089302502e-05,
+                "ci95": [
+                  -4.954424110121554e-05,
+                  0.00032638781968628654
+                ]
+              }
+            },
+            "fiqa_rejection": {
+              "docmind": {
+                "mean": 0.21,
+                "ci95": [
+                  0.16666666666666666,
+                  0.25666666666666665
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.15,
+                "ci95": [
+                  0.11,
+                  0.19
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": -0.06,
+                "ci95": [
+                  -0.11666666666666667,
+                  -0.0033333333333333335
+                ]
+              }
+            },
+            "near_topic_rejection": {
+              "docmind": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "fiqa_rejected_counts": [
+              63,
+              45
+            ],
+            "near_topic_rejected_counts": [
+              0,
+              0
+            ]
+          }
+        },
+        "floor_0.65": {
+          "calibration_hits": 57,
+          "calibration_ndcg_delta": 0.004860442453555855,
+          "calibration_empty": 0,
+          "calibration_newly_empty": 0,
+          "evaluation_hits": 512,
+          "evaluation_empty": 4,
+          "evaluation_newly_empty": 4,
+          "evaluation_ndcg": 0.18694082650417576,
+          "evaluation_ndcg_delta": {
+            "mean": -0.003308632326276024,
+            "ci95": [
+              -0.005703772415895003,
+              -0.0011871934175303354
+            ]
+          },
+          "matched": {
+            "floor": 0.65,
+            "threshold": 0.6140116127577979,
+            "retained": [
+              896,
+              896
+            ],
+            "ndcg": {
+              "docmind": {
+                "mean": 0.18694082650417576,
+                "ci95": [
+                  0.1728834122336115,
+                  0.2011931949212269
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.1897424902567595,
+                "ci95": [
+                  0.1757046721182972,
+                  0.20414109823645826
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.0028016637525837547,
+                "ci95": [
+                  0.0004034245166728805,
+                  0.005338289477960119
+                ]
+              }
+            },
+            "fiqa_rejection": {
+              "docmind": {
+                "mean": 0.35333333333333333,
+                "ci95": [
+                  0.3,
+                  0.4066666666666667
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.6166666666666667,
+                "ci95": [
+                  0.5633333333333334,
+                  0.6733333333333333
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.2633333333333333,
+                "ci95": [
+                  0.19333333333333333,
+                  0.3333333333333333
+                ]
+              }
+            },
+            "near_topic_rejection": {
+              "docmind": {
+                "mean": 0.005555555555555556,
+                "ci95": [
+                  0.0011111111111111111,
+                  0.011111111111111112
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.0044444444444444444,
+                "ci95": [
+                  0.0011111111111111111,
+                  0.008888888888888889
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": -0.0011111111111111111,
+                "ci95": [
+                  -0.0077777777777777776,
+                  0.005555555555555556
+                ]
+              }
+            },
+            "fiqa_rejected_counts": [
+              106,
+              185
+            ],
+            "near_topic_rejected_counts": [
+              5,
+              4
+            ]
+          }
+        },
+        "floor_0.70": {
+          "calibration_hits": 47,
+          "calibration_ndcg_delta": -0.020123724207064923,
+          "calibration_empty": 2,
+          "calibration_newly_empty": 2,
+          "evaluation_hits": 481,
+          "evaluation_empty": 14,
+          "evaluation_newly_empty": 14,
+          "evaluation_ndcg": 0.17450730075183093,
+          "evaluation_ndcg_delta": {
+            "mean": -0.01574215807862079,
+            "ci95": [
+              -0.02062601287479007,
+              -0.011035493663529149
+            ]
+          },
+          "matched": {
+            "floor": 0.7,
+            "threshold": 0.6461567217701139,
+            "retained": [
+              886,
+              886
+            ],
+            "ndcg": {
+              "docmind": {
+                "mean": 0.17450730075183093,
+                "ci95": [
+                  0.16079738469162902,
+                  0.18856410386559966
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.1885132758789636,
+                "ci95": [
+                  0.17439950665360907,
+                  0.20285076889762643
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.014005975127132645,
+                "ci95": [
+                  0.009019553992640216,
+                  0.018994031454742454
+                ]
+              }
+            },
+            "fiqa_rejection": {
+              "docmind": {
+                "mean": 0.37333333333333335,
+                "ci95": [
+                  0.32,
+                  0.4266666666666667
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.8333333333333334,
+                "ci95": [
+                  0.79,
+                  0.8733333333333333
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": 0.46,
+                "ci95": [
+                  0.39666666666666667,
+                  0.5233333333333333
+                ]
+              }
+            },
+            "near_topic_rejection": {
+              "docmind": {
+                "mean": 0.021111111111111112,
+                "ci95": [
+                  0.012222222222222223,
+                  0.03111111111111111
+                ]
+              },
+              "max_similarity": {
+                "mean": 0.016666666666666666,
+                "ci95": [
+                  0.008888888888888889,
+                  0.025555555555555557
+                ]
+              },
+              "max_minus_docmind": {
+                "mean": -0.0044444444444444444,
+                "ci95": [
+                  -0.015555555555555555,
+                  0.006666666666666667
+                ]
+              }
+            },
+            "fiqa_rejected_counts": [
+              112,
+              250
+            ],
+            "near_topic_rejected_counts": [
+              19,
+              15
+            ]
+          }
+        }
+      },
+      "max_similarity_calibrated_on_ungated_rrf": {
+        "calibration_hits": 55,
+        "reference_hits": 56,
+        "comparison": {
+          "floor": 0.65,
+          "threshold": 0.6902275150637059,
+          "retained": [
+            896,
+            817
+          ],
+          "ndcg": {
+            "docmind": {
+              "mean": 0.18694082650417576,
+              "ci95": [
+                0.1728834122336115,
+                0.2011931949212269
+              ]
+            },
+            "max_similarity": {
+              "mean": 0.1805769915126137,
+              "ci95": [
+                0.16634031351244088,
+                0.1952710980144863
+              ]
+            },
+            "max_minus_docmind": {
+              "mean": -0.006363834991562076,
+              "ci95": [
+                -0.009898514966814846,
+                -0.003025013330323773
+              ]
+            }
+          },
+          "fiqa_rejection": {
+            "docmind": {
+              "mean": 0.35333333333333333,
+              "ci95": [
+                0.3,
+                0.4066666666666667
+              ]
+            },
+            "max_similarity": {
+              "mean": 0.98,
+              "ci95": [
+                0.9633333333333334,
+                0.9933333333333333
+              ]
+            },
+            "max_minus_docmind": {
+              "mean": 0.6266666666666667,
+              "ci95": [
+                0.57,
+                0.6833333333333333
+              ]
+            }
+          },
+          "near_topic_rejection": {
+            "docmind": {
+              "mean": 0.005555555555555556,
+              "ci95": [
+                0.0011111111111111111,
+                0.011111111111111112
+              ]
+            },
+            "max_similarity": {
+              "mean": 0.12222222222222222,
+              "ci95": [
+                0.10111111111111111,
+                0.14333333333333334
+              ]
+            },
+            "max_minus_docmind": {
+              "mean": 0.11666666666666667,
+              "ci95": [
+                0.09666666666666666,
+                0.13777777777777778
+              ]
+            }
+          },
+          "fiqa_rejected_counts": [
+            106,
+            294
+          ],
+          "near_topic_rejected_counts": [
+            5,
+            110
+          ]
+        }
+      },
+      "qpp": {
+        "dense": {
+          "max": {
+            "auroc": 0.9881592592592593,
+            "matched": {
+              "floor_0.65": {
+                "threshold": 0.6140116127577979,
+                "retained": 896,
+                "fiqa_rejected": 185
+              },
+              "floor_0.50": {
+                "threshold": 0.5611547390588744,
+                "retained": 900,
+                "fiqa_rejected": 45
+              }
+            }
+          },
+          "gap": {
+            "auroc": 0.5817481481481481,
+            "matched": {
+              "floor_0.65": {
+                "threshold": 3.1302161626722835e-05,
+                "retained": 896,
+                "fiqa_rejected": 0
+              },
+              "floor_0.50": {
+                "threshold": 9.967399905774776e-06,
+                "retained": 900,
+                "fiqa_rejected": 0
+              }
+            }
+          },
+          "nqc": {
+            "auroc": 0.5803148148148148,
+            "matched": {
+              "floor_0.65": {
+                "threshold": 0.007363634672808151,
+                "retained": 896,
+                "fiqa_rejected": 6
+              },
+              "floor_0.50": {
+                "threshold": 0.005977997744849338,
+                "retained": 900,
+                "fiqa_rejected": 3
+              }
+            }
+          },
+          "wig": {
+            "auroc": 0.8962074074074075,
+            "matched": {
+              "floor_0.65": {
+                "threshold": 0.1537649915476551,
+                "retained": 896,
+                "fiqa_rejected": 27
+              },
+              "floor_0.50": {
+                "threshold": 0.13790861302203006,
+                "retained": 900,
+                "fiqa_rejected": 7
+              }
+            }
+          }
+        },
+        "bm25": {
+          "max": {
+            "auroc": 0.5984037037037037,
+            "matched": {
+              "floor_0.65": {
+                "threshold": 21.479913063717234,
+                "retained": 896,
+                "fiqa_rejected": 8
+              },
+              "floor_0.50": {
+                "threshold": 12.986058654973268,
+                "retained": 900,
+                "fiqa_rejected": 0
+              }
+            }
+          },
+          "gap": {
+            "auroc": 0.5861055555555555,
+            "matched": {
+              "floor_0.65": {
+                "threshold": 0.007065947071744461,
+                "retained": 896,
+                "fiqa_rejected": 3
+              },
+              "floor_0.50": {
+                "threshold": 0.0,
+                "retained": 900,
+                "fiqa_rejected": 0
+              }
+            }
+          },
+          "nqc": {
+            "auroc": 0.5502444444444444,
+            "matched": {
+              "floor_0.65": {
+                "threshold": 0.012967817755965092,
+                "retained": 896,
+                "fiqa_rejected": 7
+              },
+              "floor_0.50": {
+                "threshold": 0.005371639750352708,
+                "retained": 900,
+                "fiqa_rejected": 0
+              }
+            }
+          },
+          "wig": {
+            "auroc": 0.811737037037037,
+            "matched": {
+              "floor_0.65": {
+                "threshold": 10.362165795742587,
+                "retained": 896,
+                "fiqa_rejected": 19
+              },
+              "floor_0.50": {
+                "threshold": 7.587044221326086,
+                "retained": 900,
+                "fiqa_rejected": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

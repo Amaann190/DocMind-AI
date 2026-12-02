@@ -126,61 +126,69 @@ class HybridRetriever:
     def retrieve(self, query: str):
         self._apply_live_settings()
         rewritten = _rewrite_query(query)
+        vector_nodes = self.vector_retriever.retrieve(query) if self.use_vector else []
+        dense = [(item.node.node_id, item.score or 0.0) for item in vector_nodes]
+        bm25_ids, bm25_hit_ids, _ = self._lexical_candidates(query, rewritten) if self.use_bm25 else ([], set(), None)
+        rrf_scores, vector_scores = self._fuse_candidates(dense, bm25_ids)
+        ranked = self._rank_candidates(query, rewritten, rrf_scores, vector_scores, bm25_hit_ids)
+        return self._select_chunks(ranked, vector_scores) if ranked else []
+
+    @staticmethod
+    def _fuse_candidates(dense, bm25_ids):
         rrf_scores = {}
         vector_scores = {}
 
         # Vector search ranks
         # Embeddings need natural language; stemming is only for lexical search.
-        vector_nodes = self.vector_retriever.retrieve(query) if self.use_vector else []
-        for rank, node_score in enumerate(vector_nodes):
-            node_id = node_score.node.node_id
+        for rank, (node_id, score) in enumerate(dense):
             vector_scores[node_id] = max(
-                vector_scores.get(node_id, 0.0), node_score.score or 0.0
+                vector_scores.get(node_id, 0.0), score
             )
             rrf_scores[node_id] = rrf_scores.get(node_id, 0.0) + 1.0 / (60 + rank)
+        for rank, node_id in enumerate(bm25_ids):
+            rrf_scores[node_id] = rrf_scores.get(node_id, 0.0) + 1.0 / (60 + rank)
+        return rrf_scores, vector_scores
 
+    def _lexical_candidates(self, query, rewritten):
         # BM25 keyword ranks (exact term matches). Short queries are widened with
         # curated synonyms; the vector search above still used the clean query.
         # ``rewritten`` is already stemmed once; do not stem it again.
-        tokens = rewritten.split()
-        content = _content_tokens(tokens)
+        content = _content_tokens(rewritten.split())
         expanded_tokens = _bm25_expanded_tokens(content)
-        bm25_hit_ids = set()
-        if self.use_bm25 and content and self._bm25 is not None:
-            bm25_scores = self._bm25.get_scores(expanded_tokens)
-            questions = [_content_tokens(_rewrite_query(line).split()) for line in query.splitlines()]
-            bm25_hit_ids = self._keyword_evidence([q for q in questions if q] or [content])
-            # Ranking and evidence are separate jobs. BM25 ranks every chunk that
-            # shares a content term (standard BM25), so fusion sees its full list;
-            # the stricter evidence set above only decides whether a chunk with a
-            # weak vector score may be kept (see _is_credible below).
-            query_terms = set(expanded_tokens)
-            bm25_ids = [node_id for node_id, _ in sorted(
-                ((node_id, score) for node_id, score, terms in zip(
-                    self.corpus, bm25_scores, self._token_sets, strict=True) if query_terms & terms),
-                key=lambda item: item[1], reverse=True,
-            )]
-            for rank, node_id in enumerate(bm25_ids):
-                rrf_scores[node_id] = rrf_scores.get(node_id, 0.0) + 1.0 / (60 + rank)
+        if not content or self._bm25 is None:
+            return [], set(), None
+        bm25_scores = self._bm25.get_scores(expanded_tokens)
+        questions = [_content_tokens(_rewrite_query(line).split()) for line in query.splitlines()]
+        bm25_hit_ids = self._keyword_evidence([q for q in questions if q] or [content])
+        # BM25 ranks all chunks sharing a term. The stricter evidence set only
+        # decides whether a weak vector match may survive the gate.
+        query_terms = set(expanded_tokens)
+        bm25_ids = [node_id for node_id, _ in sorted(
+            ((node_id, score) for node_id, score, terms in zip(
+                self.corpus, bm25_scores, self._token_sets, strict=True) if query_terms & terms),
+            key=lambda item: item[1], reverse=True,
+        )]
+        return bm25_ids, bm25_hit_ids, bm25_scores
 
+    def _is_credible(self, node_id, vector_scores, bm25_hit_ids):
         # Drop weak matches: below the similarity cutoff they are more likely
         # to cause hallucinated answers than to help. Chunks with a weak
         # vector score additionally need a BM25 keyword hit as evidence,
         # otherwise an unrelated question could still pull irrelevant context
         # (small local embedding models score everything in a tight band).
-        def _is_credible(node_id):
-            if node_id in bm25_hit_ids:
-                return True
-            vector = vector_scores.get(node_id, 0.0)
-            if vector < self.similarity_cutoff:
-                return False
-            return not (self.evidence_floor is not None and self.similarity_cutoff > 0 and vector < self.evidence_floor)
+        if node_id in bm25_hit_ids:
+            return True
+        vector = vector_scores.get(node_id, 0.0)
+        if vector < self.similarity_cutoff:
+            return False
+        return not (self.evidence_floor is not None and self.similarity_cutoff > 0 and vector < self.evidence_floor)
 
-        filtered = {
-            node_id: rrf
-            for node_id, rrf in rrf_scores.items()
-            if _is_credible(node_id)
-        }
+    def _rank_candidates(self, query, rewritten, rrf_scores, vector_scores, bm25_hit_ids, *, apply_gate=True):
+        if not apply_gate:
+            return self._phrase_rank(query, dict(rrf_scores))
+        filtered = {node_id: rrf for node_id, rrf in rrf_scores.items()
+                    if self._is_credible(node_id, vector_scores, bm25_hit_ids)}
+        tokens = rewritten.split()
         # An explicitly named website section is stronger evidence than a
         # semantically similar neighboring category (e.g. another kind of player).
         section_matches = set()
@@ -201,9 +209,9 @@ class HybridRetriever:
                 source = metadata.get("source_path") or metadata.get("file_path") or metadata.get("source") or metadata.get("file_name") or node.ref_doc_id or node_id
                 openings.setdefault(source, node_id)
             filtered = {node_id: 1.0 / (60 + rank) for rank, node_id in enumerate(openings.values())}
-        if not filtered:
-            return []
+        return self._phrase_rank(query, filtered) if filtered else []
 
+    def _phrase_rank(self, query, filtered):
         # Exact-phrase boost: if the user quoted "refund policy", chunks
         # containing that exact phrase (case-insensitive) get +0.5 RRF.
         # Zero cost, catches user-intended exact search.
@@ -221,9 +229,11 @@ class HybridRetriever:
                 except (KeyError, ValueError, AttributeError):  # node missing from docstore
                     continue
 
+        return sorted(filtered.items(), key=lambda kv: kv[1], reverse=True)
+
+    def _select_chunks(self, ranked, vector_scores):
         # Keep the top chunks within a token budget that fits the model's
         # context window (light context compression).
-        ranked = sorted(filtered.items(), key=lambda kv: kv[1], reverse=True)
         selected = []
         seen = set()
         used_chars = 0

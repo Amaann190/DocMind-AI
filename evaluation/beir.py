@@ -1,6 +1,6 @@
 """BEIR datasets beyond SciFact: verified download, loading and query splits.
 
-NFCorpus, FiQA and ArguAna come from the BEIR mirror (Thakur et al., 2021). Archives are
+NFCorpus, FiQA, ArguAna and SciDocs come from the BEIR mirror (Thakur et al., 2021). Archives are
 pinned by SHA-256 and extracted into the git-ignored ``data/benchmarks`` folder;
 only results are committed. FiQA's corpus is not indexed: its questions serve
 as naturally written off-topic queries against scientific and nutrition corpora.
@@ -21,6 +21,7 @@ SHA256 = {
     "nfcorpus": "efe5be03f8c5b86a5870102d0599d227c8c6e2484328e68c6522560385671b0b",
     "fiqa": "32c7df99ed21252fdfb2cf3f5673502a8d245ee0c44c4a133570d92ce2b3ad02",
     "arguana": "ARGUANA_SHA_PLACEHOLDER",
+    "scidocs": "96640201687767c9b1fcc5af7a80b90fb325b37fa25329c2586c25edcfa17ef1",
 }
 # Query splits shipped in each archive. SciFact "train" and NFCorpus "dev" were never
 # used while the retrieval pipeline was developed, so they serve as held-out checks.
@@ -29,6 +30,7 @@ SPLITS = {
     "nfcorpus": ("train", "dev", "test"),
     "fiqa": ("train", "dev", "test"),
     "arguana": ("test",),
+    "scidocs": ("test",),
 }
 
 

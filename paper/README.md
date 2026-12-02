@@ -5,7 +5,7 @@ Material behind *Experimental Evaluation of DocMind AI: Hybrid Retrieval and Evi
 ## Contents
 
 - `results/`: per-query JSON for every run reported in the paper (rankings, answers, end-to-end and resource runs). These are copies of `output/research/`, which is ignored by git.
-- `squad_adjudication.csv`: the re-examination of the 100 nominally unanswerable SQuAD 2.0 questions. It includes each question's label (`answerable`, `partial` or `unrelated`), the evidence paragraph and quote, the accepted answer and per-model grades.
+- `squad_adjudication.csv`: the automated LLM re-check of the 100 nominally unanswerable SQuAD 2.0 questions against the full article text. It includes each question's label (`answerable`, `partial` or `unrelated`), the evidence paragraph and quote, the accepted answer and per-model grades.
 - `analysis/`: the scripts that computed the paper's statistics from `results/`. These include paired and article-level bootstraps, TOST, Holm correction, calibration in every direction, lenient refusal detection, end-to-end transitions, repeatability and prompt comparisons.
 
 ## Reproducing

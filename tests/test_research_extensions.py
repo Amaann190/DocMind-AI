@@ -10,6 +10,35 @@ from types import SimpleNamespace
 from evaluation import beir, endtoend, overnight, prompts, research, resources, retrieval_ext, squad
 
 
+class RoundFourTests(unittest.TestCase):
+    def test_refill_and_leave_relevant_out(self):
+        from evaluation.round4 import near_signals, refill_files, score_trace
+
+        files = {"a1": "a", "a2": "a", "b1": "b", "c1": "c"}
+        self.assertEqual(refill_files(["a1", "a2"], ["c1", "b1"], files, 2), ["a", "c"])
+        self.assertEqual(refill_files(["a1", "a2"], [], files, 2), ["a"])
+        dense = [("a1", 0.9), ("a2", 0.8), ("b1", 0.4)]
+        self.assertEqual(near_signals(dense, ["a2", "c1"], {"a2"}, files, {"a"}),
+                         {"max_dense_similarity": 0.4, "keyword_evidence": False})
+        self.assertTrue(near_signals(dense, ["c1"], {"c1"}, files, {"a"})["keyword_evidence"])
+        self.assertEqual(score_trace([4, 2, 1, 1], 2), {"top_scores": [4, 2], "corpus_mean": 2.0})
+
+    def test_offline_thresholds_and_predictors(self):
+        import numpy as np
+
+        from paper.analysis.round4.exp_gates import auroc, calibrated_threshold, matched_threshold, qpp_features
+
+        scores = np.array([0.9, 0.7, 0.7, 0.1])
+        self.assertEqual(matched_threshold(scores, 2), 0.7)
+        self.assertEqual((scores >= matched_threshold(scores, 2)).sum(), 3)
+        hits = np.array([True, False, True, False])
+        self.assertEqual(calibrated_threshold(scores, hits, 2), 0.7)
+        self.assertIsNone(calibrated_threshold(scores, hits, 3))
+        self.assertEqual(auroc([0.9, 0.7], [0.7, 0.1]), 0.875)
+        self.assertEqual(qpp_features({"top_scores": [4, 2], "corpus_mean": 1}),
+                         {"max": 4, "gap": 2, "nqc": 1 / 3, "wig": 2})
+
+
 class MetricTests(unittest.TestCase):
     def test_hit_and_true_recall_differ(self):
         ranked = ["a", "x", "b", "y"]
@@ -142,6 +171,14 @@ class SweepNamingTests(unittest.TestCase):
 
 
 class BeirSplitTests(unittest.TestCase):
+    def test_scidocs_entry(self):
+        self.assertEqual(beir.available_splits("scidocs"), ("test",))
+        self.assertRegex(beir.SHA256["scidocs"], r"^[0-9a-f]{64}$")
+        self.assertIsNone(research.calibration_split("scidocs", "test"))
+        with unittest.mock.patch.object(research, "sweep") as sweep:
+            research.main(["sweep", "--dataset", "scidocs", "--round4-scores", "--refill", "--plain"])
+        self.assertEqual(sweep.call_args.args[0].dataset, "scidocs")
+
     def test_splits_and_missing_split_error(self):
         self.assertEqual(beir.available_splits("arguana"), ("test",))
         self.assertIn("train", beir.available_splits("scifact"))

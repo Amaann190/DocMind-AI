@@ -4,7 +4,7 @@ from evaluation import squad, stats
 adj=list(csv.DictReader(open(r"paper/squad_adjudication.csv",encoding="utf-8-sig")))
 rel=[x['id'] for x in adj if x['label'].startswith('answerable')]
 ids5=[x['id'] for x in adj if x['label'].startswith('answerable')]
-# manual grades for new models, order of rel ids
+# grades from the LLM label check for the newer models, in order of rel ids
 order=['0e18e0','428eec','0e18d8','0024b0','42a0ae','429930','686fc3','922344','2eb73d']
 assert [i[-6:] for i in rel]==order,[i[-6:] for i in rel]
 manual={'qwen2.5-3b':[1,0,0,1,1,1,1,1,1],'llama3.2-1b':[1,1,0,0,1,1,1,0,0],'llama3.1-8b':[1,1,1,1,0,1,1,0,1]}
