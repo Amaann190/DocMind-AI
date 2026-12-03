@@ -1,0 +1,21 @@
+# Output of paper/analysis/t7.py (run 2026-12-03 from the repo root). FAMILY B (TOST, Holm over the six test rows without prefixes) is the source for Section V-C 'Transfer'. FAMILY A here reads the kw2 sweep files; the paper's fusion-vs-dense Holm values come from paper/analysis/round4/out/number_audit.md (recomputed: minimum nomic Holm p = 0.078).
+FAMILY A (hybrid_no_floor - vector_only nDCG@10)
+| row | n | hybrid | vector | delta | 95% CI | raw p | Holm p |
+| test scifact/nomic | 300 | 0.718 | 0.707 | +0.011 | [-0.013,+0.035] | 0.3646 | 1.0000 |
+| test scifact/minilm | 300 | 0.691 | 0.637 | +0.054 | [+0.029,+0.080] | 0.0002 | 0.0020 |
+| test scifact/mxbai | 300 | 0.734 | 0.728 | +0.005 | [-0.017,+0.028] | 0.6465 | 1.0000 |
+| held-out scifact-train/nomic | 809 | 0.728 | 0.710 | +0.018 | [+0.004,+0.033] | 0.0092 | 0.0552 |
+| held-out scifact-train/minilm | 809 | 0.697 | 0.662 | +0.035 | [+0.021,+0.049] | 0.0002 | 0.0020 |
+| test nfcorpus/nomic | 323 | 0.334 | 0.323 | +0.011 | [-0.000,+0.022] | 0.0536 | 0.2680 |
+| test nfcorpus/minilm | 323 | 0.326 | 0.287 | +0.039 | [+0.024,+0.055] | 0.0002 | 0.0020 |
+| test nfcorpus/mxbai | 323 | 0.353 | 0.353 | -0.000 | [-0.012,+0.012] | 0.9597 | 1.0000 |
+| held-out nfcorpus-dev/nomic | 324 | 0.313 | 0.302 | +0.010 | [-0.001,+0.022] | 0.0740 | 0.2960 |
+| held-out nfcorpus-dev/minilm | 324 | 0.303 | 0.267 | +0.036 | [+0.022,+0.049] | 0.0002 | 0.0020 |
+FAMILY B (calibrated vs no floor; TOST margin 0.01)
+| row | f* | delta | 95% CI | 90% CI | TOST p (+1) | TOST p (raw as reanalysis.py) | Holm TOST p | equivalent @0.05 after Holm |
+| scifact/nomic | 0.6 | -0.005 | [-0.014,+0.001] | [-0.012,+0.001] | 0.1136 | 0.1135 | 0.2272 | False |
+| scifact/minilm | 0.4 | -0.003 | [-0.012,+0.004] | [-0.011,+0.004] | 0.0614 | 0.0613 | 0.1842 | False |
+| scifact/mxbai | 0.6 | -0.022 | [-0.039,-0.007] | [-0.036,-0.009] | 0.9294 | 0.9294 | 0.9294 | False |
+| nfcorpus/nomic | 0.55 | +0.001 | [-0.000,+0.002] | [-0.000,+0.002] | 0.0001 | 0.0000 | 0.0006 | True |
+| nfcorpus/minilm | 0.35 | -0.002 | [-0.005,+0.001] | [-0.004,+0.000] | 0.0001 | 0.0000 | 0.0006 | True |
+| nfcorpus/mxbai | 0.55 | -0.001 | [-0.003,+0.001] | [-0.002,+0.001] | 0.0001 | 0.0000 | 0.0006 | True |

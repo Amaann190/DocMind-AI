@@ -101,6 +101,8 @@ def run_queries(index, query_sets, qrels, k, refill):
                         "max_dense_similarity": dense_trace["top_scores"][0],
                         "dense": dense_trace,
                         "bm25": score_trace(np.zeros(len(files)) if bm25_scores is None else bm25_scores, k),
+                        # Same keyword rule as the gate, over the dense (top 200) and BM25 candidates, nothing left out.
+                        "keyword_evidence": near_signals(dense, sparse, keyword_hits, files, frozenset())["keyword_evidence"],
                     },
                     "vector_only": refill_files((node for node, score in dense_top if score >= CUTOFF),
                                                 (), files, k),

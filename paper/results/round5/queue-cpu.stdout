@@ -1,0 +1,7 @@
+2026-12-02 21:55:21 START sweep-scidocs-all-minilm-negatives [1/3] sweep --dataset scidocs --model all-minilm:latest --endpoint http://localhost:11434 --negatives quora,squad,near,fiqa_train --round4-scores --refill
+2026-12-02 23:00:56 END   sweep-scidocs-all-minilm-negatives ok in 65.6 min -> sweep-scidocs-all-minilm-latest-round4-refill.json
+2026-12-02 23:01:00 START sweep-nfcorpus-all-minilm-negatives [2/3] sweep --dataset nfcorpus --model all-minilm:latest --endpoint http://localhost:11434 --negatives quora,squad,near,fiqa_train --round4-scores --refill
+2026-12-02 23:11:37 END   sweep-nfcorpus-all-minilm-negatives ok in 10.6 min -> sweep-nfcorpus-all-minilm-latest-round4-refill.json
+2026-12-02 23:11:42 START sweep-scifact-all-minilm-negatives [3/3] sweep --dataset scifact --model all-minilm:latest --endpoint http://localhost:11434 --negatives quora,squad,near,fiqa_train --round4-scores --refill
+2026-12-02 23:23:50 END   sweep-scifact-all-minilm-negatives ok in 12.1 min -> sweep-scifact-all-minilm-latest-round4-refill.json
+2026-12-02 23:23:50 DONE  3 ran, 0 skipped, 0 failed

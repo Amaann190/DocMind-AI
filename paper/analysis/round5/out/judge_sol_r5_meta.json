@@ -1,0 +1,61 @@
+{
+  "batches": [
+    {
+      "batch": 1,
+      "size": 100,
+      "attempts": [
+        {
+          "asked": 100,
+          "valid": 100,
+          "invalid_or_missing": 0
+        }
+      ],
+      "retries": 0
+    },
+    {
+      "batch": 2,
+      "size": 100,
+      "attempts": [
+        {
+          "asked": 100,
+          "valid": 100,
+          "invalid_or_missing": 0
+        }
+      ],
+      "retries": 0
+    },
+    {
+      "batch": 3,
+      "size": 100,
+      "attempts": [
+        {
+          "asked": 100,
+          "valid": 100,
+          "invalid_or_missing": 0
+        }
+      ],
+      "retries": 0
+    },
+    {
+      "batch": 4,
+      "size": 63,
+      "attempts": [
+        {
+          "asked": 63,
+          "valid": 63,
+          "invalid_or_missing": 0
+        }
+      ],
+      "retries": 0
+    }
+  ],
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "medium",
+  "cli_version": "codex-cli 0.171.0-alpha.13.2",
+  "target_batch_size": 100,
+  "rubric": "paper/analysis/round4/out/judge_rubric.md",
+  "unique_triples_to_judge_at_start": 363,
+  "started": "2026-12-03T04:01:59+05:30",
+  "finished": "2026-12-03T04:07:39+05:30",
+  "date": "2026-12-03"
+}

@@ -1,0 +1,33 @@
+2026-12-02 21:55:15 START endtoend-llama3.2-3b [1/16] endtoend --chat-model llama3.2:3b --endpoint http://localhost:11435 --randomise-order 20261202
+2026-12-02 22:38:22 END   endtoend-llama3.2-3b ok in 43.1 min -> endtoend-llama3.2-3b.json
+2026-12-02 22:38:26 START sweep-scidocs-mxbai-plain [2/16] sweep --dataset scidocs --model mxbai-embed-large:latest --endpoint http://localhost:11435 --plain --skip-rerank --round4-scores --refill
+2026-12-03 00:17:04 END   sweep-scidocs-mxbai-plain ok in 98.6 min -> sweep-scidocs-mxbai-embed-large-latest-plain-round4-refill.json
+2026-12-03 00:17:09 START answers-llama3.1-8b-full-r2 [3/16] answers --chat-model llama3.1:8b --repeat 2 --skip-injection --endpoint http://localhost:11435
+2026-12-03 00:50:04 END   answers-llama3.1-8b-full-r2 ok in 32.9 min -> answers-llama3.1-8b-full-r2.json
+2026-12-03 00:50:08 START answers-qwen2.5-1.5b-full-r1 [4/16] answers --chat-model qwen2.5:1.5b --repeat 1 --skip-injection --endpoint http://localhost:11435
+2026-12-03 01:00:47 END   answers-qwen2.5-1.5b-full-r1 ok in 10.6 min -> answers-qwen2.5-1.5b-full-r1.json
+2026-12-03 01:00:51 START answers-qwen2.5-1.5b-full-r2 [5/16] answers --chat-model qwen2.5:1.5b --repeat 2 --skip-injection --endpoint http://localhost:11435
+2026-12-03 01:10:37 END   answers-qwen2.5-1.5b-full-r2 ok in 9.8 min -> answers-qwen2.5-1.5b-full-r2.json
+2026-12-03 01:10:41 START sweep-scidocs-nomic-negatives [6/16] sweep --dataset scidocs --model nomic-embed-text:latest --endpoint http://localhost:11435 --negatives quora,squad,near,fiqa_train --round4-scores --refill
+2026-12-03 01:39:16 END   sweep-scidocs-nomic-negatives ok in 28.6 min -> sweep-scidocs-nomic-embed-text-latest-round4-refill.json
+2026-12-03 01:39:20 START sweep-nfcorpus-dev-mxbai-plain [7/16] sweep --dataset nfcorpus --model mxbai-embed-large:latest --endpoint http://localhost:11435 --split dev --plain --skip-rerank --round4-scores --refill
+2026-12-03 01:47:33 END   sweep-nfcorpus-dev-mxbai-plain ok in 8.2 min -> sweep-nfcorpus-dev-mxbai-embed-large-latest-plain-round4-refill.json
+2026-12-03 01:47:37 START sweep-scidocs-nomic-prefix-plain [8/16] sweep --dataset scidocs --model nomic-embed-text:latest --endpoint http://localhost:11435 --nomic-prefixes --plain --skip-rerank --round4-scores --refill
+2026-12-03 02:33:50 END   sweep-scidocs-nomic-prefix-plain ok in 46.2 min -> sweep-scidocs-nomic-embed-text-latest-plain-prefix-round4-refill.json
+2026-12-03 02:33:54 START answers-llama3.2-1b-full-r2 [9/16] answers --chat-model llama3.2:1b --repeat 2 --skip-injection --endpoint http://localhost:11435
+2026-12-03 02:43:22 END   answers-llama3.2-1b-full-r2 ok in 9.5 min -> answers-llama3.2-1b-full-r2.json
+2026-12-03 02:43:26 START sweep-scifact-nomic-negatives [10/16] sweep --dataset scifact --model nomic-embed-text:latest --endpoint http://localhost:11435 --negatives quora,squad,near,fiqa_train --round4-scores --refill
+2026-12-03 02:50:48 END   sweep-scifact-nomic-negatives ok in 7.4 min -> sweep-scifact-nomic-embed-text-latest-round4-refill.json
+2026-12-03 02:50:52 START answers-llama3.2-1b-full-r1 [11/16] answers --chat-model llama3.2:1b --repeat 1 --skip-injection --endpoint http://localhost:11435
+2026-12-03 03:00:20 END   answers-llama3.2-1b-full-r1 ok in 9.5 min -> answers-llama3.2-1b-full-r1.json
+2026-12-03 03:00:24 START sweep-scifact-train-mxbai-plain [12/16] sweep --dataset scifact --model mxbai-embed-large:latest --endpoint http://localhost:11435 --split train --plain --skip-rerank --round4-scores --refill
+2026-12-03 03:16:25 END   sweep-scifact-train-mxbai-plain ok in 16.0 min -> sweep-scifact-train-mxbai-embed-large-latest-plain-round4-refill.json
+2026-12-03 03:16:29 START answers-llama3.1-8b-full-r1 [13/16] answers --chat-model llama3.1:8b --repeat 1 --skip-injection --endpoint http://localhost:11435
+2026-12-03 03:34:13 END   answers-llama3.1-8b-full-r1 ok in 17.7 min -> answers-llama3.1-8b-full-r1.json
+2026-12-03 03:34:17 START answers-qwen2.5-0.5b-full-r1 [14/16] answers --chat-model qwen2.5:0.5b --repeat 1 --skip-injection --endpoint http://localhost:11435
+2026-12-03 03:42:54 END   answers-qwen2.5-0.5b-full-r1 ok in 8.6 min -> answers-qwen2.5-0.5b-full-r1.json
+2026-12-03 03:42:58 START sweep-nfcorpus-nomic-negatives [15/16] sweep --dataset nfcorpus --model nomic-embed-text:latest --endpoint http://localhost:11435 --negatives quora,squad,near,fiqa_train --round4-scores --refill
+2026-12-03 03:48:49 END   sweep-nfcorpus-nomic-negatives ok in 5.9 min -> sweep-nfcorpus-nomic-embed-text-latest-round4-refill.json
+2026-12-03 03:48:53 START answers-qwen2.5-0.5b-full-r2 [16/16] answers --chat-model qwen2.5:0.5b --repeat 2 --skip-injection --endpoint http://localhost:11435
+2026-12-03 03:57:29 END   answers-qwen2.5-0.5b-full-r2 ok in 8.6 min -> answers-qwen2.5-0.5b-full-r2.json
+2026-12-03 03:57:29 DONE  16 ran, 0 skipped, 0 failed

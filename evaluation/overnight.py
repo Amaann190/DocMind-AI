@@ -10,6 +10,10 @@ to ``<out>/overnight-logs/<job>.log``.
   python -m evaluation.overnight               # run everything that is not done yet
   python -m evaluation.overnight --dry-run     # list what would run
   python -m evaluation.overnight --only answers-qwen2.5-3b
+
+A job may name another ``module`` (default ``evaluation.research``) and carry its own ``--out`` in ``args``
+(``{out}`` is replaced by the output folder); otherwise ``--out <folder>`` is appended. Round five uses both
+(see ``evaluation/round5_jobs.py``), with ``--endpoint``/``--log-name`` so a GPU and a CPU queue can run side by side.
 """
 import argparse
 import json
@@ -52,8 +56,20 @@ def pending_jobs(jobs, out_dir, only=None):
     return ([job for job in chosen if not is_done(job, out_dir)], [job for job in chosen if is_done(job, out_dir)])
 
 
+def python_executable():
+    """The interpreter to launch jobs with. Some embedded Pythons (e.g. LibreOffice's) report a folder as
+    ``sys.executable``; fall back to ``OVERNIGHT_PYTHON`` or the launcher next to that folder."""
+    exe = os.environ.get("OVERNIGHT_PYTHON") or sys.executable
+    if os.path.isdir(exe):
+        candidate = os.path.join(os.path.dirname(exe), "python.exe")
+        exe = candidate if os.path.isfile(candidate) else exe
+    return exe
+
+
 def command_for(job, python=None):
-    return [python or sys.executable, "-m", "evaluation.research", *job["args"], "--out", "{out}"]
+    own_out = "--out" in job["args"]
+    return [python or python_executable(), "-m", job.get("module", "evaluation.research"), *job["args"],
+            *([] if own_out else ["--out", "{out}"])]
 
 
 # ---------------------------------------------------------------- environment
@@ -133,14 +149,14 @@ def tail(path, lines=6):
 # ---------------------------------------------------------------- driver
 
 def run(jobs, out_dir, *, only=None, health=ollama_up, restart=start_ollama, models=installed_models,
-        execute=execute_job, log=None, now=time.time):
+        execute=execute_job, log=None, now=time.time, log_name="overnight.log"):
     """Run pending jobs in order; return {"done": [...], "skipped": [...], "failed": [...]}.
 
     Every collaborator is injectable so the control flow is testable without Ollama or subprocesses.
     """
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    log_file = out_dir / "overnight.log"
+    log_file = out_dir / log_name
 
     def write(message):
         line = f"{time.strftime('%Y-%m-%d %H:%M:%S')} {message}"
@@ -187,6 +203,10 @@ def main(argv=None):
     parser.add_argument("--out", default=str(DEFAULT_OUT))
     parser.add_argument("--only", nargs="*", help="Run only jobs whose name contains one of these strings")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--endpoint", default=ENDPOINT,
+                        help="Ollama server to health-check and read models from (the jobs carry their own --endpoint); "
+                             "a non-default server is not restarted by the driver")
+    parser.add_argument("--log-name", default="overnight.log", help="Event log file name inside --out")
     args = parser.parse_args(argv)
     jobs = load_jobs(args.jobs)
     if args.dry_run:
@@ -198,7 +218,10 @@ def main(argv=None):
         return 0
     keep_awake(True)
     try:
-        outcome = run(jobs, args.out, only=args.only)
+        extra = {} if args.endpoint == ENDPOINT else {
+            "health": lambda: ollama_up(args.endpoint), "models": lambda: installed_models(args.endpoint),
+            "restart": lambda: False}
+        outcome = run(jobs, args.out, only=args.only, log_name=args.log_name, **extra)
     finally:
         keep_awake(False)
     return 1 if outcome["failed"] else 0

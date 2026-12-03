@@ -28,7 +28,7 @@ from contextlib import ExitStack, contextmanager
 from pathlib import Path
 from unittest.mock import patch
 
-from evaluation import beir, prompts, retrieval_ext, squad, stats
+from evaluation import beir, negatives, prompts, retrieval_ext, squad, stats
 from evaluation.benchmark import ranked_files, recall_at_k, reciprocal_rank
 from evaluation.public import ndcg_at_k
 
@@ -210,6 +210,11 @@ def sweep_output_name(dataset, model, split="test", plain=False, kw_min_terms=1,
     return name + ".json"
 
 
+def round4_output_name(name, refill):
+    """File name of a ``--round4-scores`` sweep: the plain sweep name plus ``-round4`` (``-round4-refill``)."""
+    return name.removesuffix(".json") + ("-round4-refill" if refill else "-round4") + ".json"
+
+
 def config_order(name):
     """Sort key: the original configurations first (as before), then floors, strict rule, plain baselines."""
     if name in ("vector_only", "bm25_only", "hybrid_no_floor"):
@@ -271,12 +276,20 @@ def sweep(args):
         from evaluation import round4
         if args.dataset not in {"scifact", "nfcorpus", "scidocs"} or args.keyword_min_terms != 1:
             raise SystemExit("--round4-scores uses the standard DocMind configurations on SciFact, NFCorpus or SciDocs")
-        if args.plain and args.dataset != "scidocs":
-            raise SystemExit("--plain with --round4-scores is supported on SciDocs")
         if args.out == "output/research":
             args.out = "paper/results/round4"
     offtopic = beir.sample(beir.load_split(beir.ensure_beir("fiqa"), "test")[0], args.offtopic)
-    plain_info, calib_name = None, None
+    try:
+        negative_kinds = negatives.parse_kinds(args.negatives)
+    except ValueError as error:
+        raise SystemExit(str(error)) from error
+    if negative_kinds and args.dataset not in negatives.COLLECTIONS:
+        raise SystemExit("--negatives needs scifact, nfcorpus or scidocs")
+    plain_info, calib_name, negative_info, negative_groups = None, None, None, {}
+    if negative_kinds:  # built before the (long) indexing so a missing source fails fast
+        negative_groups, negative_info = negatives.build_groups(negative_kinds, args.dataset, offtopic,
+                                                                n=args.negatives_n)
+        print("  negatives: " + ", ".join(f"{name} {len(queries)}" for name, queries in negative_groups.items()), flush=True)
     with live_state(args.endpoint, args.model) as st:
         tmpdir = None
         try:
@@ -324,6 +337,7 @@ def sweep(args):
             cache_query_embeddings(index)
             exclude_self = args.dataset == "arguana"
             query_sets = {"test": test, "offtopic": offtopic, "calib": calib}
+            query_sets.update(negative_groups)
             if args.round4_scores:
                 rows = round4.run_queries(index, query_sets, qrels, k, args.refill)
             else:
@@ -352,12 +366,15 @@ def sweep(args):
                "excluded_self_ids": args.dataset == "arguana", "plain": plain_info}
     if args.dataset == "scidocs":
         payload["calibration_seed"] = SCIDOCS_CALIBRATION_SEED
+    if negative_info:
+        payload["negatives"] = negative_info
+        payload["offtopic_seed"] = negative_info["offtopic_seed"]
+        summary["negative_rejection"] = negatives.rejection_summary(rows, names, list(negative_groups))
     output_name = sweep_output_name(args.dataset, args.model, args.split, args.plain, args.keyword_min_terms,
                                    args.nomic_prefixes)
     if args.round4_scores:
         payload["round4"] = {"near_topic_dense_depth": round4.NEAR_DEPTH, "refill": args.refill}
-        suffix = "-round4-refill" if args.refill else "-round4"
-        output_name = output_name.removesuffix(".json") + suffix + ".json"
+        output_name = round4_output_name(output_name, args.refill)
     write(args.out, output_name, payload)
     for name in names:
         s = summary["configurations"][name]
@@ -595,6 +612,10 @@ def main(argv=None):
                    help="Prefix queries with 'search_query: ' and documents with 'search_document: '")
     p.add_argument("--offtopic", type=int, default=300, help="FiQA questions used as off-topic queries")
     p.add_argument("--calib", type=int, default=100, help="Held-out queries used to calibrate the floor")
+    p.add_argument("--negatives", default="",
+                   help="Extra seeded negative query groups (300 each): quora, squad, near, fiqa_train, or all; "
+                        "comma-separated. Stored as row groups neg_quora, neg_squad, neg_near_<collection>, fiqa_train")
+    p.add_argument("--negatives-n", type=int, default=negatives.SIZE, help="Queries per negative group (smoke tests)")
     p.add_argument("--max-queries", type=int, default=0, help="Evaluate only a seeded sample of this many queries (smoke tests)")
     p.add_argument("--round4-scores", action="store_true",
                    help="Capture ungated chunk scores, ungated RRF and leave-relevant-out gate signals")

@@ -7,6 +7,7 @@ citation order, and ``retrieved_docs``, the distinct documents), whether retriev
 nothing (so the model was never called), the answer, whether it refused, whether it cites a
 relevant document (SciFact claims, via qrels) and latency.
 """
+import random
 import re
 import time
 from contextlib import ExitStack
@@ -28,6 +29,16 @@ def add_arguments(p):
     p.add_argument("--sample-seed", type=int, default=13)
     p.add_argument("--temperature", type=float, default=0.0)
     p.add_argument("--seed", type=int, default=None, help="Ollama sampling seed (default: not set)")
+    p.add_argument("--randomise-order", type=int, default=None, metavar="SEED",
+                   help="Run the gate conditions in an order shuffled with this seed (default: floor_0.50, floor_0.60, no_floor)")
+
+
+def gate_order(seed=None):
+    """The gate conditions in run order: the fixed order, or shuffled with ``seed``."""
+    gates = list(GATES)
+    if seed is not None:
+        random.Random(seed).shuffle(gates)
+    return gates
 
 
 def is_refused(answer):
@@ -107,7 +118,9 @@ def run(args):
         hybrid = build_hybrid_retriever(index.as_retriever(similarity_top_k=3), index, top_k=3,
                                         similarity_cutoff=research.CUTOFF)
         st.session_state["retriever"] = hybrid
-        for label, floor in GATES:
+        run_order = gate_order(args.randomise_order)
+        print("  condition order: " + ", ".join(label for label, _ in run_order), flush=True)
+        for label, floor in run_order:
             hybrid.evidence_floor = floor
             records = []
             for number, item in enumerate(items, 1):
@@ -136,6 +149,10 @@ def run(args):
                "generated": time.strftime("%Y-%m-%d %H:%M")}
     if args.seed is not None:
         payload["seed"] = args.seed
+    if args.randomise_order is not None:
+        payload["condition_order"] = [label for label, _ in run_order]
+        payload["condition_order_seed"] = args.randomise_order
+        payload["gates"] = {label: results[label] for label, _ in GATES}  # canonical key order
     research.write(args.out, endtoend_output_name(args.chat_model, args.temperature, args.seed), payload)
 
 
