@@ -1,0 +1,26 @@
+{
+ "experiment": "sufficiency",
+ "sweep": "sweep-nfcorpus-nomic-embed-text-latest-round4-refill.json",
+ "dataset": "nfcorpus",
+ "split": "test",
+ "config": "refill_hybrid_no_floor",
+ "model": "llama3.1:8b",
+ "top_docs": 5,
+ "word_budget": 120,
+ "temperature": 0,
+ "seed": 0,
+ "num_predict": 1,
+ "top_logprobs": 20,
+ "num_ctx": 4096,
+ "prompt": "Below are some passages and a question or claim.\nDecide whether the passages together contain enough information to answer the question, or to support or refute the claim.\n\nPassages:\n{passages}\n\nQuestion or claim: {query}\n\nDo the passages contain enough information to answer the question or to support or refute the claim? Answer with one word: Yes or No.",
+ "groups": [
+  "test",
+  "calib",
+  "offtopic",
+  "neg_quora",
+  "neg_squad",
+  "neg_near_scifact",
+  "neg_near_scidocs",
+  "near_topic"
+ ]
+}

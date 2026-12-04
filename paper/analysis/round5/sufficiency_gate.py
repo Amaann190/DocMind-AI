@@ -1,15 +1,19 @@
-"""LLM context-sufficiency gate (qwen2.5:7b, nomic round-five sweeps), analysed like classifier.py / cross_encoder_gate.py.
+"""LLM context-sufficiency gate (default qwen2.5:7b, nomic round-five sweeps), analysed like classifier.py / cross_encoder_gate.py.
 
 Run from the repo root: python paper/analysis/round5/sufficiency_gate.py [--collections scifact,nfcorpus,scidocs] [--allow-partial]
-Reads the saved scores `paper/results/round5/sufficiency-<dataset>-qwen2.5-7b.jsonl` (written by `evaluation/sufficiency.py`) and the
+    [--model qwen2.5:7b] [--results-dir paper/results/round5] [--out-dir paper/analysis/round5/out]
+Reads the saved scores `<results-dir>/sufficiency-<dataset>-<model tag>.jsonl` (written by `evaluation/sufficiency.py`) and the
 nomic sweeps; a collection is analysed only when its `.done.json` sidecar exists, otherwise it is reported as skipped.
-`--allow-partial` analyses whatever lines exist (testing only; writes out/sufficiency_gate.PARTIAL.md instead of the final file).
+Output: `<out-dir>/sufficiency_gate.md` for the default model, `<out-dir>/sufficiency_gate-<model tag>.md` for any other.
+`--allow-partial` analyses whatever lines exist (testing only; writes a `.PARTIAL.md` file instead of the final one).
 No model is called.
 """
 
 import argparse
 import json
+import re
 import sys
+from pathlib import Path
 
 import numpy as np
 from scipy.stats import rankdata
@@ -19,17 +23,28 @@ from lib5 import R5, Run5, auroc, calibrate_score, draws, neg_label, scorer_sect
 
 SCRIPT = "sufficiency_gate.py"
 EMBEDDER = "nomic"
-MODEL_TAG = "qwen2.5-7b"
+DEFAULT_MODEL = "qwen2.5:7b"
 CLIP = 1e-12
 NEAR_TOPIC = "near_topic"
 
 
-def jsonl_path(dataset):
-    return R5 / f"sufficiency-{dataset}-{MODEL_TAG}.jsonl"
+def model_tag(model):
+    """File-name tag of a chat model, as `evaluation.research.slug` (qwen2.5:7b -> qwen2.5-7b)."""
+    return re.sub(r"[^a-z0-9.]+", "-", model.lower()).strip("-")
 
 
-def done_path(dataset):
-    return R5 / f"sufficiency-{dataset}-{MODEL_TAG}.done.json"
+def jsonl_path(dataset, model=DEFAULT_MODEL, results_dir=R5):
+    return Path(results_dir) / f"sufficiency-{dataset}-{model_tag(model)}.jsonl"
+
+
+def done_path(dataset, model=DEFAULT_MODEL, results_dir=R5):
+    return Path(results_dir) / f"sufficiency-{dataset}-{model_tag(model)}.done.json"
+
+
+def output_name(model=DEFAULT_MODEL, partial=False):
+    """`sufficiency_gate.md` for the default model, `sufficiency_gate-<tag>.md` otherwise (`.PARTIAL.md` when partial)."""
+    stem = "sufficiency_gate" + ("" if model == DEFAULT_MODEL else f"-{model_tag(model)}")
+    return f"{stem}.PARTIAL.md" if partial else f"{stem}.md"
 
 
 def read_records(path):
@@ -194,10 +209,14 @@ def main():
     parser.add_argument("--collections", default=",".join(COLLECTIONS))
     parser.add_argument("--allow-partial", action="store_true",
                         help="analyse incomplete jsonl files (testing only); writes sufficiency_gate.PARTIAL.md")
+    parser.add_argument("--model", default=DEFAULT_MODEL, help="Sufficiency chat model whose saved scores are analysed")
+    parser.add_argument("--results-dir", default=str(R5), help="Folder holding the sufficiency-<dataset>-<model tag>.jsonl files")
+    parser.add_argument("--out-dir", default=str(OUT), help="Folder for the markdown output")
     args = parser.parse_args()
+    model, results_dir, out_dir = args.model, Path(args.results_dir), Path(args.out_dir)
     analyses, skipped, inputs = [], [], []
     for dataset in args.collections.split(","):
-        path, done = jsonl_path(dataset), done_path(dataset)
+        path, done = jsonl_path(dataset, model, results_dir), done_path(dataset, model, results_dir)
         if not path.exists():
             skipped.append(f"SKIP {dataset}: {rel(path)} not found")
             continue
@@ -213,8 +232,8 @@ def main():
         inputs += [rel(path), rel(done) + (" (present)" if done.exists() else " (absent: partial run)"), rel(analysis.run.path)]
     for note in skipped:
         print(note, file=sys.stderr)
-    partial = args.allow_partial and any(not a.complete or not done_path(a.dataset).exists() for a in analyses)
-    title = "LLM context-sufficiency gate (qwen2.5:7b, nomic)" + (" [PARTIAL: testing only]" if partial else "")
+    partial = args.allow_partial and any(not a.complete or not done_path(a.dataset, model, results_dir).exists() for a in analyses)
+    title = f"LLM context-sufficiency gate ({model}, nomic)" + (" [PARTIAL: testing only]" if partial else "")
     parts = [header(SCRIPT, [*inputs, "data/benchmarks/<dataset>/qrels/*.tsv"], title)]
     if partial:
         parts.append("**PARTIAL.** Run with `--allow-partial` on incomplete score files (no `.done.json`): every group is restricted to the "
@@ -223,7 +242,7 @@ def main():
                          f"{a.dataset}: " + ", ".join(f"{g} {len(ids)}/{len(ids) + a.missing[g]}" for g, ids in a.ids.items())
                          for a in analyses) + ".")
     parts.append(
-        "**Score.** For every query an LLM (`qwen2.5:7b` through Ollama, temperature 0, seed 0, one generated token, 120 words per "
+        f"**Score.** For every query an LLM (`{model}` through Ollama, temperature 0, seed 0, one generated token, 120 words per "
         "document, produced by `evaluation/sufficiency.py`) was shown the **top-5 documents only** of the saved `refill_hybrid_no_floor` "
         "list (the other gates in this directory see the top-10 or the whole list) and asked whether they contain enough information to "
         "answer the question or to support or refute the claim. The saved `p_yes` = P(yes)/(P(yes)+P(no)) from the first-token "
@@ -268,8 +287,8 @@ def main():
                      "Near-topic uses the same queries on both sides (with and without their judged documents).")
         parts.append(table(["Collection", "Negative group", "Negatives", "AUROC max dense similarity", "AUROC sufficiency",
                             "AUROC rank average"], complement_rows(analyses)))
-    OUT.mkdir(exist_ok=True)
-    out = OUT / ("sufficiency_gate.PARTIAL.md" if args.allow_partial else "sufficiency_gate.md")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out = out_dir / output_name(model, args.allow_partial)
     out.write_text("\n\n".join(parts) + "\n", encoding="utf-8")
     print(out)
 
