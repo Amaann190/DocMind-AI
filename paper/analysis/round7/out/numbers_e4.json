@@ -1,0 +1,233 @@
+[
+ {
+  "topic": "E4 primary",
+  "label": "llama3:latest refusals claim vs question (copy 1)",
+  "value": "54/100 vs 51/100; discordant only-claim 8, only-question 5; exact p 0.5811; Holm p 0.5811; does not survive Holm",
+  "md": "e4_wordmix.md",
+  "section": "1"
+ },
+ {
+  "topic": "E4 primary",
+  "label": "qwen2.5:7b refusals claim vs question (copy 1)",
+  "value": "66/100 vs 58/100; discordant only-claim 9, only-question 1; exact p 0.0215; Holm p 0.0430; survives Holm",
+  "md": "e4_wordmix.md",
+  "section": "1"
+ },
+ {
+  "topic": "E4 primary",
+  "label": "llama3.2:3b refusals claim vs question (copy 1)",
+  "value": "64/100 vs 49/100; discordant only-claim 17, only-question 2; exact p 0.0007; Holm p 0.0022; survives Holm",
+  "md": "e4_wordmix.md",
+  "section": "1"
+ },
+ {
+  "topic": "E4 data quality",
+  "label": "llama3:latest: calls that returned an application error text (counted as not refused)",
+  "value": "0 of 300",
+  "md": "e4_wordmix.md",
+  "section": "1b"
+ },
+ {
+  "topic": "E4 data quality",
+  "label": "qwen2.5:7b: calls that returned an application error text (counted as not refused)",
+  "value": "0 of 300",
+  "md": "e4_wordmix.md",
+  "section": "1b"
+ },
+ {
+  "topic": "E4 data quality",
+  "label": "llama3.2:3b: calls that returned an application error text (counted as not refused)",
+  "value": "3 of 300; claim 410 question (copy 2); claim 13 question (copy 1); claim 1368 question (copy 2)",
+  "md": "e4_wordmix.md",
+  "section": "1b"
+ },
+ {
+  "topic": "E4 primary sensitivity",
+  "label": "llama3:latest refusals excluding error-text items",
+  "value": "54/100 vs 51/100; discordant 8/5; Holm p 0.5811; claims dropped 0",
+  "md": "e4_wordmix.md",
+  "section": "1b"
+ },
+ {
+  "topic": "E4 primary sensitivity",
+  "label": "qwen2.5:7b refusals excluding error-text items",
+  "value": "66/100 vs 58/100; discordant 9/1; Holm p 0.0430; claims dropped 0",
+  "md": "e4_wordmix.md",
+  "section": "1b"
+ },
+ {
+  "topic": "E4 primary sensitivity",
+  "label": "llama3.2:3b refusals excluding error-text items",
+  "value": "63/99 vs 49/99; discordant 16/2; Holm p 0.0039; claims dropped 1",
+  "md": "e4_wordmix.md",
+  "section": "1b"
+ },
+ {
+  "topic": "E4 noise",
+  "label": "llama3:latest question copy 1 vs copy 2 refusals",
+  "value": "51 vs 51; discordant 0 / 0; identical answers 93/100",
+  "md": "e4_wordmix.md",
+  "section": "2"
+ },
+ {
+  "topic": "E4 noise",
+  "label": "qwen2.5:7b question copy 1 vs copy 2 refusals",
+  "value": "58 vs 58; discordant 0 / 0; identical answers 84/100",
+  "md": "e4_wordmix.md",
+  "section": "2"
+ },
+ {
+  "topic": "E4 noise",
+  "label": "llama3.2:3b question copy 1 vs copy 2 refusals",
+  "value": "49 vs 49; discordant 2 / 2; identical answers 83/100",
+  "md": "e4_wordmix.md",
+  "section": "2"
+ },
+ {
+  "topic": "E4 verdict v2",
+  "label": "llama3:latest claim (copy 1): correct/labelled and correct/with verdict",
+  "value": "12/62 (19.4%); 12/14 (85.7%); no verdict 48",
+  "md": "e4_wordmix.md",
+  "section": "3"
+ },
+ {
+  "topic": "E4 verdict v2",
+  "label": "llama3:latest question (copy 1): correct/labelled and correct/with verdict",
+  "value": "39/62 (62.9%); 39/42 (92.9%); no verdict 20",
+  "md": "e4_wordmix.md",
+  "section": "3"
+ },
+ {
+  "topic": "E4 verdict v2",
+  "label": "llama3:latest question (copy 2): correct/labelled and correct/with verdict",
+  "value": "39/62 (62.9%); 39/42 (92.9%); no verdict 20",
+  "md": "e4_wordmix.md",
+  "section": "3"
+ },
+ {
+  "topic": "E4 verdict v2",
+  "label": "qwen2.5:7b claim (copy 1): correct/labelled and correct/with verdict",
+  "value": "27/62 (43.5%); 27/30 (90.0%); no verdict 32",
+  "md": "e4_wordmix.md",
+  "section": "3"
+ },
+ {
+  "topic": "E4 verdict v2",
+  "label": "qwen2.5:7b question (copy 1): correct/labelled and correct/with verdict",
+  "value": "37/62 (59.7%); 37/40 (92.5%); no verdict 22",
+  "md": "e4_wordmix.md",
+  "section": "3"
+ },
+ {
+  "topic": "E4 verdict v2",
+  "label": "qwen2.5:7b question (copy 2): correct/labelled and correct/with verdict",
+  "value": "37/62 (59.7%); 37/40 (92.5%); no verdict 22",
+  "md": "e4_wordmix.md",
+  "section": "3"
+ },
+ {
+  "topic": "E4 verdict v2",
+  "label": "llama3.2:3b claim (copy 1): correct/labelled and correct/with verdict",
+  "value": "0/62 (0.0%); 0/3 (0.0%); no verdict 59",
+  "md": "e4_wordmix.md",
+  "section": "3"
+ },
+ {
+  "topic": "E4 verdict v2",
+  "label": "llama3.2:3b question (copy 1): correct/labelled and correct/with verdict",
+  "value": "28/62 (45.2%); 28/31 (90.3%); no verdict 31",
+  "md": "e4_wordmix.md",
+  "section": "3"
+ },
+ {
+  "topic": "E4 verdict v2",
+  "label": "llama3.2:3b question (copy 2): correct/labelled and correct/with verdict",
+  "value": "28/62 (45.2%); 28/32 (87.5%); no verdict 30",
+  "md": "e4_wordmix.md",
+  "section": "3"
+ },
+ {
+  "topic": "E4 retrieval",
+  "label": "llama3:latest judged abstract retrieved: claim / question copy 1 / copy 2",
+  "value": "78/100 = 78.0% [68.9%, 85.0%] / 78/100 = 78.0% [68.9%, 85.0%] / 78/100 = 78.0% [68.9%, 85.0%]; claim-vs-question discordant 2/2",
+  "md": "e4_wordmix.md",
+  "section": "4"
+ },
+ {
+  "topic": "E4 retrieval",
+  "label": "qwen2.5:7b judged abstract retrieved: claim / question copy 1 / copy 2",
+  "value": "78/100 = 78.0% [68.9%, 85.0%] / 78/100 = 78.0% [68.9%, 85.0%] / 78/100 = 78.0% [68.9%, 85.0%]; claim-vs-question discordant 2/2",
+  "md": "e4_wordmix.md",
+  "section": "4"
+ },
+ {
+  "topic": "E4 retrieval",
+  "label": "llama3.2:3b judged abstract retrieved: claim / question copy 1 / copy 2",
+  "value": "78/100 = 78.0% [68.9%, 85.0%] / 78/100 = 78.0% [68.9%, 85.0%] / 77/100 = 77.0% [67.8%, 84.2%]; claim-vs-question discordant 2/2",
+  "md": "e4_wordmix.md",
+  "section": "4"
+ },
+ {
+  "topic": "E4 verdict v1",
+  "label": "llama3:latest claim (copy 1): correct/labelled and correct/with verdict",
+  "value": "12/62 (19.4%); 12/12 (100.0%); no verdict 50",
+  "md": "e4_wordmix.md",
+  "section": "5"
+ },
+ {
+  "topic": "E4 verdict v1",
+  "label": "llama3:latest question (copy 1): correct/labelled and correct/with verdict",
+  "value": "36/62 (58.1%); 36/37 (97.3%); no verdict 25",
+  "md": "e4_wordmix.md",
+  "section": "5"
+ },
+ {
+  "topic": "E4 verdict v1",
+  "label": "llama3:latest question (copy 2): correct/labelled and correct/with verdict",
+  "value": "37/62 (59.7%); 37/38 (97.4%); no verdict 24",
+  "md": "e4_wordmix.md",
+  "section": "5"
+ },
+ {
+  "topic": "E4 verdict v1",
+  "label": "qwen2.5:7b claim (copy 1): correct/labelled and correct/with verdict",
+  "value": "27/62 (43.5%); 27/28 (96.4%); no verdict 34",
+  "md": "e4_wordmix.md",
+  "section": "5"
+ },
+ {
+  "topic": "E4 verdict v1",
+  "label": "qwen2.5:7b question (copy 1): correct/labelled and correct/with verdict",
+  "value": "35/62 (56.5%); 35/37 (94.6%); no verdict 25",
+  "md": "e4_wordmix.md",
+  "section": "5"
+ },
+ {
+  "topic": "E4 verdict v1",
+  "label": "qwen2.5:7b question (copy 2): correct/labelled and correct/with verdict",
+  "value": "35/62 (56.5%); 35/37 (94.6%); no verdict 25",
+  "md": "e4_wordmix.md",
+  "section": "5"
+ },
+ {
+  "topic": "E4 verdict v1",
+  "label": "llama3.2:3b claim (copy 1): correct/labelled and correct/with verdict",
+  "value": "0/62 (0.0%); 0/0; no verdict 62",
+  "md": "e4_wordmix.md",
+  "section": "5"
+ },
+ {
+  "topic": "E4 verdict v1",
+  "label": "llama3.2:3b question (copy 1): correct/labelled and correct/with verdict",
+  "value": "20/62 (32.3%); 20/22 (90.9%); no verdict 40",
+  "md": "e4_wordmix.md",
+  "section": "5"
+ },
+ {
+  "topic": "E4 verdict v1",
+  "label": "llama3.2:3b question (copy 2): correct/labelled and correct/with verdict",
+  "value": "19/62 (30.6%); 19/21 (90.5%); no verdict 41",
+  "md": "e4_wordmix.md",
+  "section": "5"
+ }
+]

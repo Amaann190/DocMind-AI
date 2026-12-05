@@ -11,7 +11,6 @@ No model is called.
 """
 
 import argparse
-import re
 import sys
 from pathlib import Path
 
@@ -23,7 +22,7 @@ sys.path.insert(0, str(HERE.parent / "round5"))
 from common5 import RESULTS, load, rel, table  # noqa: E402
 from endtoend5 import CONDITIONS, MODELS, declined, wilson_cell  # noqa: E402
 from evaluation import stats  # noqa: E402
-from evaluation.endtoend import endtoend_output_name, parse_verdict  # noqa: E402
+from evaluation.endtoend import endtoend_output_name, parse_verdict, parse_verdict_v2  # noqa: E402  (rule v2 lives in evaluation/endtoend.py since round seven)
 
 SCRIPT = "endtoend6.py"
 OUT = HERE / "out"
@@ -53,31 +52,6 @@ def mcnemar(first, second):
     only_first = sum(bool(first[i]) and not second[i] for i in ids)
     only_second = sum(bool(second[i]) and not first[i] for i in ids)
     return only_first, only_second, len(ids), stats.mcnemar_exact(only_first, only_second)
-
-
-_LEAD = " \t\r\n*#>-_`'\"\u2018\u2019\u201c\u201d"
-_ATTRIBUTION = re.compile(r"^(according to|based on|from)\b[^,]{0,80},\s*", re.I)
-_CONTRADICT_PHRASES = re.compile(r"\b(not true|is false|are false|incorrect|not supported|not the case)\b", re.I)
-_SUPPORT_PHRASES = re.compile(r"\b(it is true|is true|this is true)\b", re.I)
-_NEGATED_VERB = re.compile(r"\b(?:(?:is|are|was|were|does|do|did|has|have|can) not|isn't|aren't|doesn't|don't|didn't)\b", re.I)
-
-
-def parse_verdict_v2(answer):
-    """Rule v2 (primary): leading yes/no after stripping markdown, quotes and one attribution clause; else phrase rules on the first sentence."""
-    text = (answer or "").lstrip(_LEAD)
-    text = _ATTRIBUTION.sub("", text, count=1).lstrip(_LEAD)
-    if re.match(r"yes\b", text, re.I):
-        return "SUPPORT"
-    if re.match(r"no\b", text, re.I):
-        return "CONTRADICT"
-    first = re.split(r"\. |\n", text, maxsplit=1)[0]
-    if _CONTRADICT_PHRASES.search(first):
-        return "CONTRADICT"
-    if _SUPPORT_PHRASES.search(first):
-        return "SUPPORT"
-    if _NEGATED_VERB.search(first):
-        return "CONTRADICT"
-    return None
 
 
 def verdict_of(record, rule="v2"):

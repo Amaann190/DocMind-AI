@@ -1,0 +1,345 @@
+[
+ {
+  "topic": "E5 Table I",
+  "label": "nomic: DocMind dense / BM25 / hybrid nDCG@10 (648 test queries)",
+  "value": "0.3573 / 0.2145 / 0.3367",
+  "md": "e5_fiqa.md",
+  "section": "1"
+ },
+ {
+  "topic": "E5 Table I",
+  "label": "nomic: hybrid minus dense Δ [95% CI] (sweep paired bootstrap)",
+  "value": "-0.0206 [-0.0370, -0.0046]; CI excludes 0",
+  "md": "e5_fiqa.md",
+  "section": "1"
+ },
+ {
+  "topic": "E5 rule",
+  "label": "nomic: DocMind hybrid vs DocMind dense on FiQA (paper rule: report fusion result on the non-scientific collection)",
+  "value": "hybrid below dense (-0.0206 [-0.0370, -0.0046])",
+  "md": "e5_fiqa.md",
+  "section": "1"
+ },
+ {
+  "topic": "E5 Table I",
+  "label": "nomic: plain BM25 / dense / RRF / convex nDCG@10",
+  "value": "0.2208 / 0.3595 / 0.3204 / 0.3729",
+  "md": "e5_fiqa.md",
+  "section": "1"
+ },
+ {
+  "topic": "E5 Table I",
+  "label": "nomic: best plain baseline = convex (0.3729); hybrid minus best / dense minus best [CI] (descriptive)",
+  "value": "-0.0363 [-0.0510, -0.0218] / -0.0157 [-0.0222, -0.0091]",
+  "md": "e5_fiqa.md",
+  "section": "1"
+ },
+ {
+  "topic": "E5 Table I",
+  "label": "minilm: DocMind dense / BM25 / hybrid nDCG@10 (648 test queries)",
+  "value": "0.3486 / 0.2145 / 0.3459",
+  "md": "e5_fiqa.md",
+  "section": "1"
+ },
+ {
+  "topic": "E5 Table I",
+  "label": "minilm: hybrid minus dense Δ [95% CI] (sweep paired bootstrap)",
+  "value": "-0.0026 [-0.0187, +0.0131]; CI includes 0",
+  "md": "e5_fiqa.md",
+  "section": "1"
+ },
+ {
+  "topic": "E5 rule",
+  "label": "minilm: DocMind hybrid vs DocMind dense on FiQA (paper rule: report fusion result on the non-scientific collection)",
+  "value": "hybrid not detectably different from dense (-0.0026 [-0.0187, +0.0131])",
+  "md": "e5_fiqa.md",
+  "section": "1"
+ },
+ {
+  "topic": "E5 Table I",
+  "label": "minilm: plain BM25 / dense / RRF / convex nDCG@10",
+  "value": "0.2208 / 0.3511 / 0.3296 / 0.3671",
+  "md": "e5_fiqa.md",
+  "section": "1"
+ },
+ {
+  "topic": "E5 Table I",
+  "label": "minilm: best plain baseline = convex (0.3671); hybrid minus best / dense minus best [CI] (descriptive)",
+  "value": "-0.0211 [-0.0354, -0.0071] / -0.0185 [-0.0263, -0.0110]",
+  "md": "e5_fiqa.md",
+  "section": "1"
+ },
+ {
+  "topic": "E5 Table II",
+  "label": "nomic default 0.50 (floor 0.50): nDCG none -> floor, Δ [CI], Hit@10, newly empty answerable, rejected SciFact claims (off-topic)/Quora/SQuAD (no floor / floor, of 300)",
+  "value": "0.3367 → 0.3367; +0.0000 [+0.0000, +0.0000]; Hit@10 396 → 396; newly empty 0 (total empty 0 → 0); SciFact claims (off-topic) 0/300 -> 0/300; Quora 0/300 -> 0/300; SQuAD 0/300 -> 0/300",
+  "md": "e5_fiqa.md",
+  "section": "2"
+ },
+ {
+  "topic": "E5 Table II",
+  "label": "nomic f* Hit@10 rule (floor 0.70): nDCG none -> floor, Δ [CI], Hit@10, newly empty answerable, rejected SciFact claims (off-topic)/Quora/SQuAD (no floor / floor, of 300)",
+  "value": "0.3367 → 0.3288; -0.0079 [-0.0166, +0.0004]; Hit@10 396 → 389; newly empty 4 (total empty 0 → 4); SciFact claims (off-topic) 0/300 -> 249/300; Quora 0/300 -> 37/300; SQuAD 0/300 -> 75/300",
+  "md": "e5_fiqa.md",
+  "section": "2"
+ },
+ {
+  "topic": "E5 Table II",
+  "label": "nomic quality-bounded (post hoc) (floor 0.70): nDCG none -> floor, Δ [CI], Hit@10, newly empty answerable, rejected SciFact claims (off-topic)/Quora/SQuAD (no floor / floor, of 300)",
+  "value": "0.3367 → 0.3288; -0.0079 [-0.0166, +0.0004]; Hit@10 396 → 389; newly empty 4 (total empty 0 → 4); SciFact claims (off-topic) 0/300 -> 249/300; Quora 0/300 -> 37/300; SQuAD 0/300 -> 75/300",
+  "md": "e5_fiqa.md",
+  "section": "2"
+ },
+ {
+  "topic": "E5 Table II",
+  "label": "nomic: f* (Hit@10 rule on 100 dev queries) and bootstrap selection share",
+  "value": "0.70; share 72.42%; quality-bounded 0.70",
+  "md": "e5_fiqa.md",
+  "section": "2"
+ },
+ {
+  "topic": "E5 Table II",
+  "label": "minilm default 0.50 (floor 0.50): nDCG none -> floor, Δ [CI], Hit@10, newly empty answerable, rejected SciFact claims (off-topic)/Quora/SQuAD (no floor / floor, of 300)",
+  "value": "0.3459 → 0.3459; -0.0000 [-0.0057, +0.0054]; Hit@10 403 → 403; newly empty 0 (total empty 0 → 0); SciFact claims (off-topic) 81/300 -> 244/300; Quora 3/300 -> 32/300; SQuAD 9/300 -> 70/300",
+  "md": "e5_fiqa.md",
+  "section": "2"
+ },
+ {
+  "topic": "E5 Table II",
+  "label": "minilm f* Hit@10 rule (floor 0.55): nDCG none -> floor, Δ [CI], Hit@10, newly empty answerable, rejected SciFact claims (off-topic)/Quora/SQuAD (no floor / floor, of 300)",
+  "value": "0.3459 → 0.3346; -0.0113 [-0.0205, -0.0028]; Hit@10 403 → 390; newly empty 1 (total empty 0 → 1); SciFact claims (off-topic) 81/300 -> 249/300; Quora 3/300 -> 36/300; SQuAD 9/300 -> 75/300",
+  "md": "e5_fiqa.md",
+  "section": "2"
+ },
+ {
+  "topic": "E5 Table II",
+  "label": "minilm quality-bounded (post hoc) (floor 0.55): nDCG none -> floor, Δ [CI], Hit@10, newly empty answerable, rejected SciFact claims (off-topic)/Quora/SQuAD (no floor / floor, of 300)",
+  "value": "0.3459 → 0.3346; -0.0113 [-0.0205, -0.0028]; Hit@10 403 → 390; newly empty 1 (total empty 0 → 1); SciFact claims (off-topic) 81/300 -> 249/300; Quora 3/300 -> 36/300; SQuAD 9/300 -> 75/300",
+  "md": "e5_fiqa.md",
+  "section": "2"
+ },
+ {
+  "topic": "E5 Table II",
+  "label": "minilm: f* (Hit@10 rule on 100 dev queries) and bootstrap selection share",
+  "value": "0.55; share 54.48%; quality-bounded 0.55",
+  "md": "e5_fiqa.md",
+  "section": "2"
+ },
+ {
+  "topic": "E5 gates",
+  "label": "fiqa / nomic: DocMind default 0.50: kept; Δ nDCG; rejected SciFact claims (off-topic) / Quora / SQuAD / near-topic",
+  "value": "648/648; +0.0000 [+0.0000, +0.0000]; 0/300; 0/300; 0/300; 0/648",
+  "md": "e5_fiqa.md",
+  "section": "3"
+ },
+ {
+  "topic": "E5 gates",
+  "label": "fiqa / nomic: DocMind f* Hit@10 rule (0.70): kept; Δ nDCG; rejected SciFact claims (off-topic) / Quora / SQuAD / near-topic",
+  "value": "644/648; -0.0079 [-0.0166, +0.0004]; 249/300; 37/300; 75/300; 5/648",
+  "md": "e5_fiqa.md",
+  "section": "3"
+ },
+ {
+  "topic": "E5 gates",
+  "label": "fiqa / nomic: Max-sim calibrated, grid (0.6500): kept; Δ nDCG; rejected SciFact claims (off-topic) / Quora / SQuAD / near-topic",
+  "value": "642/648; -0.0017 [-0.0050, +0.0000]; 247/300; 186/300; 211/300; 12/648",
+  "md": "e5_fiqa.md",
+  "section": "3"
+ },
+ {
+  "topic": "E5 gates",
+  "label": "fiqa / minilm: DocMind default 0.50: kept; Δ nDCG; rejected SciFact claims (off-topic) / Quora / SQuAD / near-topic",
+  "value": "648/648; -0.0000 [-0.0057, +0.0054]; 244/300; 32/300; 70/300; 0/648",
+  "md": "e5_fiqa.md",
+  "section": "3"
+ },
+ {
+  "topic": "E5 gates",
+  "label": "fiqa / minilm: DocMind f* Hit@10 rule (0.55): kept; Δ nDCG; rejected SciFact claims (off-topic) / Quora / SQuAD / near-topic",
+  "value": "647/648; -0.0113 [-0.0206, -0.0028]; 249/300; 36/300; 75/300; 3/648",
+  "md": "e5_fiqa.md",
+  "section": "3"
+ },
+ {
+  "topic": "E5 gates",
+  "label": "fiqa / minilm: Max-sim calibrated, grid (0.4500): kept; Δ nDCG; rejected SciFact claims (off-topic) / Quora / SQuAD / near-topic",
+  "value": "646/648; -0.0015 [-0.0046, +0.0000]; 265/300; 163/300; 186/300; 5/648",
+  "md": "e5_fiqa.md",
+  "section": "3"
+ },
+ {
+  "topic": "E5 Table III",
+  "label": "fiqa / nomic: max-sim AUROC vs SciFact claims (off-topic)",
+  "value": "0.988",
+  "md": "e5_fiqa.md",
+  "section": "4A"
+ },
+ {
+  "topic": "E5 Table III",
+  "label": "fiqa / nomic: max-sim AUROC vs Quora",
+  "value": "0.954",
+  "md": "e5_fiqa.md",
+  "section": "4A"
+ },
+ {
+  "topic": "E5 Table III",
+  "label": "fiqa / nomic: max-sim AUROC vs SQuAD",
+  "value": "0.972",
+  "md": "e5_fiqa.md",
+  "section": "4A"
+ },
+ {
+  "topic": "E5 Table III",
+  "label": "fiqa / nomic: max-sim AUROC vs near-topic",
+  "value": "0.599",
+  "md": "e5_fiqa.md",
+  "section": "4A"
+ },
+ {
+  "topic": "E5 Table III",
+  "label": "fiqa / minilm: max-sim AUROC vs SciFact claims (off-topic)",
+  "value": "0.992",
+  "md": "e5_fiqa.md",
+  "section": "4A"
+ },
+ {
+  "topic": "E5 Table III",
+  "label": "fiqa / minilm: max-sim AUROC vs Quora",
+  "value": "0.960",
+  "md": "e5_fiqa.md",
+  "section": "4A"
+ },
+ {
+  "topic": "E5 Table III",
+  "label": "fiqa / minilm: max-sim AUROC vs SQuAD",
+  "value": "0.968",
+  "md": "e5_fiqa.md",
+  "section": "4A"
+ },
+ {
+  "topic": "E5 Table III",
+  "label": "fiqa / minilm: max-sim AUROC vs near-topic",
+  "value": "0.596",
+  "md": "e5_fiqa.md",
+  "section": "4A"
+ },
+ {
+  "topic": "E5 Table III held-out calibrated",
+  "label": "fiqa / nomic: max-sim calibrated continuously (threshold 0.6565, Hit@10 55 of 56 on 100 dev queries)",
+  "value": "kept 641/648; Δ nDCG@10 -0.0017 [-0.0050, +0.0000]; rejected SciFact claims (off-topic) 261/300 / Quora 200/300 / SQuAD 227/300 / near-topic 17/648",
+  "md": "e5_fiqa.md",
+  "section": "4B"
+ },
+ {
+  "topic": "E5 Table III matched retention (descriptive; thresholds set on test queries)",
+  "label": "fiqa / nomic: DocMind f* (Hit@10 rule), retention target 644/648: DocMind floor 0.70",
+  "value": "kept 644/648; Δ nDCG@10 -0.0079 [-0.0166, +0.0004]; rejected SciFact claims (off-topic) 249/300 / Quora 37/300 / SQuAD 75/300 / near-topic 5/648",
+  "md": "e5_fiqa.md",
+  "section": "4C"
+ },
+ {
+  "topic": "E5 Table III matched retention (descriptive; thresholds set on test queries)",
+  "label": "fiqa / nomic: DocMind f* (Hit@10 rule), retention target 644/648: max-sim matched at 0.6434",
+  "value": "kept 644/648; Δ nDCG@10 +0.0000 [+0.0000, +0.0000]; rejected SciFact claims (off-topic) 234/300 / Quora 172/300 / SQuAD 199/300 / near-topic 10/648",
+  "md": "e5_fiqa.md",
+  "section": "4C"
+ },
+ {
+  "topic": "E5 Table III matched retention (descriptive; thresholds set on test queries)",
+  "label": "fiqa / nomic: DocMind default floor 0.50, retention target 648/648: DocMind floor 0.50",
+  "value": "kept 648/648; Δ nDCG@10 +0.0000 [+0.0000, +0.0000]; rejected SciFact claims (off-topic) 0/300 / Quora 0/300 / SQuAD 0/300 / near-topic 0/648",
+  "md": "e5_fiqa.md",
+  "section": "4C"
+ },
+ {
+  "topic": "E5 Table III matched retention (descriptive; thresholds set on test queries)",
+  "label": "fiqa / nomic: DocMind default floor 0.50, retention target 648/648: max-sim matched at 0.5984",
+  "value": "kept 648/648; Δ nDCG@10 +0.0000 [+0.0000, +0.0000]; rejected SciFact claims (off-topic) 103/300 / Quora 62/300 / SQuAD 63/300 / near-topic 0/648",
+  "md": "e5_fiqa.md",
+  "section": "4C"
+ },
+ {
+  "topic": "E5 Table III held-out calibrated",
+  "label": "fiqa / minilm: max-sim calibrated continuously (threshold 0.4890, Hit@10 59 of 60 on 100 dev queries)",
+  "value": "kept 637/648; Δ nDCG@10 -0.0022 [-0.0060, +0.0000]; rejected SciFact claims (off-topic) 282/300 / Quora 216/300 / SQuAD 235/300 / near-topic 19/648",
+  "md": "e5_fiqa.md",
+  "section": "4B"
+ },
+ {
+  "topic": "E5 Table III matched retention (descriptive; thresholds set on test queries)",
+  "label": "fiqa / minilm: DocMind f* (Hit@10 rule), retention target 647/648: DocMind floor 0.55",
+  "value": "kept 647/648; Δ nDCG@10 -0.0113 [-0.0206, -0.0028]; rejected SciFact claims (off-topic) 249/300 / Quora 36/300 / SQuAD 75/300 / near-topic 3/648",
+  "md": "e5_fiqa.md",
+  "section": "4C"
+ },
+ {
+  "topic": "E5 Table III matched retention (descriptive; thresholds set on test queries)",
+  "label": "fiqa / minilm: DocMind f* (Hit@10 rule), retention target 647/648: max-sim matched at 0.4302",
+  "value": "kept 647/648; Δ nDCG@10 +0.0000 [+0.0000, +0.0000]; rejected SciFact claims (off-topic) 255/300 / Quora 145/300 / SQuAD 157/300 / near-topic 4/648",
+  "md": "e5_fiqa.md",
+  "section": "4C"
+ },
+ {
+  "topic": "E5 Table III matched retention (descriptive; thresholds set on test queries)",
+  "label": "fiqa / minilm: DocMind default floor 0.50, retention target 648/648: DocMind floor 0.50",
+  "value": "kept 648/648; Δ nDCG@10 -0.0000 [-0.0057, +0.0054]; rejected SciFact claims (off-topic) 244/300 / Quora 32/300 / SQuAD 70/300 / near-topic 0/648",
+  "md": "e5_fiqa.md",
+  "section": "4C"
+ },
+ {
+  "topic": "E5 Table III matched retention (descriptive; thresholds set on test queries)",
+  "label": "fiqa / minilm: DocMind default floor 0.50, retention target 648/648: max-sim matched at 0.4126",
+  "value": "kept 648/648; Δ nDCG@10 +0.0000 [+0.0000, +0.0000]; rejected SciFact claims (off-topic) 238/300 / Quora 118/300 / SQuAD 137/300 / near-topic 2/648",
+  "md": "e5_fiqa.md",
+  "section": "4C"
+ },
+ {
+  "topic": "E5 sufficiency (qwen P1, FiQA)",
+  "label": "threshold; kept; Δ nDCG@10 [CI]",
+  "value": "-18.1494; 619/648 (95.5%); -0.0064 [-0.0120, -0.0022]",
+  "md": "e5_fiqa.md",
+  "section": "5 (B)"
+ },
+ {
+  "topic": "E5 sufficiency (qwen P1, FiQA)",
+  "label": "rejected SciFact claims (off-topic) / Quora / SQuAD / near-topic",
+  "value": "285/300 (95.0%); 178/300 (59.3%); 244/300 (81.3%); 62/648 (9.6%)",
+  "md": "e5_fiqa.md",
+  "section": "5 (B)"
+ },
+ {
+  "topic": "E5 sufficiency (qwen P1, FiQA)",
+  "label": "AUROC vs off-topic claims / Quora / SQuAD / near-topic",
+  "value": "0.992 / 0.882 / 0.948 / 0.605",
+  "md": "e5_fiqa.md",
+  "section": "5 (A)"
+ },
+ {
+  "topic": "E5 Table III all columns",
+  "label": "fiqa / nomic grid: FiQA DM/MS rejected %, kept DM/MS, Δ MS−DM [CI], Near DM/MS %",
+  "value": "83.0/82.3; 644/642; +0.0062 [-0.0023, +0.0151] (interval includes 0); 0.8/1.9",
+  "md": "e5_fiqa.md",
+  "section": "6"
+ },
+ {
+  "topic": "E5 Table III all columns",
+  "label": "fiqa / nomic cont: FiQA DM/MS rejected %, kept DM/MS, Δ MS−DM [CI], Near DM/MS %",
+  "value": "83.0/87.0; 644/641; +0.0062 [-0.0023, +0.0151] (interval includes 0); 0.8/2.6",
+  "md": "e5_fiqa.md",
+  "section": "6"
+ },
+ {
+  "topic": "E5 Table III all columns",
+  "label": "fiqa / minilm grid: FiQA DM/MS rejected %, kept DM/MS, Δ MS−DM [CI], Near DM/MS %",
+  "value": "83.0/88.3; 647/646; +0.0098 [+0.0004, +0.0197] (interval excludes 0); 0.5/0.8",
+  "md": "e5_fiqa.md",
+  "section": "6"
+ },
+ {
+  "topic": "E5 Table III all columns",
+  "label": "fiqa / minilm cont: FiQA DM/MS rejected %, kept DM/MS, Δ MS−DM [CI], Near DM/MS %",
+  "value": "83.3/94.0; 645/637; +0.0107 [+0.0010, +0.0209] (interval excludes 0); 0.9/2.9",
+  "md": "e5_fiqa.md",
+  "section": "6"
+ }
+]

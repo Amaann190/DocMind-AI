@@ -1,0 +1,128 @@
+[
+ {
+  "topic": "E6 qwen P1 vs P2",
+  "label": "scifact P1: threshold; kept; Δ nDCG@10; near-topic rejected; AUROC vs FiQA; AUROC vs near-topic",
+  "value": "-27.6310; 300/300 (100.0%); +0.0000 [+0.0000, +0.0000]; 0/300 (0.0%); 0.968; 0.731",
+  "md": "e6_prompt2.md",
+  "section": "2"
+ },
+ {
+  "topic": "E6 qwen P1 vs P2",
+  "label": "scifact P1: rejected FiQA / Quora / SQuAD / Near-domain (nfcorpus queries) / Near-domain (scidocs queries)",
+  "value": "0/300 (0.0%); 0/300 (0.0%); 0/300 (0.0%); 0/300 (0.0%); 0/300 (0.0%)",
+  "md": "e6_prompt2.md",
+  "section": "2"
+ },
+ {
+  "topic": "E6 qwen P1 vs P2",
+  "label": "scifact P2: threshold; kept; Δ nDCG@10; near-topic rejected; AUROC vs FiQA; AUROC vs near-topic",
+  "value": "-23.4408; 298/300 (99.3%); -0.0033 [-0.0100, +0.0000]; 10/300 (3.3%); 0.949; 0.722",
+  "md": "e6_prompt2.md",
+  "section": "2"
+ },
+ {
+  "topic": "E6 qwen P1 vs P2",
+  "label": "scifact P2: rejected FiQA / Quora / SQuAD / Near-domain (nfcorpus queries) / Near-domain (scidocs queries)",
+  "value": "178/300 (59.3%); 131/300 (43.7%); 115/300 (38.3%); 19/300 (6.3%); 152/300 (50.7%)",
+  "md": "e6_prompt2.md",
+  "section": "2"
+ },
+ {
+  "topic": "E6 qwen P1 vs P2",
+  "label": "nfcorpus P1: threshold; kept; Δ nDCG@10; near-topic rejected; AUROC vs FiQA; AUROC vs near-topic",
+  "value": "-20.2262; 283/323 (87.6%); -0.0116 [-0.0192, -0.0051]; 109/323 (33.7%); 0.968; 0.677",
+  "md": "e6_prompt2.md",
+  "section": "2"
+ },
+ {
+  "topic": "E6 qwen P1 vs P2",
+  "label": "nfcorpus P1: rejected FiQA / Quora / SQuAD / Near-domain (scifact queries) / Near-domain (scidocs queries)",
+  "value": "276/300 (92.0%); 268/300 (89.3%); 271/300 (90.3%); 251/300 (83.7%); 288/300 (96.0%)",
+  "md": "e6_prompt2.md",
+  "section": "2"
+ },
+ {
+  "topic": "E6 qwen P1 vs P2",
+  "label": "nfcorpus P2: threshold; kept; Δ nDCG@10; near-topic rejected; AUROC vs FiQA; AUROC vs near-topic",
+  "value": "-20.6079; 298/323 (92.3%); -0.0060 [-0.0120, -0.0014]; 78/323 (24.1%); 0.966; 0.672",
+  "md": "e6_prompt2.md",
+  "section": "2"
+ },
+ {
+  "topic": "E6 qwen P1 vs P2",
+  "label": "nfcorpus P2: rejected FiQA / Quora / SQuAD / Near-domain (scifact queries) / Near-domain (scidocs queries)",
+  "value": "260/300 (86.7%); 235/300 (78.3%); 240/300 (80.0%); 215/300 (71.7%); 276/300 (92.0%)",
+  "md": "e6_prompt2.md",
+  "section": "2"
+ },
+ {
+  "topic": "E6 qwen P1 vs P2",
+  "label": "scidocs P1: threshold; kept; Δ nDCG@10; near-topic rejected; AUROC vs FiQA; AUROC vs near-topic",
+  "value": "-22.8991; 879/900 (97.7%); -0.0023 [-0.0045, -0.0005]; 33/900 (3.7%); 0.898; 0.541",
+  "md": "e6_prompt2.md",
+  "section": "2"
+ },
+ {
+  "topic": "E6 qwen P1 vs P2",
+  "label": "scidocs P1: rejected FiQA / Quora / SQuAD / Near-domain (scifact queries) / Near-domain (nfcorpus queries)",
+  "value": "170/300 (56.7%); 175/300 (58.3%); 225/300 (75.0%); 204/300 (68.0%); 116/300 (38.7%)",
+  "md": "e6_prompt2.md",
+  "section": "2"
+ },
+ {
+  "topic": "E6 qwen P1 vs P2",
+  "label": "scidocs P2: threshold; kept; Δ nDCG@10; near-topic rejected; AUROC vs FiQA; AUROC vs near-topic",
+  "value": "-21.7707; 884/900 (98.2%); -0.0012 [-0.0028, -0.0001]; 27/900 (3.0%); 0.840; 0.539",
+  "md": "e6_prompt2.md",
+  "section": "2"
+ },
+ {
+  "topic": "E6 qwen P1 vs P2",
+  "label": "scidocs P2: rejected FiQA / Quora / SQuAD / Near-domain (scifact queries) / Near-domain (nfcorpus queries)",
+  "value": "107/300 (35.7%); 116/300 (38.7%); 163/300 (54.3%); 153/300 (51.0%); 73/300 (24.3%)",
+  "md": "e6_prompt2.md",
+  "section": "2"
+ },
+ {
+  "topic": "E6 rule X",
+  "label": "X = max near-topic rejection over ALL gates (all rows incl. descriptive matched-retention rows)",
+  "value": "109/323 (33.7%); round5/out/sufficiency_gate.md; nfcorpus / nomic: sufficiency (log-odds) (calibrated, threshold -20.2262)",
+  "md": "e6_prompt2.md",
+  "section": "3"
+ },
+ {
+  "topic": "E6 rule X",
+  "label": "X over held-out calibrated rows only",
+  "value": "109/323 (33.7%); round5/out/sufficiency_gate.md; nfcorpus / nomic: sufficiency (log-odds) (calibrated, threshold -20.2262)",
+  "md": "e6_prompt2.md",
+  "section": "3"
+ },
+ {
+  "topic": "E6 rule X",
+  "label": "max near-topic rejection, all earlier gates (rounds 5-6)",
+  "value": "109/323 (33.7%); nfcorpus / nomic: sufficiency (log-odds) (calibrated, threshold -20.2262)",
+  "md": "e6_prompt2.md",
+  "section": "3"
+ },
+ {
+  "topic": "E6 rule X",
+  "label": "max near-topic rejection, E6 (qwen2.5:7b prompt 2) sections",
+  "value": "78/323 (24.1%); nfcorpus / nomic: sufficiency P2 (log-odds) (calibrated, threshold -20.6079)",
+  "md": "e6_prompt2.md",
+  "section": "3"
+ },
+ {
+  "topic": "E6 rule X",
+  "label": "max near-topic rejection, FiQA rows (E5)",
+  "value": "62/648 (9.6%); fiqa / nomic: sufficiency (log-odds) (calibrated, threshold -18.1494)",
+  "md": "e6_prompt2.md",
+  "section": "3"
+ },
+ {
+  "topic": "E6 rule X",
+  "label": "Lesson-4 rule (majority of near-topic rejected at >= 90% answerable kept)",
+  "value": "NOT fired; rows with a majority: 0",
+  "md": "e6_prompt2.md",
+  "section": "3"
+ }
+]

@@ -42,6 +42,15 @@ PROMPT = (
     "Do the passages contain enough information to answer the question or to support or refute the claim? "
     "Answer with one word: Yes or No."
 )
+# Round-seven prompt P2 (pre-registered wording, ``claims.md`` R7 E6): passages must state the answer; same-topic passages do not count.
+PROMPT_P2 = (
+    "You will see numbered passages and then a query, which is a question or a claim.\n\n"
+    "Passages:\n{passages}\n\n"
+    "Query: {query}\n\n"
+    "Do the passages state the answer to the question, or state evidence that supports or refutes the claim? "
+    "A passage on the same topic that does not state it does not count. Answer with one word: Yes or No."
+)
+PROMPTS = {"p1": PROMPT, "p2": PROMPT_P2}
 
 
 def truncate_words(text, budget=WORD_BUDGET):
@@ -49,9 +58,9 @@ def truncate_words(text, budget=WORD_BUDGET):
     return " ".join(text.split()[:budget])
 
 
-def build_prompt(query, passages, budget=WORD_BUDGET):
+def build_prompt(query, passages, budget=WORD_BUDGET, prompt=PROMPT):
     numbered = "\n\n".join(f"[{number}] {truncate_words(text, budget)}" for number, text in enumerate(passages, 1))
-    return PROMPT.format(passages=numbered, query=query.strip())
+    return prompt.format(passages=numbered, query=query.strip())
 
 
 def p_yes_from_logprobs(entry):
@@ -139,7 +148,7 @@ def done_keys(path):
 
 
 def run(rows, corpus, groups, *, config, model, endpoint, out, relevant=None, limit=0, budget=WORD_BUDGET,
-        count=TOP_DOCS, query=ask, clock=time.perf_counter, log=print):
+        count=TOP_DOCS, query=ask, clock=time.perf_counter, log=print, prompt=PROMPT):
     """Score every pending (group, query); return the number of new records. ``query`` is injectable for tests."""
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -155,9 +164,9 @@ def run(rows, corpus, groups, *, config, model, endpoint, out, relevant=None, li
                 record = {"group": group, "id": qid, "query": text, "config": config, "model": model, "doc_ids": docs,
                           "n_docs": len(docs), "removed_relevant": removed, "word_budget": budget}
                 if docs:
-                    prompt = build_prompt(text, [corpus[doc] for doc in docs], budget)
+                    question = build_prompt(text, [corpus[doc] for doc in docs], budget, prompt)
                     began = clock()
-                    response = query(endpoint, model, prompt)
+                    response = query(endpoint, model, question)
                     record["latency_ms"] = round((clock() - began) * 1000)
                     record["p_yes"], record["source"], record["token"] = parse_response(response)
                     record["prompt_tokens"] = response.get("prompt_eval_count")
@@ -182,7 +191,7 @@ def done_path(out):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--sweep", required=True, help="Sweep JSON (a round-5 --round4-scores --refill run)")
-    parser.add_argument("--dataset", required=True, choices=["scifact", "nfcorpus", "scidocs"])
+    parser.add_argument("--dataset", required=True, choices=["scifact", "nfcorpus", "scidocs", "fiqa"])
     parser.add_argument("--config", default=DEFAULT_CONFIG)
     parser.add_argument("--groups", default="all",
                         help="Comma-separated sweep row groups and/or near_topic; 'all' = every group in the sweep + near_topic")
@@ -192,6 +201,9 @@ def main(argv=None):
     parser.add_argument("--top", type=int, default=TOP_DOCS)
     parser.add_argument("--words", type=int, default=WORD_BUDGET, help="Words kept from each document (title + text)")
     parser.add_argument("--limit", type=int, default=0, help="At most this many queries per group (timing runs)")
+    parser.add_argument("--prompt-variant", choices=list(PROMPTS), default="p1",
+                        help="p1 = the round-five prompt (default); p2 = the round-seven prompt (passages must state the answer). "
+                             "Name the output file with a -p2 stem")
     args = parser.parse_args(argv)
     sweep_path = Path(args.sweep)
     if not sweep_path.exists():
@@ -215,11 +227,12 @@ def main(argv=None):
     meta = {"experiment": "sufficiency", "sweep": sweep_path.name, "dataset": args.dataset, "split": sweep.get("split"),
             "config": args.config, "model": args.model, "top_docs": args.top, "word_budget": args.words,
             "temperature": 0, "seed": 0, "num_predict": 1, "top_logprobs": TOP_LOGPROBS, "num_ctx": NUM_CTX,
-            "prompt": PROMPT, "groups": groups}
+            "prompt": PROMPTS[args.prompt_variant], "prompt_variant": args.prompt_variant, "groups": groups}
     meta_path(args.out).write_text(json.dumps(meta, indent=1), encoding="utf-8")
     started = time.perf_counter()
     written = run(rows, corpus, groups, config=args.config, model=args.model, endpoint=args.endpoint, out=args.out,
-                  relevant=relevant, limit=args.limit, budget=args.words, count=args.top)
+                  relevant=relevant, limit=args.limit, budget=args.words, count=args.top,
+                  prompt=PROMPTS[args.prompt_variant])
     seconds = round(time.perf_counter() - started)
     lines = [json.loads(line) for line in Path(args.out).read_text(encoding="utf-8").splitlines() if line.strip()]
     sources = {}

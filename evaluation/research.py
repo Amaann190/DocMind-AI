@@ -193,7 +193,7 @@ def calibration_split(dataset, split):
     """
     if dataset == "scifact":
         return "train" if split == "test" else "test"
-    if dataset == "nfcorpus":
+    if dataset in ("nfcorpus", "fiqa"):
         return "dev" if split in ("test", "train") else "train"
     return None
 
@@ -274,21 +274,25 @@ def sweep(args):
         raise SystemExit("--refill requires --round4-scores")
     if args.round4_scores:
         from evaluation import round4
-        if args.dataset not in {"scifact", "nfcorpus", "scidocs"} or args.keyword_min_terms != 1:
-            raise SystemExit("--round4-scores uses the standard DocMind configurations on SciFact, NFCorpus or SciDocs")
+        if args.dataset not in {"scifact", "nfcorpus", "scidocs", "fiqa"} or args.keyword_min_terms != 1:
+            raise SystemExit("--round4-scores uses the standard DocMind configurations on SciFact, NFCorpus, SciDocs or FiQA")
         if args.out == "output/research":
             args.out = "paper/results/round4"
-    offtopic = beir.sample(beir.load_split(beir.ensure_beir("fiqa"), "test")[0], args.offtopic)
+    # FiQA questions are the off-topic queries for every collection; for FiQA itself (round seven) the SciFact test claims are.
+    offtopic, offtopic_source = negatives.offtopic_group(args.dataset, args.offtopic)
     try:
         negative_kinds = negatives.parse_kinds(args.negatives)
     except ValueError as error:
         raise SystemExit(str(error)) from error
-    if negative_kinds and args.dataset not in negatives.COLLECTIONS:
-        raise SystemExit("--negatives needs scifact, nfcorpus or scidocs")
+    if negative_kinds and args.dataset not in negatives.NEGATIVE_DATASETS:
+        raise SystemExit("--negatives needs scifact, nfcorpus, scidocs or fiqa")
     plain_info, calib_name, negative_info, negative_groups = None, None, None, {}
     if negative_kinds:  # built before the (long) indexing so a missing source fails fast
-        negative_groups, negative_info = negatives.build_groups(negative_kinds, args.dataset, offtopic,
-                                                                n=args.negatives_n)
+        try:
+            negative_groups, negative_info = negatives.build_groups(negative_kinds, args.dataset, offtopic,
+                                                                    n=args.negatives_n)
+        except ValueError as error:
+            raise SystemExit(str(error)) from error
         print("  negatives: " + ", ".join(f"{name} {len(queries)}" for name, queries in negative_groups.items()), flush=True)
     with live_state(args.endpoint, args.model) as st:
         tmpdir = None
@@ -363,7 +367,7 @@ def sweep(args):
                "seconds": round(time.perf_counter() - started, 1), "summary": summary, "rows": rows,
                "generated": time.strftime("%Y-%m-%d %H:%M"), "split": args.split, "calibration_split": calib_name,
                "keyword_min_terms": args.keyword_min_terms, "nomic_prefixes": args.nomic_prefixes,
-               "excluded_self_ids": args.dataset == "arguana", "plain": plain_info}
+               "excluded_self_ids": args.dataset == "arguana", "plain": plain_info, "offtopic_source": offtopic_source}
     if args.dataset == "scidocs":
         payload["calibration_seed"] = SCIDOCS_CALIBRATION_SEED
     if negative_info:
@@ -601,7 +605,7 @@ def main(argv=None):
         p.add_argument("--model", default="nomic-embed-text:latest", help="Embedding model")
         p.add_argument("--out", default="output/research")
     p = sub.choices["sweep"]
-    p.add_argument("--dataset", choices=["scifact", "nfcorpus", "arguana", "scidocs", "labelled"], default="scifact")
+    p.add_argument("--dataset", choices=["scifact", "nfcorpus", "arguana", "scidocs", "fiqa", "labelled"], default="scifact")
     p.add_argument("--split", choices=["train", "dev", "test"], default="test", help="Query split to evaluate")
     p.add_argument("--plain", action="store_true",
                    help="Add plain baselines: bm25_plain, dense_plain, rrf_plain, convex, rerank")
@@ -610,7 +614,8 @@ def main(argv=None):
                    help="2 adds kw2_* configurations needing min(2, n_terms) matched terms")
     p.add_argument("--nomic-prefixes", action="store_true",
                    help="Prefix queries with 'search_query: ' and documents with 'search_document: '")
-    p.add_argument("--offtopic", type=int, default=300, help="FiQA questions used as off-topic queries")
+    p.add_argument("--offtopic", type=int, default=300,
+                   help="Off-topic queries: FiQA questions (SciFact test claims when the collection is FiQA)")
     p.add_argument("--calib", type=int, default=100, help="Held-out queries used to calibrate the floor")
     p.add_argument("--negatives", default="",
                    help="Extra seeded negative query groups (300 each): quora, squad, near, fiqa_train, or all; "

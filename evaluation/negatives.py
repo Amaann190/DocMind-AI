@@ -10,6 +10,9 @@ queries that go through exactly the same configurations and score capture as the
   fiqa_train           FiQA *train* queries disjoint from the FiQA test sample, for fitting a classifier only
 
 ``build_groups`` returns the query sets and a description (seed, sizes, sources) for the output JSON.
+
+Round seven adds FiQA as a main collection: its off-topic group comes from SciFact (``offtopic_group``) and
+only ``quora`` and ``squad`` apply (``near`` and ``fiqa_train`` need a scientific collection / FiQA as the source).
 """
 import re
 
@@ -18,6 +21,7 @@ from evaluation import beir, squad
 SEED = 13
 SIZE = 300
 COLLECTIONS = ("scifact", "nfcorpus", "scidocs")
+NEGATIVE_DATASETS = (*COLLECTIONS, "fiqa")  # collections --negatives can run on
 KINDS = ("quora", "squad", "near", "fiqa_train")
 TRAINING_ONLY = ("fiqa_train",)
 
@@ -71,10 +75,25 @@ def fiqa_train_sample(offtopic, n=SIZE, seed=SEED, data_dir=None):
     return beir.sample(dedupe(pool), n, seed), len(pool)
 
 
+def near_group(other, n=SIZE, seed=SEED, data_dir=None):
+    """(sample, pool size): ``n`` deduplicated test queries of collection ``other``, the ``neg_near_<other>`` group."""
+    pool = dedupe(beir.load_split(beir.ensure_beir(other, *([data_dir] if data_dir else [])), "test")[0])
+    return beir.sample(pool, n, seed), len(pool)
+
+
+def offtopic_group(dataset, n=SIZE, seed=SEED, data_dir=None):
+    """(queries, source description) of the ``offtopic`` row group: FiQA test queries, or SciFact test claims for FiQA itself."""
+    other = "scifact" if dataset == "fiqa" else "fiqa"
+    folder = beir.ensure_beir(other, *([data_dir] if data_dir else []))
+    return beir.sample(beir.load_split(folder, "test")[0], n, seed), f"BEIR {other} test queries (seed {seed})"
+
+
 def build_groups(kinds, dataset, offtopic, n=SIZE, seed=SEED, data_dir=None):
     """Return ``({group: {query_id: text}}, info)`` for the requested ``kinds``."""
     if dataset not in COLLECTIONS and "near" in kinds:
         raise ValueError(f"near-domain negatives need one of {COLLECTIONS}, not {dataset!r}")
+    if dataset == "fiqa" and "fiqa_train" in kinds:
+        raise ValueError("fiqa_train negatives are FiQA queries; they do not apply when FiQA is the collection")
     extra = [data_dir] if data_dir else []
     groups, sources = {}, {}
     for kind in kinds:
@@ -90,9 +109,8 @@ def build_groups(kinds, dataset, offtopic, n=SIZE, seed=SEED, data_dir=None):
         elif kind == "near":
             for other in COLLECTIONS:
                 if other != dataset:
-                    pool = dedupe(beir.load_split(beir.ensure_beir(other, *extra), "test")[0])
-                    groups[f"neg_near_{other}"] = beir.sample(pool, n, seed)
-                    sources[f"neg_near_{other}"] = {"source": f"BEIR {other} test queries", "pool": len(pool)}
+                    groups[f"neg_near_{other}"], pool = near_group(other, n, seed, data_dir)
+                    sources[f"neg_near_{other}"] = {"source": f"BEIR {other} test queries", "pool": pool}
         elif kind == "fiqa_train":
             sample, pool = fiqa_train_sample(offtopic, n, seed, data_dir)
             groups["fiqa_train"] = sample

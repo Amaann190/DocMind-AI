@@ -1,0 +1,58 @@
+[
+ {
+  "topic": "mxbai Table I",
+  "label": "SciFact train mxbai: n; DocMind dense / BM25 / hybrid nDCG@10",
+  "value": "809; 0.7654 / 0.5797 / 0.7644",
+  "md": "mxbai_traindev.md",
+  "section": "1"
+ },
+ {
+  "topic": "mxbai Table I",
+  "label": "SciFact train mxbai: hybrid minus dense Δ [95% CI]",
+  "value": "-0.0010 [-0.0162, +0.0143]",
+  "md": "mxbai_traindev.md",
+  "section": "1"
+ },
+ {
+  "topic": "mxbai Table I",
+  "label": "SciFact train mxbai: plain BM25 / dense / RRF / convex nDCG@10 (rerank missing)",
+  "value": "0.6667 / 0.7697 / 0.7440 / 0.7857",
+  "md": "mxbai_traindev.md",
+  "section": "1"
+ },
+ {
+  "topic": "mxbai Table I",
+  "label": "SciFact train mxbai: best of the four available plain baselines = convex (0.7857); hybrid minus best / dense minus best",
+  "value": "-0.0213 [-0.0341, -0.0086] / -0.0203 [-0.0281, -0.0128]",
+  "md": "mxbai_traindev.md",
+  "section": "1"
+ },
+ {
+  "topic": "mxbai Table I",
+  "label": "NFCorpus dev mxbai: n; DocMind dense / BM25 / hybrid nDCG@10",
+  "value": "324; 0.3276 / 0.2503 / 0.3271",
+  "md": "mxbai_traindev.md",
+  "section": "1"
+ },
+ {
+  "topic": "mxbai Table I",
+  "label": "NFCorpus dev mxbai: hybrid minus dense Δ [95% CI]",
+  "value": "-0.0005 [-0.0133, +0.0122]",
+  "md": "mxbai_traindev.md",
+  "section": "1"
+ },
+ {
+  "topic": "mxbai Table I",
+  "label": "NFCorpus dev mxbai: plain BM25 / dense / RRF / convex nDCG@10 (rerank missing)",
+  "value": "0.2725 / 0.3562 / 0.3421 / 0.3591",
+  "md": "mxbai_traindev.md",
+  "section": "1"
+ },
+ {
+  "topic": "mxbai Table I",
+  "label": "NFCorpus dev mxbai: best of the four available plain baselines = convex (0.3591); hybrid minus best / dense minus best",
+  "value": "-0.0320 [-0.0425, -0.0213] / -0.0315 [-0.0419, -0.0215]",
+  "md": "mxbai_traindev.md",
+  "section": "1"
+ }
+]

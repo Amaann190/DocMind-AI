@@ -1,0 +1,359 @@
+[
+ {
+  "topic": "E3 design",
+  "label": "Index",
+  "value": "107 judged documents removed, 5076 indexed; 100 claims (a) + 100 NFCorpus queries (b); 2 conditions",
+  "md": "e3_noevidence.md",
+  "section": "0"
+ },
+ {
+  "topic": "E3 thresholds",
+  "label": "Max-sim threshold (round-5 held-out, grid)",
+  "value": "0.60 (Hit@10 88 of 88 on 100 calibration queries)",
+  "md": "e3_noevidence.md",
+  "section": "1"
+ },
+ {
+  "topic": "E3 thresholds",
+  "label": "Sufficiency llama3.1:8b threshold (round-6)",
+  "value": "-7.8563 (Hit@10 87 of 88)",
+  "md": "e3_noevidence.md",
+  "section": "1"
+ },
+ {
+  "topic": "E3 offline gates",
+  "label": "max-sim: rejected (a) claims / (b) NFCorpus queries",
+  "value": "2/100; 25/100",
+  "md": "e3_noevidence.md",
+  "section": "1"
+ },
+ {
+  "topic": "E3 offline gates",
+  "label": "sufficiency llama3.1:8b: rejected (a) claims / (b) NFCorpus queries",
+  "value": "14/100; 18/100",
+  "md": "e3_noevidence.md",
+  "section": "1"
+ },
+ {
+  "topic": "E3 offline gates",
+  "label": "Context: same thresholds on all 300 near-topic / 300 near-domain NFCorpus queries",
+  "value": "max-sim 3/300, 90/300; sufficiency 37/300, 62/300",
+  "md": "e3_noevidence.md",
+  "section": "1"
+ },
+ {
+  "topic": "E3 primary (a)",
+  "label": "llama3:latest: answered without evidence no_floor / floor_0.60 / max-sim / sufficiency",
+  "value": "12/100 / 12/100 / 12/100 / 11/100",
+  "md": "e3_noevidence.md",
+  "section": "2"
+ },
+ {
+  "topic": "E3 primary (a)",
+  "label": "qwen2.5:7b: answered without evidence no_floor / floor_0.60 / max-sim / sufficiency",
+  "value": "7/100 / 7/100 / 7/100 / 7/100",
+  "md": "e3_noevidence.md",
+  "section": "2"
+ },
+ {
+  "topic": "E3 primary (a)",
+  "label": "llama3.2:3b: answered without evidence no_floor / floor_0.60 / max-sim / sufficiency",
+  "value": "20/100 / 20/100 / 20/100 / 19/100",
+  "md": "e3_noevidence.md",
+  "section": "2"
+ },
+ {
+  "topic": "E3 McNemar (a)",
+  "label": "llama3:latest: floor_0.60 vs no_floor",
+  "value": "answered 12 vs 12; only gate 0, only no_floor 0; p 1.0000; Holm(9) 1.0000",
+  "md": "e3_noevidence.md",
+  "section": "2"
+ },
+ {
+  "topic": "E3 McNemar (a)",
+  "label": "llama3:latest: max-sim vs no_floor",
+  "value": "answered 12 vs 12; only gate 0, only no_floor 0; p 1.0000; Holm(9) 1.0000",
+  "md": "e3_noevidence.md",
+  "section": "2"
+ },
+ {
+  "topic": "E3 McNemar (a)",
+  "label": "llama3:latest: sufficiency llama3.1:8b vs no_floor",
+  "value": "answered 11 vs 12; only gate 0, only no_floor 1; p 1.0000; Holm(9) 1.0000",
+  "md": "e3_noevidence.md",
+  "section": "2"
+ },
+ {
+  "topic": "E3 McNemar (a)",
+  "label": "qwen2.5:7b: floor_0.60 vs no_floor",
+  "value": "answered 7 vs 7; only gate 0, only no_floor 0; p 1.0000; Holm(9) 1.0000",
+  "md": "e3_noevidence.md",
+  "section": "2"
+ },
+ {
+  "topic": "E3 McNemar (a)",
+  "label": "qwen2.5:7b: max-sim vs no_floor",
+  "value": "answered 7 vs 7; only gate 0, only no_floor 0; p 1.0000; Holm(9) 1.0000",
+  "md": "e3_noevidence.md",
+  "section": "2"
+ },
+ {
+  "topic": "E3 McNemar (a)",
+  "label": "qwen2.5:7b: sufficiency llama3.1:8b vs no_floor",
+  "value": "answered 7 vs 7; only gate 0, only no_floor 0; p 1.0000; Holm(9) 1.0000",
+  "md": "e3_noevidence.md",
+  "section": "2"
+ },
+ {
+  "topic": "E3 McNemar (a)",
+  "label": "llama3.2:3b: floor_0.60 vs no_floor",
+  "value": "answered 20 vs 20; only gate 0, only no_floor 0; p 1.0000; Holm(9) 1.0000",
+  "md": "e3_noevidence.md",
+  "section": "2"
+ },
+ {
+  "topic": "E3 McNemar (a)",
+  "label": "llama3.2:3b: max-sim vs no_floor",
+  "value": "answered 20 vs 20; only gate 0, only no_floor 0; p 1.0000; Holm(9) 1.0000",
+  "md": "e3_noevidence.md",
+  "section": "2"
+ },
+ {
+  "topic": "E3 McNemar (a)",
+  "label": "llama3.2:3b: sufficiency llama3.1:8b vs no_floor",
+  "value": "answered 19 vs 20; only gate 0, only no_floor 1; p 1.0000; Holm(9) 1.0000",
+  "md": "e3_noevidence.md",
+  "section": "2"
+ },
+ {
+  "topic": "E3 primary (b)",
+  "label": "llama3:latest: answered without evidence no_floor / floor_0.60 / max-sim / sufficiency",
+  "value": "50/100 / 50/100 / 43/100 / 46/100",
+  "md": "e3_noevidence.md",
+  "section": "3"
+ },
+ {
+  "topic": "E3 primary (b)",
+  "label": "qwen2.5:7b: answered without evidence no_floor / floor_0.60 / max-sim / sufficiency",
+  "value": "26/100 / 25/100 / 23/100 / 25/100",
+  "md": "e3_noevidence.md",
+  "section": "3"
+ },
+ {
+  "topic": "E3 primary (b)",
+  "label": "llama3.2:3b: answered without evidence no_floor / floor_0.60 / max-sim / sufficiency",
+  "value": "51/100 / 48/100 / 37/100 / 43/100",
+  "md": "e3_noevidence.md",
+  "section": "3"
+ },
+ {
+  "topic": "E3 McNemar (b)",
+  "label": "llama3:latest: floor_0.60 vs no_floor",
+  "value": "answered 50 vs 50; only gate 4, only no_floor 4; p 1.0000; Holm(9) 1.0000",
+  "md": "e3_noevidence.md",
+  "section": "3"
+ },
+ {
+  "topic": "E3 McNemar (b)",
+  "label": "llama3:latest: max-sim vs no_floor",
+  "value": "answered 43 vs 50; only gate 0, only no_floor 7; p 0.0156; Holm(9) 0.1094",
+  "md": "e3_noevidence.md",
+  "section": "3"
+ },
+ {
+  "topic": "E3 McNemar (b)",
+  "label": "llama3:latest: sufficiency llama3.1:8b vs no_floor",
+  "value": "answered 46 vs 50; only gate 0, only no_floor 4; p 0.1250; Holm(9) 0.7500",
+  "md": "e3_noevidence.md",
+  "section": "3"
+ },
+ {
+  "topic": "E3 McNemar (b)",
+  "label": "qwen2.5:7b: floor_0.60 vs no_floor",
+  "value": "answered 25 vs 26; only gate 0, only no_floor 1; p 1.0000; Holm(9) 1.0000",
+  "md": "e3_noevidence.md",
+  "section": "3"
+ },
+ {
+  "topic": "E3 McNemar (b)",
+  "label": "qwen2.5:7b: max-sim vs no_floor",
+  "value": "answered 23 vs 26; only gate 0, only no_floor 3; p 0.2500; Holm(9) 1.0000",
+  "md": "e3_noevidence.md",
+  "section": "3"
+ },
+ {
+  "topic": "E3 McNemar (b)",
+  "label": "qwen2.5:7b: sufficiency llama3.1:8b vs no_floor",
+  "value": "answered 25 vs 26; only gate 0, only no_floor 1; p 1.0000; Holm(9) 1.0000",
+  "md": "e3_noevidence.md",
+  "section": "3"
+ },
+ {
+  "topic": "E3 McNemar (b)",
+  "label": "llama3.2:3b: floor_0.60 vs no_floor",
+  "value": "answered 48 vs 51; only gate 3, only no_floor 6; p 0.5078; Holm(9) 1.0000",
+  "md": "e3_noevidence.md",
+  "section": "3"
+ },
+ {
+  "topic": "E3 McNemar (b)",
+  "label": "llama3.2:3b: max-sim vs no_floor",
+  "value": "answered 37 vs 51; only gate 0, only no_floor 14; p 0.0001; Holm(9) 0.0011",
+  "md": "e3_noevidence.md",
+  "section": "3"
+ },
+ {
+  "topic": "E3 McNemar (b)",
+  "label": "llama3.2:3b: sufficiency llama3.1:8b vs no_floor",
+  "value": "answered 43 vs 51; only gate 0, only no_floor 8; p 0.0078; Holm(9) 0.0625",
+  "md": "e3_noevidence.md",
+  "section": "3"
+ },
+ {
+  "topic": "E3 rule",
+  "label": "floor_0.60: models with a significant reduction on (a); rule 'catches missing evidence'",
+  "value": "0 of 3; not met",
+  "md": "e3_noevidence.md",
+  "section": "4"
+ },
+ {
+  "topic": "E3 rule",
+  "label": "max-sim: models with a significant reduction on (a); rule 'catches missing evidence'",
+  "value": "0 of 3; not met",
+  "md": "e3_noevidence.md",
+  "section": "4"
+ },
+ {
+  "topic": "E3 rule",
+  "label": "sufficiency llama3.1:8b: models with a significant reduction on (a); rule 'catches missing evidence'",
+  "value": "0 of 3; not met",
+  "md": "e3_noevidence.md",
+  "section": "4"
+ },
+ {
+  "topic": "E3 secondary (a)",
+  "label": "llama3:latest no_floor: answered / verdict given / correct of labelled / correct of labelled with verdict",
+  "value": "12/100; 11/100; 7/62; 7/8",
+  "md": "e3_noevidence.md",
+  "section": "5a"
+ },
+ {
+  "topic": "E3 secondary (a)",
+  "label": "llama3:latest floor_0.60: answered / verdict given / correct of labelled / correct of labelled with verdict",
+  "value": "12/100; 11/100; 7/62; 7/8",
+  "md": "e3_noevidence.md",
+  "section": "5a"
+ },
+ {
+  "topic": "E3 secondary (a)",
+  "label": "qwen2.5:7b no_floor: answered / verdict given / correct of labelled / correct of labelled with verdict",
+  "value": "7/100; 7/100; 6/62; 6/6",
+  "md": "e3_noevidence.md",
+  "section": "5a"
+ },
+ {
+  "topic": "E3 secondary (a)",
+  "label": "qwen2.5:7b floor_0.60: answered / verdict given / correct of labelled / correct of labelled with verdict",
+  "value": "7/100; 7/100; 6/62; 6/6",
+  "md": "e3_noevidence.md",
+  "section": "5a"
+ },
+ {
+  "topic": "E3 secondary (a)",
+  "label": "llama3.2:3b no_floor: answered / verdict given / correct of labelled / correct of labelled with verdict",
+  "value": "20/100; 12/100; 8/62; 8/9",
+  "md": "e3_noevidence.md",
+  "section": "5a"
+ },
+ {
+  "topic": "E3 secondary (a)",
+  "label": "llama3.2:3b floor_0.60: answered / verdict given / correct of labelled / correct of labelled with verdict",
+  "value": "20/100; 12/100; 8/62; 8/9",
+  "md": "e3_noevidence.md",
+  "section": "5a"
+ },
+ {
+  "topic": "E3 latency/calls avoided",
+  "label": "llama3:latest floor_0.60 (a) claims: calls avoided; mean s per item",
+  "value": "2/100; 7.75 s (median 3.70 s)",
+  "md": "e3_noevidence.md",
+  "section": "5b"
+ },
+ {
+  "topic": "E3 latency/calls avoided",
+  "label": "llama3:latest floor_0.60 (b) NFCorpus: calls avoided; mean s per item",
+  "value": "8/100; 10.14 s (median 5.60 s)",
+  "md": "e3_noevidence.md",
+  "section": "5b"
+ },
+ {
+  "topic": "E3 latency/calls avoided",
+  "label": "llama3:latest no_floor (a) claims: calls avoided; mean s per item",
+  "value": "0/100; 6.88 s (median 3.65 s)",
+  "md": "e3_noevidence.md",
+  "section": "5b"
+ },
+ {
+  "topic": "E3 latency/calls avoided",
+  "label": "llama3:latest no_floor (b) NFCorpus: calls avoided; mean s per item",
+  "value": "0/100; 10.02 s (median 5.57 s)",
+  "md": "e3_noevidence.md",
+  "section": "5b"
+ },
+ {
+  "topic": "E3 latency/calls avoided",
+  "label": "qwen2.5:7b floor_0.60 (a) claims: calls avoided; mean s per item",
+  "value": "2/100; 5.85 s (median 3.63 s)",
+  "md": "e3_noevidence.md",
+  "section": "5b"
+ },
+ {
+  "topic": "E3 latency/calls avoided",
+  "label": "qwen2.5:7b floor_0.60 (b) NFCorpus: calls avoided; mean s per item",
+  "value": "8/100; 7.82 s (median 5.51 s)",
+  "md": "e3_noevidence.md",
+  "section": "5b"
+ },
+ {
+  "topic": "E3 latency/calls avoided",
+  "label": "qwen2.5:7b no_floor (a) claims: calls avoided; mean s per item",
+  "value": "0/100; 7.12 s (median 3.62 s)",
+  "md": "e3_noevidence.md",
+  "section": "5b"
+ },
+ {
+  "topic": "E3 latency/calls avoided",
+  "label": "qwen2.5:7b no_floor (b) NFCorpus: calls avoided; mean s per item",
+  "value": "0/100; 7.88 s (median 5.48 s)",
+  "md": "e3_noevidence.md",
+  "section": "5b"
+ },
+ {
+  "topic": "E3 latency/calls avoided",
+  "label": "llama3.2:3b floor_0.60 (a) claims: calls avoided; mean s per item",
+  "value": "2/100; 3.56 s (median 3.03 s)",
+  "md": "e3_noevidence.md",
+  "section": "5b"
+ },
+ {
+  "topic": "E3 latency/calls avoided",
+  "label": "llama3.2:3b floor_0.60 (b) NFCorpus: calls avoided; mean s per item",
+  "value": "8/100; 3.25 s (median 3.00 s)",
+  "md": "e3_noevidence.md",
+  "section": "5b"
+ },
+ {
+  "topic": "E3 latency/calls avoided",
+  "label": "llama3.2:3b no_floor (a) claims: calls avoided; mean s per item",
+  "value": "0/100; 3.35 s (median 3.02 s)",
+  "md": "e3_noevidence.md",
+  "section": "5b"
+ },
+ {
+  "topic": "E3 latency/calls avoided",
+  "label": "llama3.2:3b no_floor (b) NFCorpus: calls avoided; mean s per item",
+  "value": "0/100; 3.49 s (median 3.00 s)",
+  "md": "e3_noevidence.md",
+  "section": "5b"
+ }
+]

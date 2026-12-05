@@ -1,0 +1,520 @@
+[
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "3. Rejection per negative group and answerable kept (floor and max-sim gates)",
+  "run": "fiqa / nomic",
+  "gate": "DocMind default 0.50",
+  "kept": [
+   648,
+   648
+  ],
+  "near": [
+   0,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "3. Rejection per negative group and answerable kept (floor and max-sim gates)",
+  "run": "fiqa / nomic",
+  "gate": "DocMind f* Hit@10 rule (0.70)",
+  "kept": [
+   644,
+   648
+  ],
+  "near": [
+   5,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "3. Rejection per negative group and answerable kept (floor and max-sim gates)",
+  "run": "fiqa / nomic",
+  "gate": "DocMind f* quality-bounded rule (0.70)",
+  "kept": [
+   644,
+   648
+  ],
+  "near": [
+   5,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "3. Rejection per negative group and answerable kept (floor and max-sim gates)",
+  "run": "fiqa / nomic",
+  "gate": "Max-sim calibrated, grid (0.6500)",
+  "kept": [
+   642,
+   648
+  ],
+  "near": [
+   12,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "3. Rejection per negative group and answerable kept (floor and max-sim gates)",
+  "run": "fiqa / nomic",
+  "gate": "Max-sim calibrated, continuous (0.6565)",
+  "kept": [
+   641,
+   648
+  ],
+  "near": [
+   17,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "3. Rejection per negative group and answerable kept (floor and max-sim gates)",
+  "run": "fiqa / minilm",
+  "gate": "DocMind default 0.50",
+  "kept": [
+   648,
+   648
+  ],
+  "near": [
+   0,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "3. Rejection per negative group and answerable kept (floor and max-sim gates)",
+  "run": "fiqa / minilm",
+  "gate": "DocMind f* Hit@10 rule (0.55)",
+  "kept": [
+   647,
+   648
+  ],
+  "near": [
+   3,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "3. Rejection per negative group and answerable kept (floor and max-sim gates)",
+  "run": "fiqa / minilm",
+  "gate": "DocMind f* quality-bounded rule (0.55)",
+  "kept": [
+   647,
+   648
+  ],
+  "near": [
+   3,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "3. Rejection per negative group and answerable kept (floor and max-sim gates)",
+  "run": "fiqa / minilm",
+  "gate": "Max-sim calibrated, grid (0.4500)",
+  "kept": [
+   646,
+   648
+  ],
+  "near": [
+   5,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "3. Rejection per negative group and answerable kept (floor and max-sim gates)",
+  "run": "fiqa / minilm",
+  "gate": "Max-sim calibrated, continuous (0.4890)",
+  "kept": [
+   637,
+   648
+  ],
+  "near": [
+   19,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "B. Held-out calibrated operating point (threshold from the 100 calibration queries, evaluated on the evaluation queries)",
+  "run": "fiqa / nomic",
+  "gate": "max dense similarity (calibrated, threshold 0.6565)",
+  "kept": [
+   641,
+   648
+  ],
+  "near": [
+   17,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "B. Held-out calibrated operating point (threshold from the 100 calibration queries, evaluated on the evaluation queries)",
+  "run": "fiqa / nomic",
+  "gate": "DocMind f* Hit@10 rule (0.70)",
+  "kept": [
+   644,
+   648
+  ],
+  "near": [
+   5,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "B. Held-out calibrated operating point (threshold from the 100 calibration queries, evaluated on the evaluation queries)",
+  "run": "fiqa / nomic",
+  "gate": "Max-sim calibrated, grid (0.65)",
+  "kept": [
+   642,
+   648
+  ],
+  "near": [
+   12,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "B. Held-out calibrated operating point (threshold from the 100 calibration queries, evaluated on the evaluation queries)",
+  "run": "fiqa / minilm",
+  "gate": "max dense similarity (calibrated, threshold 0.4890)",
+  "kept": [
+   637,
+   648
+  ],
+  "near": [
+   19,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "B. Held-out calibrated operating point (threshold from the 100 calibration queries, evaluated on the evaluation queries)",
+  "run": "fiqa / minilm",
+  "gate": "DocMind f* Hit@10 rule (0.55)",
+  "kept": [
+   647,
+   648
+  ],
+  "near": [
+   3,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "B. Held-out calibrated operating point (threshold from the 100 calibration queries, evaluated on the evaluation queries)",
+  "run": "fiqa / minilm",
+  "gate": "Max-sim calibrated, grid (0.45)",
+  "kept": [
+   646,
+   648
+  ],
+  "near": [
+   5,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "C. Matched retention (descriptive; thresholds of the score gates set on the evaluation queries)",
+  "run": "fiqa / nomic",
+  "gate": "DocMind floor 0.70",
+  "kept": [
+   644,
+   648
+  ],
+  "near": [
+   5,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "C. Matched retention (descriptive; thresholds of the score gates set on the evaluation queries)",
+  "run": "fiqa / nomic",
+  "gate": "Max-sim matched (0.6434)",
+  "kept": [
+   644,
+   648
+  ],
+  "near": [
+   10,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "C. Matched retention (descriptive; thresholds of the score gates set on the evaluation queries)",
+  "run": "fiqa / nomic",
+  "gate": "max dense similarity matched (0.6434)",
+  "kept": [
+   644,
+   648
+  ],
+  "near": [
+   10,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "C. Matched retention (descriptive; thresholds of the score gates set on the evaluation queries)",
+  "run": "fiqa / minilm",
+  "gate": "DocMind floor 0.55",
+  "kept": [
+   647,
+   648
+  ],
+  "near": [
+   3,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "C. Matched retention (descriptive; thresholds of the score gates set on the evaluation queries)",
+  "run": "fiqa / minilm",
+  "gate": "Max-sim matched (0.4302)",
+  "kept": [
+   647,
+   648
+  ],
+  "near": [
+   4,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "C. Matched retention (descriptive; thresholds of the score gates set on the evaluation queries)",
+  "run": "fiqa / minilm",
+  "gate": "max dense similarity matched (0.4302)",
+  "kept": [
+   647,
+   648
+  ],
+  "near": [
+   4,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "C. Matched retention (descriptive; thresholds of the score gates set on the evaluation queries)",
+  "run": "fiqa / nomic",
+  "gate": "DocMind floor 0.50",
+  "kept": [
+   648,
+   648
+  ],
+  "near": [
+   0,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "C. Matched retention (descriptive; thresholds of the score gates set on the evaluation queries)",
+  "run": "fiqa / nomic",
+  "gate": "Max-sim matched (0.5984)",
+  "kept": [
+   648,
+   648
+  ],
+  "near": [
+   0,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "C. Matched retention (descriptive; thresholds of the score gates set on the evaluation queries)",
+  "run": "fiqa / nomic",
+  "gate": "max dense similarity matched (0.5984)",
+  "kept": [
+   648,
+   648
+  ],
+  "near": [
+   0,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "C. Matched retention (descriptive; thresholds of the score gates set on the evaluation queries)",
+  "run": "fiqa / minilm",
+  "gate": "DocMind floor 0.50",
+  "kept": [
+   648,
+   648
+  ],
+  "near": [
+   0,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "C. Matched retention (descriptive; thresholds of the score gates set on the evaluation queries)",
+  "run": "fiqa / minilm",
+  "gate": "Max-sim matched (0.4126)",
+  "kept": [
+   648,
+   648
+  ],
+  "near": [
+   2,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "C. Matched retention (descriptive; thresholds of the score gates set on the evaluation queries)",
+  "run": "fiqa / minilm",
+  "gate": "max dense similarity matched (0.4126)",
+  "kept": [
+   648,
+   648
+  ],
+  "near": [
+   2,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "B. Held-out calibrated operating point (threshold from the 100 calibration queries, evaluated on the evaluation queries)",
+  "run": "fiqa / nomic",
+  "gate": "sufficiency (log-odds) (calibrated, threshold -18.1494)",
+  "kept": [
+   619,
+   648
+  ],
+  "near": [
+   62,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "B. Held-out calibrated operating point (threshold from the 100 calibration queries, evaluated on the evaluation queries)",
+  "run": "fiqa / nomic",
+  "gate": "DocMind f* Hit@10 rule (0.70)",
+  "kept": [
+   644,
+   648
+  ],
+  "near": [
+   5,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "B. Held-out calibrated operating point (threshold from the 100 calibration queries, evaluated on the evaluation queries)",
+  "run": "fiqa / nomic",
+  "gate": "Max-sim calibrated, grid (0.65)",
+  "kept": [
+   642,
+   648
+  ],
+  "near": [
+   12,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "C. Matched retention (descriptive; thresholds of the score gates set on the evaluation queries)",
+  "run": "fiqa / nomic",
+  "gate": "DocMind floor 0.70",
+  "kept": [
+   644,
+   648
+  ],
+  "near": [
+   5,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "C. Matched retention (descriptive; thresholds of the score gates set on the evaluation queries)",
+  "run": "fiqa / nomic",
+  "gate": "Max-sim matched (0.6434)",
+  "kept": [
+   644,
+   648
+  ],
+  "near": [
+   10,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "C. Matched retention (descriptive; thresholds of the score gates set on the evaluation queries)",
+  "run": "fiqa / nomic",
+  "gate": "sufficiency (log-odds) matched (-23.0654)",
+  "kept": [
+   644,
+   648
+  ],
+  "near": [
+   16,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "C. Matched retention (descriptive; thresholds of the score gates set on the evaluation queries)",
+  "run": "fiqa / nomic",
+  "gate": "DocMind floor 0.50",
+  "kept": [
+   648,
+   648
+  ],
+  "near": [
+   0,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "C. Matched retention (descriptive; thresholds of the score gates set on the evaluation queries)",
+  "run": "fiqa / nomic",
+  "gate": "Max-sim matched (0.5984)",
+  "kept": [
+   648,
+   648
+  ],
+  "near": [
+   0,
+   648
+  ]
+ },
+ {
+  "source": "round7/out/e5_fiqa.md",
+  "section": "C. Matched retention (descriptive; thresholds of the score gates set on the evaluation queries)",
+  "run": "fiqa / nomic",
+  "gate": "sufficiency (log-odds) matched (-27.6310)",
+  "kept": [
+   648,
+   648
+  ],
+  "near": [
+   0,
+   648
+  ]
+ }
+]
