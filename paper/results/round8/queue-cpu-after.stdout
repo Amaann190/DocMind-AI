@@ -1,0 +1,7 @@
+2026-12-07 02:24:13 START e10-ce-gate-fiqa-nomic [1/3] ce-gate --sweep paper/results/round7/sweep-fiqa-nomic-embed-text-latest-round4-refill.json --out {out}
+2026-12-07 02:39:19 END   e10-ce-gate-fiqa-nomic ok in 15.1 min -> ce-gate-fiqa-nomic.done.json
+2026-12-07 02:39:23 START e10-fiqa-all-minilm-latest [2/3] fiqa --endpoint http://localhost:11434 --model all-minilm:latest --out {out}
+2026-12-07 04:01:32 END   e10-fiqa-all-minilm-latest ok in 82.1 min -> e10-rerank-fiqa-all-minilm-latest.json
+2026-12-07 04:01:36 START stock-sweep-fiqa-all-minilm [3/3] sweep --dataset fiqa --embedder all-minilm --endpoint http://localhost:11434 --out {out}
+2026-12-07 04:10:44 END   stock-sweep-fiqa-all-minilm ok in 9.1 min -> stock-sweep-fiqa-all-minilm-latest.json
+2026-12-07 04:10:44 DONE  3 ran, 0 skipped, 0 failed

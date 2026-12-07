@@ -1,0 +1,66 @@
+[
+ {
+  "topic": "E8 answerable control",
+  "label": "Stock cutoff t=0.6: SciFact test claims with non-empty answer path (full index)",
+  "value": "297/300 (99.0%)",
+  "md": "e8_endtoend.md",
+  "section": "0",
+  "source": "stock-sweep-scifact-nomic-embed-text-latest.json rows.test top1"
+ },
+ {
+  "topic": "E8 end-to-end primary",
+  "label": "llama3:latest: answered without evidence no_cutoff -> cutoff; only no_cutoff / only cutoff; p; Holm(5); significant reduction",
+  "value": "223/300 -> 223/300; 2 / 2; p 1.0000; Holm 1.0000; no",
+  "md": "e8_endtoend.md",
+  "section": "1",
+  "source": "paper/results/round8/stock-endtoend-llama3-latest.json"
+ },
+ {
+  "topic": "E8 end-to-end primary",
+  "label": "qwen2.5:7b: answered without evidence no_cutoff -> cutoff; only no_cutoff / only cutoff; p; Holm(5); significant reduction",
+  "value": "83/300 -> 87/300; 0 / 4; p 0.1250; Holm 0.5469; no",
+  "md": "e8_endtoend.md",
+  "section": "1",
+  "source": "paper/results/round8/stock-endtoend-qwen2.5-7b.json"
+ },
+ {
+  "topic": "E8 end-to-end primary",
+  "label": "llama3.2:3b: answered without evidence no_cutoff -> cutoff; only no_cutoff / only cutoff; p; Holm(5); significant reduction",
+  "value": "182/300 -> 177/300; 6 / 1; p 0.1250; Holm 0.5469; no",
+  "md": "e8_endtoend.md",
+  "section": "1",
+  "source": "paper/results/round8/stock-endtoend-llama3.2-3b.json"
+ },
+ {
+  "topic": "E8 end-to-end primary",
+  "label": "qwen2.5:1.5b: answered without evidence no_cutoff -> cutoff; only no_cutoff / only cutoff; p; Holm(5); significant reduction",
+  "value": "176/300 -> 176/300; 11 / 11; p 1.0000; Holm 1.0000; no",
+  "md": "e8_endtoend.md",
+  "section": "1",
+  "source": "paper/results/round8/stock-endtoend-qwen2.5-1.5b.json"
+ },
+ {
+  "topic": "E8 end-to-end primary",
+  "label": "llama3.2:1b: answered without evidence no_cutoff -> cutoff; only no_cutoff / only cutoff; p; Holm(5); significant reduction",
+  "value": "273/300 -> 267/300; 8 / 2; p 0.1094; Holm 0.5469; no",
+  "md": "e8_endtoend.md",
+  "section": "1",
+  "source": "paper/results/round8/stock-endtoend-llama3.2-1b.json"
+ },
+ {
+  "topic": "E8 end-to-end rule",
+  "label": "Models significant (Holm 5) / finished; rule 'cutoff catches missing evidence'",
+  "value": "0 of 5 finished; not met",
+  "md": "e8_endtoend.md",
+  "section": "1",
+  "source": "paper/results/round8/stock-endtoend-<model>.json (records[].answer, empty_path, condition); stock-refusal-patterns.json (patterns)"
+ },
+ {
+  "topic": "E8 self-check",
+  "label": "llama3:latest discordant counts recomputed by a separate loop",
+  "value": "MATCH",
+  "md": "e8_endtoend.md",
+  "section": "3",
+  "source": "paper/results/round8/stock-endtoend-<model>.json (records[].answer, empty_path, condition); stock-refusal-patterns.json (patterns)"
+ }
+]

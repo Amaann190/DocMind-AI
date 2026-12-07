@@ -1,0 +1,3 @@
+2026-12-07 06:28:32 START stock-endtoend-qwen2.5-7b [1/1] endtoend --chat-model qwen2.5:7b --endpoint http://localhost:11435 --out {out}
+2026-12-07 08:46:18 END   stock-endtoend-qwen2.5-7b ok in 137.8 min -> stock-endtoend-qwen2.5-7b.json
+2026-12-07 08:46:18 DONE  1 ran, 0 skipped, 0 failed

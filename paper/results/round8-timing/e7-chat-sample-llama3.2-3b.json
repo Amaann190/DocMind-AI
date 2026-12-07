@@ -1,0 +1,691 @@
+{
+ "model": "llama3.2:3b",
+ "claims": 5,
+ "ms_each": [
+  17326,
+  5209,
+  3376,
+  4546,
+  3447
+ ],
+ "first_ms": 17326,
+ "mean_ms_after_first": 4144.5,
+ "mean_ms_all": 6780.8,
+ "refused": 3,
+ "retrieval_same_as_chunk_file": 5,
+ "records": [
+  {
+   "kind": "scifact",
+   "id": "1352",
+   "claim": "Upregulation of mosGCTL-1 is induced upon infection with West Nile virus.",
+   "query": "Is it true that upregulation of mosGCTL-1 is induced upon infection with West Nile virus?",
+   "relevant": [
+    "12885341"
+   ],
+   "gold_label": null,
+   "retrieved": [
+    "34287602",
+    "10559501",
+    "42065070"
+   ],
+   "retrieved_docs": [
+    "34287602",
+    "10559501",
+    "42065070"
+   ],
+   "retrieved_none": false,
+   "model_called": true,
+   "answer": "I could not find this information in the documents.",
+   "refused": true,
+   "error": false,
+   "cited": [],
+   "cites_relevant": false,
+   "retrieved_relevant": false,
+   "ms": 17326,
+   "verdict": null,
+   "verdict_v1": null,
+   "retrieval": {
+    "query": "Is it true that upregulation of mosGCTL-1 is induced upon infection with West Nile virus?",
+    "chunks": [
+     {
+      "rank": 1,
+      "node_id": "cf88cbae-a238-430b-bfaf-1039ae074d4e",
+      "doc": "34287602",
+      "sim": 0.6639194351442753,
+      "kw": true,
+      "text": "34287602.\n\nGenetic variation in West Nile virus from naturally infected mosquitoes and birds suggests quasispecies structure and strong purifying selection.\n\nIntrahost genetic diversity was analysed in naturally infected mosquitoes and birds to determine whether West Nile virus (WNV) exists in nature as a quasispecies and to quantify selective pressures within and between hosts. WNV was sampled from ten infected birds and ten infected mosquito pools collected on Long Island, NY, USA, during the peak of the 2003 WNV transmission season. A 1938 nt fragment comprising the 3' 1159 nt of the WNV envelope (E) coding region and the 5' 779 nt of the non-structural protein 1 (NS1) coding region was amplified and cloned and 20 clones per specimen were sequenced. Results from this analysis demonstrate that WNV infections are derived from a genetically diverse population of genomes in nature. The mean nucleotide diversity was 0.016 % within individual specimens and the mean percentage of clones that differed from the consensus sequence was 19.5 %. WNV sequences in mosquitoes were significantly more genetically diverse than WNV in birds."
+     },
+     {
+      "rank": 2,
+      "node_id": "4ac7b5a3-2a77-4da6-9258-640513084496",
+      "doc": "10559501",
+      "sim": 0.6549582379924789,
+      "kw": false,
+      "text": "10559501.\n\nBeta interferon controls West Nile virus infection and pathogenesis in mice.\n\nStudies with mice lacking the common plasma membrane receptor for type I interferon (IFN-\u03b1\u03b2R(-)(/)(-)) have revealed that IFN signaling restricts tropism, dissemination, and lethality after infection with West Nile virus (WNV) or several other pathogenic viruses. However, the specific functions of individual IFN subtypes remain uncertain. Here, using IFN-\u03b2(-)(/)(-) mice, we defined the antiviral and immunomodulatory function of this IFN subtype in restricting viral infection. IFN-\u03b2(-)(/)(-) mice were more vulnerable to WNV infection than wild-type mice, succumbing more quickly and with greater overall mortality, although the phenotype was less severe than that of IFN-\u03b1\u03b2R(-)(/)(-) mice. The increased susceptibility of IFN-\u03b2(-)(/)(-) mice was accompanied by enhanced viral replication in different tissues."
+     },
+     {
+      "rank": 3,
+      "node_id": "11df64c0-36ff-440b-ae2f-436d18a1fe2a",
+      "doc": "42065070",
+      "sim": 0.6817825563932116,
+      "kw": false,
+      "text": "42065070.\n\nHigh levels of viral replication contrast with only transient changes in CD4(+) and CD8(+) cell numbers during the early phase of experimental infection with simian immunodeficiency virus SIVmnd-1 in Mandrillus sphinx.\n\nEarly events during human immunodeficiency virus infections are considered to reflect the capacity of the host to control infection. We have studied early virus and host parameters during the early phase of simian immunodeficiency virus SIVmnd-1 nonpathogenic infection in its natural host, Mandrillus sphinx. Four mandrills were experimentally infected with a primary SIVmnd-1 strain derived from a naturally infected mandrill. Two noninfected control animals were monitored in parallel. Blood and lymph nodes were collected at three time points before infection, twice a week during the first month, and at days 60, 180, and 360 postinfection (p.i.). Anti-SIVmnd-1 antibodies were detected starting from days 28 to 32 p.i. Neither elevated temperature nor increased lymph node size were observed. The viral load in plasma peaked between days 7 to 10 p.i."
+     }
+    ],
+    "candidates": [
+     {
+      "node_id": "cf88cbae-a238-430b-bfaf-1039ae074d4e",
+      "doc": "34287602",
+      "sim": 0.6639194351442753,
+      "kw": true
+     },
+     {
+      "node_id": "4ac7b5a3-2a77-4da6-9258-640513084496",
+      "doc": "10559501",
+      "sim": 0.6549582379924789,
+      "kw": false
+     },
+     {
+      "node_id": "11df64c0-36ff-440b-ae2f-436d18a1fe2a",
+      "doc": "42065070",
+      "sim": 0.6817825563932116,
+      "kw": false
+     },
+     {
+      "node_id": "636765c1-1d0f-459b-9b65-b1fac9046fbc",
+      "doc": "44737533",
+      "sim": 0.6809017654979742,
+      "kw": false
+     },
+     {
+      "node_id": "1583e8c3-8d8e-4cde-87b0-b5add443e9b4",
+      "doc": "42065070",
+      "sim": 0.6939230037336032,
+      "kw": false
+     },
+     {
+      "node_id": "2bdad36b-9b8a-4e0d-9ee4-9f0b26f83c2f",
+      "doc": "2603304",
+      "sim": 0.6707992914124121,
+      "kw": false
+     },
+     {
+      "node_id": "bde529cd-870a-4053-b350-0ba1285482e2",
+      "doc": "5137019",
+      "sim": 0.655850587740373,
+      "kw": false
+     },
+     {
+      "node_id": "bd76af67-041d-4f05-b4e0-751bd95782d7",
+      "doc": "42065070",
+      "sim": 0.6547581299647613,
+      "kw": false
+     },
+     {
+      "node_id": "ecd8c350-38bd-464c-996c-06b80c11364f",
+      "doc": "21274496",
+      "sim": 0.6525845478611724,
+      "kw": false
+     },
+     {
+      "node_id": "10240b13-1d98-41af-a673-a60333a9fc7b",
+      "doc": "10617916",
+      "sim": 0.6512466676487308,
+      "kw": false
+     }
+    ],
+    "n_ranked": 14,
+    "n_pass": {
+     "0.35": 14,
+     "0.40": 14,
+     "0.45": 14,
+     "0.50": 14,
+     "0.55": 14,
+     "0.60": 14,
+     "0.65": 13,
+     "0.70": 3
+    },
+    "empty": false
+   }
+  },
+  {
+   "kind": "scifact",
+   "id": "598",
+   "claim": "Incidence rates of cervical cancer have increased due to nationwide screening programs based primarily on cytology to detect uterine cervical cancer.",
+   "query": "Is it true that incidence rates of cervical cancer have increased due to nationwide screening programs based primarily on cytology to detect uterine cervical cancer?",
+   "relevant": [
+    "25742130"
+   ],
+   "gold_label": null,
+   "retrieved": [
+    "27446873",
+    "27446873",
+    "76415938"
+   ],
+   "retrieved_docs": [
+    "27446873",
+    "76415938"
+   ],
+   "retrieved_none": false,
+   "model_called": true,
+   "answer": "I could not find this information in the documents.",
+   "refused": true,
+   "error": false,
+   "cited": [],
+   "cites_relevant": false,
+   "retrieved_relevant": false,
+   "ms": 5209,
+   "verdict": null,
+   "verdict_v1": null,
+   "retrieval": {
+    "query": "Is it true that incidence rates of cervical cancer have increased due to nationwide screening programs based primarily on cytology to detect uterine cervical cancer?",
+    "chunks": [
+     {
+      "rank": 1,
+      "node_id": "dbc7574a-03ee-4f26-9c5e-62a080044a3f",
+      "doc": "27446873",
+      "sim": 0.7266197784068867,
+      "kw": false,
+      "text": "27446873.\n\nRESULTS In the HPV and conventional arms there were 95 600 and 95 700 woman years of follow-up and 76 and 53 cases of CIN III+, respectively (of which six and eight were cervical cancers). The relative rate of CIN III+ in the HPV arm versus the conventional arm was 1.44 (95% confidence interval 1.01 to 2.05) among all women invited for screening and 1.77 (1.16 to 2.74) among those who attended. Among women with a normal or negative test result, the relative rate of subsequent CIN III+ was 0.28 (0.04 to 1.17). The rate of cervical cancer between arms was 0.75 (0.25 to 2.16) among women invited for screening and 1.98 (0.52 to 9.38) among those who attended. CONCLUSIONS When incorporated into a well established organised screening programme, primary HPV screening with cytology triage was more sensitive than conventional cytology in detecting CIN III+ lesions."
+     },
+     {
+      "rank": 2,
+      "node_id": "d0b87928-285c-4ebb-9f0c-7c53a85bb933",
+      "doc": "27446873",
+      "sim": 0.7039312080186094,
+      "kw": false,
+      "text": "27446873.\n\nRate of cervical cancer, severe intraepithelial neoplasia, and adenocarcinoma in situ in primary HPV DNA screening with cytology triage: randomised study within organised screening programme.\n\nOBJECTIVE To assess the performance and impact of primary human papillomavirus (HPV) DNA screening with cytology triage compared with conventional cytology on cervical cancer and severe pre-cancerous lesions. DESIGN Randomised trial. SETTING Population based screening programme for cervical cancer in southern Finland in 2003-5. PARTICIPANTS 58 076 women, aged 30-60, invited to the routine population based screening programme for cervical cancer. INTERVENTIONS Primary HPV DNA test (hybrid capture II) with cytology triage if the result was positive or conventional cytological screening (reference). MAIN OUTCOME MEASURES Rate of cervical cancer, cervical intraepithelial neoplasia (CIN) grade III, and adenocarcinoma in situ (as a composite outcome referred to as CIN III+) during 2003-7 through record linkage between files from the screening registry and the national cancer registry."
+     },
+     {
+      "rank": 3,
+      "node_id": "074ccd84-b988-41ed-89c5-b9aa8c05f75d",
+      "doc": "76415938",
+      "sim": 0.7391410045489879,
+      "kw": false,
+      "text": "76415938.\n\nBaseline cytology, human papillomavirus testing, and risk for cervical neoplasia: A 10-year cohort analysis\n\nAs more is learned about the development of cervical cancer, the value of annual Pap smear screening for all women is being questioned. This study was conducted to investigate whether women at higher risk for the development of cervical cancer could be identified by testing for the presence of human papillomavirus (HPV) in the cervical smear. These women could be followed annually, and the interval between screening Pap smears for women at lower risk could be increased. Study participants were women enrolled in the Kaiser Permanente healthcare plan in Portland, Oregon, who underwent annual Pap smear screening between April 1989, and November 1990. More than 20,000 women (20,810 of 23,702) had satisfactory cervical smears with sufficient samples for HPV testing, which was conducted using a polymerase chain reaction-based method with MYO9/11 primers."
+     }
+    ],
+    "candidates": [
+     {
+      "node_id": "dbc7574a-03ee-4f26-9c5e-62a080044a3f",
+      "doc": "27446873",
+      "sim": 0.7266197784068867,
+      "kw": false
+     },
+     {
+      "node_id": "d0b87928-285c-4ebb-9f0c-7c53a85bb933",
+      "doc": "27446873",
+      "sim": 0.7039312080186094,
+      "kw": false
+     },
+     {
+      "node_id": "074ccd84-b988-41ed-89c5-b9aa8c05f75d",
+      "doc": "76415938",
+      "sim": 0.7391410045489879,
+      "kw": false
+     },
+     {
+      "node_id": "103074d0-5c3f-4865-9c47-78ebd3e3f03b",
+      "doc": "7650066",
+      "sim": 0.724876111173879,
+      "kw": false
+     },
+     {
+      "node_id": "b14c595b-5760-4bfd-9e04-d60770c59b80",
+      "doc": "5433667",
+      "sim": 0.6956535424591656,
+      "kw": false
+     },
+     {
+      "node_id": "97824061-2bea-4fb0-8e9b-bb3e2c1b82ba",
+      "doc": "23136735",
+      "sim": 0.6948465201487902,
+      "kw": false
+     },
+     {
+      "node_id": "fa410e54-aa04-4b33-b8ad-c7c9fa81e12b",
+      "doc": "829646",
+      "sim": 0.715586565982522,
+      "kw": false
+     },
+     {
+      "node_id": "1d8019d1-8c33-4995-a204-692da0775bc9",
+      "doc": "5433667",
+      "sim": 0.6981533119779477,
+      "kw": false
+     },
+     {
+      "node_id": "e9a943e1-2982-4480-b937-833644260ab3",
+      "doc": "23136735",
+      "sim": 0.6905802466282235,
+      "kw": false
+     },
+     {
+      "node_id": "ae5d09e5-34e9-4ed2-9076-ce096515fb76",
+      "doc": "19140422",
+      "sim": 0.6983157683104172,
+      "kw": false
+     }
+    ],
+    "n_ranked": 12,
+    "n_pass": {
+     "0.35": 12,
+     "0.40": 12,
+     "0.45": 12,
+     "0.50": 12,
+     "0.55": 12,
+     "0.60": 12,
+     "0.65": 12,
+     "0.70": 5
+    },
+    "empty": false
+   }
+  },
+  {
+   "kind": "scifact",
+   "id": "1180",
+   "claim": "The PRR MDA5 is a sensor of RNA virus infection.",
+   "query": "Is it true that the PRR MDA5 is a sensor of RNA virus infection?",
+   "relevant": [
+    "31272411"
+   ],
+   "gold_label": null,
+   "retrieved": [
+    "44366096",
+    "10627801",
+    "2566674"
+   ],
+   "retrieved_docs": [
+    "44366096",
+    "10627801",
+    "2566674"
+   ],
+   "retrieved_none": false,
+   "model_called": true,
+   "answer": "Yes, it is true that the PRR MDA5 is a sensor of RNA virus infection. (from [2])",
+   "refused": false,
+   "error": false,
+   "cited": [
+    "10627801"
+   ],
+   "cites_relevant": false,
+   "retrieved_relevant": false,
+   "ms": 3376,
+   "verdict": "SUPPORT",
+   "verdict_v1": "SUPPORT",
+   "retrieval": {
+    "query": "Is it true that the PRR MDA5 is a sensor of RNA virus infection?",
+    "chunks": [
+     {
+      "rank": 1,
+      "node_id": "32eead82-53e2-480d-b976-0ada31628a78",
+      "doc": "44366096",
+      "sim": 0.7279294399476794,
+      "kw": true,
+      "text": "44366096.\n\nRIG-I-mediated antiviral responses to single-stranded RNA bearing 5'-phosphates.\n\nDouble-stranded RNA (dsRNA) produced during viral replication is believed to be the critical trigger for activation of antiviral immunity mediated by the RNA helicase enzymes retinoic acid-inducible gene I (RIG-I) and melanoma differentiation-associated gene 5 (MDA5). We showed that influenza A virus infection does not generate dsRNA and that RIG-I is activated by viral genomic single-stranded RNA (ssRNA) bearing 5'-phosphates. This is blocked by the influenza protein nonstructured protein 1 (NS1), which is found in a complex with RIG-I in infected cells. These results identify RIG-I as a ssRNA sensor and potential target of viral immune evasion and suggest that its ability to sense 5'-phosphorylated RNA evolved in the innate immune system as a means of discriminating between self and nonself."
+     },
+     {
+      "rank": 2,
+      "node_id": "bbee3250-f040-48cd-9306-2795c63b852b",
+      "doc": "10627801",
+      "sim": 0.685181303239201,
+      "kw": true,
+      "text": "10627801.\n\nLoss of DExD/H box RNA helicase LGP2 manifests disparate antiviral responses.\n\nThe DExD/H box RNA helicase retinoic acid-inducible gene I (RIG-I) and the melanoma differentiation-associated gene 5 (MDA5) are key intracellular receptors that recognize virus infection to produce type I IFN. A third helicase gene, Lgp2, is homologous to Rig-I and Mda5 but lacks a caspase activation and recruitment domain. We generated Lgp2-deficient mice and report that the loss of this gene greatly sensitizes cells to cytosolic polyinosinic/polycytidylic acid-mediated induction of type I IFN. However, negative feedback inhibition of IFN-beta transcription was found to be normal in the absence of LGP2, indicating that LGP2 is not the primary negative regulator of type I IFN production. Our data further indicate that Lgp2-/- mice exhibited resistance to lethal vesicular stomatitis virus infection, a virus whose replicative RNA intermediates are recognized specifically by RIG-I rather than by MDA5 to trigger the production of type I IFN."
+     },
+     {
+      "rank": 3,
+      "node_id": "05b1dc93-d406-49be-954b-3e0ca223591f",
+      "doc": "2566674",
+      "sim": 0.7202577149194181,
+      "kw": false,
+      "text": "2566674.\n\nThis link between Mda5-mediated sensing of viral RNA and 2\u2032-O-methylation of mRNA suggests that RNA modifications such as 2\u2032-O-methylation provide a molecular signature for the discrimination of self and non-self mRNA."
+     }
+    ],
+    "candidates": [
+     {
+      "node_id": "32eead82-53e2-480d-b976-0ada31628a78",
+      "doc": "44366096",
+      "sim": 0.7279294399476794,
+      "kw": true
+     },
+     {
+      "node_id": "bbee3250-f040-48cd-9306-2795c63b852b",
+      "doc": "10627801",
+      "sim": 0.685181303239201,
+      "kw": true
+     },
+     {
+      "node_id": "05b1dc93-d406-49be-954b-3e0ca223591f",
+      "doc": "2566674",
+      "sim": 0.7202577149194181,
+      "kw": false
+     },
+     {
+      "node_id": "d49d5017-65b9-433f-9a2d-8a3499fd3782",
+      "doc": "2566674",
+      "sim": 0.6815909767896114,
+      "kw": false
+     },
+     {
+      "node_id": "82785dad-fe7f-473c-b2a4-d2e36fd5d225",
+      "doc": "8005007",
+      "sim": 0.7366924849806891,
+      "kw": false
+     },
+     {
+      "node_id": "03c5cecc-6fda-4be5-83a1-cf4e36e10565",
+      "doc": "15419873",
+      "sim": 0.6858282002046633,
+      "kw": false
+     },
+     {
+      "node_id": "5d9bf9a7-5573-4d7d-b243-59dd0547c0fa",
+      "doc": "7820043",
+      "sim": 0.6749560472702726,
+      "kw": false
+     },
+     {
+      "node_id": "1162a4ad-0860-4007-b329-8958a38d92bc",
+      "doc": "8005007",
+      "sim": 0.729874800901484,
+      "kw": false
+     },
+     {
+      "node_id": "6f6f9448-ca3d-402d-bd8c-41730a1344bb",
+      "doc": "6182947",
+      "sim": 0.6797258234327505,
+      "kw": false
+     },
+     {
+      "node_id": "5e10eeaf-6b99-4c18-bce1-5561c5e6995d",
+      "doc": "9591368",
+      "sim": 0.7045828496966433,
+      "kw": false
+     }
+    ],
+    "n_ranked": 14,
+    "n_pass": {
+     "0.35": 14,
+     "0.40": 14,
+     "0.45": 14,
+     "0.50": 14,
+     "0.55": 14,
+     "0.60": 14,
+     "0.65": 14,
+     "0.70": 8
+    },
+    "empty": false
+   }
+  },
+  {
+   "kind": "scifact",
+   "id": "1221",
+   "claim": "The genomic aberrations found in matasteses are very similar to those found in the primary tumor.",
+   "query": "Is it true that the genomic aberrations found in matasteses are very similar to those found in the primary tumor?",
+   "relevant": [
+    "19736671"
+   ],
+   "gold_label": null,
+   "retrieved": [
+    "21479575",
+    "42836872",
+    "4489217"
+   ],
+   "retrieved_docs": [
+    "21479575",
+    "42836872",
+    "4489217"
+   ],
+   "retrieved_none": false,
+   "model_called": true,
+   "answer": "According to Source [3], the genomic aberrations found in metastases are not very similar to those found in the primary tumor. In fact, phylogenetic reconstruction revealed that 63 to 69% of all somatic mutations are not detectable across every tumor region, indicating that the genomic aberrations in metastases are likely the result of branched evolutionary tumor growth, rather than being identical to those in the primary tumor.",
+   "refused": false,
+   "error": false,
+   "cited": [
+    "4489217"
+   ],
+   "cites_relevant": false,
+   "retrieved_relevant": false,
+   "ms": 4546,
+   "verdict": "CONTRADICT",
+   "verdict_v1": null,
+   "retrieval": {
+    "query": "Is it true that the genomic aberrations found in matasteses are very similar to those found in the primary tumor?",
+    "chunks": [
+     {
+      "rank": 1,
+      "node_id": "3ef141df-3a71-4641-b531-b2f430c3530a",
+      "doc": "21479575",
+      "sim": 0.6813927952115907,
+      "kw": false,
+      "text": "21479575.\n\nFour hotspots of chromosomal aberrations were detected: full trisomy 11 (with a minimally recurrent gain in 11qE2), full trisomy 8, and deletions in chromosomes 10qB and 14qC-14qE. The most recurrent aberration in mouse PSCs, gain 11qE2, turned out to be fully syntenic to the common aberration 17q25 in human PSCs, while other recurrent aberrations were found to be species specific. Analysis of chromosomal aberrations in 74 samples of rhesus macaque PSCs revealed a gain in chromosome 16q, syntenic to the hotspot in human 17q. Importantly, these common aberrations jeopardize the interpretation of published comparisons of PSCs, which were unintentionally conducted between normal and aberrant cells. Therefore, this work emphasizes the need to carefully monitor genomic integrity of PSCs from all species, for their proper use in biomedical research."
+     },
+     {
+      "rank": 2,
+      "node_id": "0b07d27c-d686-4b33-8484-d587c314e28a",
+      "doc": "42836872",
+      "sim": 0.6740162674296387,
+      "kw": true,
+      "text": "42836872.\n\nDiverse tumorigenic pathways in ovarian serous carcinoma.\n\nThis study was undertaken to analyze genetic alterations in 108 sporadic serous ovarian neoplasms to elucidate ovarian serous carcinogenesis. Our results demonstrate that K-ras mutations occur in approximately 50% of serous borderline tumors (SBTs), non-invasive micropapillary serous carcinomas (MPSCs), and invasive micropapillary serous carcinomas, which represent a morphological continuum of tumor progression. Moreover, progressive increase in the degree of allelic imbalance of chromosomes 1p, 5q, 8p, 18q, 22q, and Xp was observed comparing serous borderline tumors to noninvasive and invasive micropapillary serous carcinomas. In contrast, high-grade (conventional serous carcinoma) tumors contained wild-type K-ras in all 23 cases studied and a high frequency of allelic imbalance even in small (early) primary tumors similar to that found in advanced stage tumors. Based on these findings, we propose a dualistic model for ovarian serous carcinogenesis."
+     },
+     {
+      "rank": 3,
+      "node_id": "3aa659d4-0dc4-45d1-a1b8-d59f405278f6",
+      "doc": "4489217",
+      "sim": 0.6769181300372569,
+      "kw": false,
+      "text": "4489217.\n\nIntratumor heterogeneity and branched evolution revealed by multiregion sequencing.\n\nBACKGROUND Intratumor heterogeneity may foster tumor evolution and adaptation and hinder personalized-medicine strategies that depend on results from single tumor-biopsy samples. METHODS To examine intratumor heterogeneity, we performed exome sequencing, chromosome aberration analysis, and ploidy profiling on multiple spatially separated samples obtained from primary renal carcinomas and associated metastatic sites. We characterized the consequences of intratumor heterogeneity using immunohistochemical analysis, mutation functional analysis, and profiling of messenger RNA expression. RESULTS Phylogenetic reconstruction revealed branched evolutionary tumor growth, with 63 to 69% of all somatic mutations not detectable across every tumor region. Intratumor heterogeneity was observed for a mutation within an autoinhibitory domain of the mammalian target of rapamycin (mTOR) kinase, correlating with S6 and 4EBP phosphorylation in vivo and constitutive activation of mTOR kinase activity in vitro."
+     }
+    ],
+    "candidates": [
+     {
+      "node_id": "3ef141df-3a71-4641-b531-b2f430c3530a",
+      "doc": "21479575",
+      "sim": 0.6813927952115907,
+      "kw": false
+     },
+     {
+      "node_id": "0b07d27c-d686-4b33-8484-d587c314e28a",
+      "doc": "42836872",
+      "sim": 0.6740162674296387,
+      "kw": true
+     },
+     {
+      "node_id": "3aa659d4-0dc4-45d1-a1b8-d59f405278f6",
+      "doc": "4489217",
+      "sim": 0.6769181300372569,
+      "kw": false
+     },
+     {
+      "node_id": "1eb3af38-fb68-43a6-b90b-c858aa32664c",
+      "doc": "4489217",
+      "sim": 0.6674880098143723,
+      "kw": false
+     },
+     {
+      "node_id": "25e83595-f9b2-453f-b214-54148e32637d",
+      "doc": "8385277",
+      "sim": 0.6670432842236024,
+      "kw": false
+     },
+     {
+      "node_id": "1bc0b416-c3b5-4ac7-99cb-ce10f09e88e7",
+      "doc": "11359243",
+      "sim": 0.6795520515070961,
+      "kw": false
+     },
+     {
+      "node_id": "09d5c073-80da-4235-a06f-0887960b8cfe",
+      "doc": "2360905",
+      "sim": 0.6716422347808614,
+      "kw": false
+     },
+     {
+      "node_id": "b002028a-3b19-4811-b7f5-24e51b3625b6",
+      "doc": "9038803",
+      "sim": 0.6661805182382654,
+      "kw": false
+     },
+     {
+      "node_id": "102e6dac-05d7-418b-b0cc-5fb082fdf2fd",
+      "doc": "31634628",
+      "sim": 0.6681782797473159,
+      "kw": false
+     },
+     {
+      "node_id": "91e265b3-9094-498e-8121-04ce7a06b9ae",
+      "doc": "2494748",
+      "sim": 0.6806389105422158,
+      "kw": false
+     }
+    ],
+    "n_ranked": 16,
+    "n_pass": {
+     "0.35": 16,
+     "0.40": 16,
+     "0.45": 16,
+     "0.50": 16,
+     "0.55": 16,
+     "0.60": 16,
+     "0.65": 16,
+     "0.70": 5
+    },
+    "empty": false
+   }
+  },
+  {
+   "kind": "scifact",
+   "id": "386",
+   "claim": "Errors in peripheral IV drug administration are most common during bolus administration and multiple-step medicine preparations.",
+   "query": "Is it true that errors in peripheral IV drug administration are most common during bolus administration and multiple-step medicine preparations?",
+   "relevant": [
+    "16495649"
+   ],
+   "gold_label": null,
+   "retrieved": [
+    "42404093",
+    "21260231",
+    "34544514"
+   ],
+   "retrieved_docs": [
+    "42404093",
+    "21260231",
+    "34544514"
+   ],
+   "retrieved_none": false,
+   "model_called": true,
+   "answer": "I could not find this information in the documents.",
+   "refused": true,
+   "error": false,
+   "cited": [],
+   "cites_relevant": false,
+   "retrieved_relevant": false,
+   "ms": 3447,
+   "verdict": null,
+   "verdict_v1": null,
+   "retrieval": {
+    "query": "Is it true that errors in peripheral IV drug administration are most common during bolus administration and multiple-step medicine preparations?",
+    "chunks": [
+     {
+      "rank": 1,
+      "node_id": "012d70fa-4c20-41ea-adc5-4c1c475a5273",
+      "doc": "42404093",
+      "sim": 0.6947129079882592,
+      "kw": false,
+      "text": "42404093.\n\nCONCLUSION Adverse drug events were common and often preventable; serious ADEs were more likely to be preventable. Most resulted from errors at the ordering stage, but many also occurred at the administration stage. Prevention strategies should target both stages of the drug delivery process."
+     },
+     {
+      "rank": 2,
+      "node_id": "13c2002f-b48f-4bc3-a106-b79bc6f964f1",
+      "doc": "21260231",
+      "sim": 0.7159790393623647,
+      "kw": false,
+      "text": "21260231.\n\nValidity and reliability of observational methods for studying medication administration errors.\n\nThe validity and reliability of observational methods for studying medication administration errors (MAEs) were studied. Between January and June 1998, two pharmacists observed consecutive drug administration rounds by nurses on two wards in a U.K. hospital and recorded all MAEs identified. The observers intervened in cases of potentially harmful errors. MAE records were audited to determine the percentage of omitted doses for which a corresponding reason was documented for the observation periods and for nonobservation periods. Error rates for each drug administration round were analyzed according to whether they were for the nurse's first, second, third (and so on) observed round. Error rates were calculated before and after the first intervention with nurses for whom an intervention was made. Observer reliability was calculated by comparing the rates of errors identified by the two observers. There was no difference between the observation and nonobservation periods in the percentage of omitted doses for which a reason was documented, and there was no change in the error rate with repeated observations. There was no difference in error rates before and after the first intervention for each nurse."
+     },
+     {
+      "rank": 3,
+      "node_id": "91bf0a01-a2c0-4894-b629-f6a734fe4312",
+      "doc": "34544514",
+      "sim": 0.6803860149896324,
+      "kw": false,
+      "text": "34544514.\n\nTransient renal insufficiency was less common in infants who received ibuprofen compared with indomethacin. High dose versus standard dose of iv ibuprofen, early versus expectant administration of iv ibuprofen, echocardiographically guided iv ibuprofen treatment vs. standard iv ibuprofen treatment and continuous infusion of ibuprofen vs. intermittent boluses of ibuprofen and long-term follow-up were studied in too few trials to draw any conclusions. AUTHORS' CONCLUSIONS Ibuprofen is as effective as indomethacin in closing a PDA and currently appears to be the drug of choice. Ibuprofen reduces the risk of NEC and transient renal insufficiency. Oro-gastric administration of ibuprofen appears as effective as iv administration. To make further recommendations, studies are needed to assess the effectiveness of high-dose versus standard-dose ibuprofen, early versus expectant administration of ibuprofen, echocardiographically guided versus standard iv ibuprofen, and continuous infusion versus intermittent boluses of ibuprofen. Studies are lacking evaluating the effect of ibuprofen on longer-term outcomes in infants with PDA."
+     }
+    ],
+    "candidates": [
+     {
+      "node_id": "012d70fa-4c20-41ea-adc5-4c1c475a5273",
+      "doc": "42404093",
+      "sim": 0.6947129079882592,
+      "kw": false
+     },
+     {
+      "node_id": "13c2002f-b48f-4bc3-a106-b79bc6f964f1",
+      "doc": "21260231",
+      "sim": 0.7159790393623647,
+      "kw": false
+     },
+     {
+      "node_id": "91bf0a01-a2c0-4894-b629-f6a734fe4312",
+      "doc": "34544514",
+      "sim": 0.6803860149896324,
+      "kw": false
+     },
+     {
+      "node_id": "1595b874-f779-4c1b-a529-6fffe1d9d624",
+      "doc": "38799797",
+      "sim": 0.6809131790553438,
+      "kw": false
+     },
+     {
+      "node_id": "7302d3d3-190b-4696-abe2-5015e92fbc33",
+      "doc": "12258338",
+      "sim": 0.6721818886487375,
+      "kw": false
+     },
+     {
+      "node_id": "321db7c8-5d63-4d1b-b644-f93e6d8cb107",
+      "doc": "38799797",
+      "sim": 0.6559596206179423,
+      "kw": false
+     },
+     {
+      "node_id": "932ae4f7-a105-4261-a0e7-6194ea002143",
+      "doc": "12258338",
+      "sim": 0.6746344068987427,
+      "kw": false
+     },
+     {
+      "node_id": "038a5e37-0815-4243-8bc1-ad57ab0da3c3",
+      "doc": "35301079",
+      "sim": 0.6539760924971848,
+      "kw": false
+     },
+     {
+      "node_id": "a198e8a6-cd3b-432a-a73b-3912f922bc82",
+      "doc": "12258338",
+      "sim": 0.6593105991952123,
+      "kw": false
+     },
+     {
+      "node_id": "8cb4745e-5f6c-420d-ad60-cd0c56f5d812",
+      "doc": "35186640",
+      "sim": 0.6579141918204545,
+      "kw": false
+     }
+    ],
+    "n_ranked": 12,
+    "n_pass": {
+     "0.35": 12,
+     "0.40": 12,
+     "0.45": 12,
+     "0.50": 12,
+     "0.55": 12,
+     "0.60": 12,
+     "0.65": 12,
+     "0.70": 1
+    },
+    "empty": false
+   }
+  }
+ ]
+}

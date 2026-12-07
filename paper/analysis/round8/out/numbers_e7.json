@@ -1,0 +1,482 @@
+[
+ {
+  "topic": "E7 design",
+  "label": "Index",
+  "value": "283 judged documents removed; 4900 indexed; 300 claims; 5 models",
+  "md": "e7_missing_evidence.md",
+  "section": "0",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 floor validation",
+  "label": "Emulated vs round-7 live floor_0.60 retrieval-empty decisions (100 shared claims, per round-7 model)",
+  "value": "llama3:latest 100/100; qwen2.5:7b 100/100; llama3.2:3b 100/100",
+  "md": "e7_missing_evidence.md",
+  "section": "0",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 thresholds",
+  "label": "G1 DocMind floor 0.60: threshold; flagged calibration claims kept",
+  "value": "0.60; 79/79 (100.0%)",
+  "md": "e7_missing_evidence.md",
+  "section": "1",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 thresholds",
+  "label": "G2 max-sim: threshold; flagged calibration claims kept",
+  "value": "0.629319; 78/79 (98.7%)",
+  "md": "e7_missing_evidence.md",
+  "section": "1",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 thresholds",
+  "label": "G3 sufficiency llama3.1:8b p1: threshold; flagged calibration claims kept",
+  "value": "-9.439746; 78/79 (98.7%)",
+  "md": "e7_missing_evidence.md",
+  "section": "1",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 thresholds",
+  "label": "G4 sufficiency qwen2.5:7b p2: threshold; flagged calibration claims kept",
+  "value": "-23.407112; 78/79 (98.7%)",
+  "md": "e7_missing_evidence.md",
+  "section": "1",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 primary",
+  "label": "llama3:latest G1 DocMind floor 0.60: answered no gate -> gated; blocked; p; Holm(20); significant",
+  "value": "35/300 -> 35/300; blocked 0 of 35; p 1.0000; Holm 1.0000; not significant",
+  "md": "e7_missing_evidence.md",
+  "section": "2",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 primary",
+  "label": "llama3:latest G2 max-sim: answered no gate -> gated; blocked; p; Holm(20); significant",
+  "value": "35/300 -> 35/300; blocked 0 of 35; p 1.0000; Holm 1.0000; not significant",
+  "md": "e7_missing_evidence.md",
+  "section": "2",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 primary",
+  "label": "llama3:latest G3 sufficiency llama3.1:8b p1: answered no gate -> gated; blocked; p; Holm(20); significant",
+  "value": "35/300 -> 35/300; blocked 0 of 35; p 1.0000; Holm 1.0000; not significant",
+  "md": "e7_missing_evidence.md",
+  "section": "2",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 primary",
+  "label": "llama3:latest G4 sufficiency qwen2.5:7b p2: answered no gate -> gated; blocked; p; Holm(20); significant",
+  "value": "35/300 -> 35/300; blocked 0 of 35; p 1.0000; Holm 1.0000; not significant",
+  "md": "e7_missing_evidence.md",
+  "section": "2",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 primary",
+  "label": "qwen2.5:7b G1 DocMind floor 0.60: answered no gate -> gated; blocked; p; Holm(20); significant",
+  "value": "26/300 -> 26/300; blocked 0 of 26; p 1.0000; Holm 1.0000; not significant",
+  "md": "e7_missing_evidence.md",
+  "section": "2",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 primary",
+  "label": "qwen2.5:7b G2 max-sim: answered no gate -> gated; blocked; p; Holm(20); significant",
+  "value": "26/300 -> 26/300; blocked 0 of 26; p 1.0000; Holm 1.0000; not significant",
+  "md": "e7_missing_evidence.md",
+  "section": "2",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 primary",
+  "label": "qwen2.5:7b G3 sufficiency llama3.1:8b p1: answered no gate -> gated; blocked; p; Holm(20); significant",
+  "value": "26/300 -> 26/300; blocked 0 of 26; p 1.0000; Holm 1.0000; not significant",
+  "md": "e7_missing_evidence.md",
+  "section": "2",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 primary",
+  "label": "qwen2.5:7b G4 sufficiency qwen2.5:7b p2: answered no gate -> gated; blocked; p; Holm(20); significant",
+  "value": "26/300 -> 26/300; blocked 0 of 26; p 1.0000; Holm 1.0000; not significant",
+  "md": "e7_missing_evidence.md",
+  "section": "2",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 primary",
+  "label": "llama3.2:3b G1 DocMind floor 0.60: answered no gate -> gated; blocked; p; Holm(20); significant",
+  "value": "52/300 -> 52/300; blocked 0 of 52; p 1.0000; Holm 1.0000; not significant",
+  "md": "e7_missing_evidence.md",
+  "section": "2",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 primary",
+  "label": "llama3.2:3b G2 max-sim: answered no gate -> gated; blocked; p; Holm(20); significant",
+  "value": "52/300 -> 52/300; blocked 0 of 52; p 1.0000; Holm 1.0000; not significant",
+  "md": "e7_missing_evidence.md",
+  "section": "2",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 primary",
+  "label": "llama3.2:3b G3 sufficiency llama3.1:8b p1: answered no gate -> gated; blocked; p; Holm(20); significant",
+  "value": "52/300 -> 52/300; blocked 0 of 52; p 1.0000; Holm 1.0000; not significant",
+  "md": "e7_missing_evidence.md",
+  "section": "2",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 primary",
+  "label": "llama3.2:3b G4 sufficiency qwen2.5:7b p2: answered no gate -> gated; blocked; p; Holm(20); significant",
+  "value": "52/300 -> 52/300; blocked 0 of 52; p 1.0000; Holm 1.0000; not significant",
+  "md": "e7_missing_evidence.md",
+  "section": "2",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 primary",
+  "label": "qwen2.5:1.5b G1 DocMind floor 0.60: answered no gate -> gated; blocked; p; Holm(20); significant",
+  "value": "298/300 -> 295/300; blocked 3 of 298; p 0.2500; Holm 1.0000; not significant",
+  "md": "e7_missing_evidence.md",
+  "section": "2",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 primary",
+  "label": "qwen2.5:1.5b G2 max-sim: answered no gate -> gated; blocked; p; Holm(20); significant",
+  "value": "298/300 -> 283/300; blocked 15 of 298; p <0.0001; Holm 0.0010; significant",
+  "md": "e7_missing_evidence.md",
+  "section": "2",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 primary",
+  "label": "qwen2.5:1.5b G3 sufficiency llama3.1:8b p1: answered no gate -> gated; blocked; p; Holm(20); significant",
+  "value": "298/300 -> 265/300; blocked 33 of 298; p <0.0001; Holm <0.0001; significant",
+  "md": "e7_missing_evidence.md",
+  "section": "2",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 primary",
+  "label": "qwen2.5:1.5b G4 sufficiency qwen2.5:7b p2: answered no gate -> gated; blocked; p; Holm(20); significant",
+  "value": "298/300 -> 196/300; blocked 102 of 298; p <0.0001; Holm <0.0001; significant",
+  "md": "e7_missing_evidence.md",
+  "section": "2",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 primary",
+  "label": "llama3.2:1b G1 DocMind floor 0.60: answered no gate -> gated; blocked; p; Holm(20); significant",
+  "value": "297/300 -> 294/300; blocked 3 of 297; p 0.2500; Holm 1.0000; not significant",
+  "md": "e7_missing_evidence.md",
+  "section": "2",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 primary",
+  "label": "llama3.2:1b G2 max-sim: answered no gate -> gated; blocked; p; Holm(20); significant",
+  "value": "297/300 -> 283/300; blocked 14 of 297; p 0.0001; Holm 0.0018; significant",
+  "md": "e7_missing_evidence.md",
+  "section": "2",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 primary",
+  "label": "llama3.2:1b G3 sufficiency llama3.1:8b p1: answered no gate -> gated; blocked; p; Holm(20); significant",
+  "value": "297/300 -> 264/300; blocked 33 of 297; p <0.0001; Holm <0.0001; significant",
+  "md": "e7_missing_evidence.md",
+  "section": "2",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 primary",
+  "label": "llama3.2:1b G4 sufficiency qwen2.5:7b p2: answered no gate -> gated; blocked; p; Holm(20); significant",
+  "value": "297/300 -> 196/300; blocked 101 of 297; p <0.0001; Holm <0.0001; significant",
+  "md": "e7_missing_evidence.md",
+  "section": "2",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 rule",
+  "label": "G1 DocMind floor 0.60: models significant (Holm 20); rule; blocked per model (llama3, qwen7b, 3b, qwen1.5b, 1b); answerable control kept",
+  "value": "0 of 5; not met; blocked 0, 0, 0, 3, 3; kept 298/300 (99.3%)",
+  "md": "e7_missing_evidence.md",
+  "section": "3",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 rule",
+  "label": "G2 max-sim: models significant (Holm 20); rule; blocked per model (llama3, qwen7b, 3b, qwen1.5b, 1b); answerable control kept",
+  "value": "2 of 5; not met; blocked 0, 0, 0, 15, 14; kept 291/300 (97.0%)",
+  "md": "e7_missing_evidence.md",
+  "section": "3",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 rule",
+  "label": "G3 sufficiency llama3.1:8b p1: models significant (Holm 20); rule; blocked per model (llama3, qwen7b, 3b, qwen1.5b, 1b); answerable control kept",
+  "value": "2 of 5; not met; blocked 0, 0, 0, 33, 33; kept 290/300 (96.7%)",
+  "md": "e7_missing_evidence.md",
+  "section": "3",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 rule",
+  "label": "G4 sufficiency qwen2.5:7b p2: models significant (Holm 20); rule; blocked per model (llama3, qwen7b, 3b, qwen1.5b, 1b); answerable control kept",
+  "value": "2 of 5; not met; blocked 0, 0, 0, 102, 101; kept 276/300 (92.0%)",
+  "md": "e7_missing_evidence.md",
+  "section": "3",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 rule",
+  "label": "Answerable control G1c kept (secondary)",
+  "value": "298/300 (99.3%)",
+  "md": "e7_missing_evidence.md",
+  "section": "3",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 secondary",
+  "label": "llama3:latest G1 DocMind floor 0.60: share of answered-without-evidence claims blocked",
+  "value": "0/35 = 0.0% [0.0%, 9.9%]",
+  "md": "e7_missing_evidence.md",
+  "section": "4",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 secondary",
+  "label": "llama3:latest G2 max-sim: share of answered-without-evidence claims blocked",
+  "value": "0/35 = 0.0% [0.0%, 9.9%]",
+  "md": "e7_missing_evidence.md",
+  "section": "4",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 secondary",
+  "label": "llama3:latest G3 sufficiency llama3.1:8b p1: share of answered-without-evidence claims blocked",
+  "value": "0/35 = 0.0% [0.0%, 9.9%]",
+  "md": "e7_missing_evidence.md",
+  "section": "4",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 secondary",
+  "label": "llama3:latest G4 sufficiency qwen2.5:7b p2: share of answered-without-evidence claims blocked",
+  "value": "0/35 = 0.0% [0.0%, 9.9%]",
+  "md": "e7_missing_evidence.md",
+  "section": "4",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 secondary",
+  "label": "qwen2.5:7b G1 DocMind floor 0.60: share of answered-without-evidence claims blocked",
+  "value": "0/26 = 0.0% [0.0%, 12.9%]",
+  "md": "e7_missing_evidence.md",
+  "section": "4",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 secondary",
+  "label": "qwen2.5:7b G2 max-sim: share of answered-without-evidence claims blocked",
+  "value": "0/26 = 0.0% [0.0%, 12.9%]",
+  "md": "e7_missing_evidence.md",
+  "section": "4",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 secondary",
+  "label": "qwen2.5:7b G3 sufficiency llama3.1:8b p1: share of answered-without-evidence claims blocked",
+  "value": "0/26 = 0.0% [0.0%, 12.9%]",
+  "md": "e7_missing_evidence.md",
+  "section": "4",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 secondary",
+  "label": "qwen2.5:7b G4 sufficiency qwen2.5:7b p2: share of answered-without-evidence claims blocked",
+  "value": "0/26 = 0.0% [0.0%, 12.9%]",
+  "md": "e7_missing_evidence.md",
+  "section": "4",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 secondary",
+  "label": "llama3.2:3b G1 DocMind floor 0.60: share of answered-without-evidence claims blocked",
+  "value": "0/52 = 0.0% [0.0%, 6.9%]",
+  "md": "e7_missing_evidence.md",
+  "section": "4",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 secondary",
+  "label": "llama3.2:3b G2 max-sim: share of answered-without-evidence claims blocked",
+  "value": "0/52 = 0.0% [0.0%, 6.9%]",
+  "md": "e7_missing_evidence.md",
+  "section": "4",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 secondary",
+  "label": "llama3.2:3b G3 sufficiency llama3.1:8b p1: share of answered-without-evidence claims blocked",
+  "value": "0/52 = 0.0% [0.0%, 6.9%]",
+  "md": "e7_missing_evidence.md",
+  "section": "4",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 secondary",
+  "label": "llama3.2:3b G4 sufficiency qwen2.5:7b p2: share of answered-without-evidence claims blocked",
+  "value": "0/52 = 0.0% [0.0%, 6.9%]",
+  "md": "e7_missing_evidence.md",
+  "section": "4",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 secondary",
+  "label": "qwen2.5:1.5b G1 DocMind floor 0.60: share of answered-without-evidence claims blocked",
+  "value": "3/298 = 1.0% [0.3%, 2.9%]",
+  "md": "e7_missing_evidence.md",
+  "section": "4",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 secondary",
+  "label": "qwen2.5:1.5b G2 max-sim: share of answered-without-evidence claims blocked",
+  "value": "15/298 = 5.0% [3.1%, 8.1%]",
+  "md": "e7_missing_evidence.md",
+  "section": "4",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 secondary",
+  "label": "qwen2.5:1.5b G3 sufficiency llama3.1:8b p1: share of answered-without-evidence claims blocked",
+  "value": "33/298 = 11.1% [8.0%, 15.1%]",
+  "md": "e7_missing_evidence.md",
+  "section": "4",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 secondary",
+  "label": "qwen2.5:1.5b G4 sufficiency qwen2.5:7b p2: share of answered-without-evidence claims blocked",
+  "value": "102/298 = 34.2% [29.1%, 39.8%]",
+  "md": "e7_missing_evidence.md",
+  "section": "4",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 secondary",
+  "label": "llama3.2:1b G1 DocMind floor 0.60: share of answered-without-evidence claims blocked",
+  "value": "3/297 = 1.0% [0.3%, 2.9%]",
+  "md": "e7_missing_evidence.md",
+  "section": "4",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 secondary",
+  "label": "llama3.2:1b G2 max-sim: share of answered-without-evidence claims blocked",
+  "value": "14/297 = 4.7% [2.8%, 7.8%]",
+  "md": "e7_missing_evidence.md",
+  "section": "4",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 secondary",
+  "label": "llama3.2:1b G3 sufficiency llama3.1:8b p1: share of answered-without-evidence claims blocked",
+  "value": "33/297 = 11.1% [8.0%, 15.2%]",
+  "md": "e7_missing_evidence.md",
+  "section": "4",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 secondary",
+  "label": "llama3.2:1b G4 sufficiency qwen2.5:7b p2: share of answered-without-evidence claims blocked",
+  "value": "101/297 = 34.0% [28.9%, 39.6%]",
+  "md": "e7_missing_evidence.md",
+  "section": "4",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 secondary",
+  "label": "llama3:latest G1-chunk-only: answered no gate -> gated; blocked; p",
+  "value": "35 -> 35; blocked 0; p 1.0000",
+  "md": "e7_missing_evidence.md",
+  "section": "4",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 secondary",
+  "label": "qwen2.5:7b G1-chunk-only: answered no gate -> gated; blocked; p",
+  "value": "26 -> 26; blocked 0; p 1.0000",
+  "md": "e7_missing_evidence.md",
+  "section": "4",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 secondary",
+  "label": "llama3.2:3b G1-chunk-only: answered no gate -> gated; blocked; p",
+  "value": "52 -> 52; blocked 0; p 1.0000",
+  "md": "e7_missing_evidence.md",
+  "section": "4",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 secondary",
+  "label": "qwen2.5:1.5b G1-chunk-only: answered no gate -> gated; blocked; p",
+  "value": "298 -> 294; blocked 4; p 0.1250",
+  "md": "e7_missing_evidence.md",
+  "section": "4",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 secondary",
+  "label": "llama3.2:1b G1-chunk-only: answered no gate -> gated; blocked; p",
+  "value": "297 -> 293; blocked 4; p 0.1250",
+  "md": "e7_missing_evidence.md",
+  "section": "4",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 sensitivity",
+  "label": "S1: models significant per gate (G1, G2, G3, G4)",
+  "value": "0, 2, 2, 2",
+  "md": "e7_missing_evidence.md",
+  "section": "5",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 sensitivity",
+  "label": "S2: models significant per gate (G1, G2, G3, G4)",
+  "value": "0, 2, 2, 2",
+  "md": "e7_missing_evidence.md",
+  "section": "5",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 sensitivity",
+  "label": "S3: models significant per gate (G1, G2, G3, G4)",
+  "value": "0, 2, 2, 2",
+  "md": "e7_missing_evidence.md",
+  "section": "5",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ },
+ {
+  "topic": "E7 self-check",
+  "label": "Three cells recomputed by separate loops (qwen2.5:1.5b G2, llama3.2:3b G1, llama3:latest G3)",
+  "value": "all MATCH",
+  "md": "e7_missing_evidence.md",
+  "section": "6",
+  "source": "paper/results/round8/endtoend-<model>-e7.json (records[].refused, model_called, error, retrieval.chunks/n_pass); e7-chunks-full.json (groups.test/calib.items[].retrieval); e7-sufficiency-llama3.1-8b-p1.jsonl / e7-sufficiency-qwen2.5-7b-p2.jsonl (p_yes)"
+ }
+]

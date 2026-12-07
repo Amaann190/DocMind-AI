@@ -1,0 +1,551 @@
+{
+ "experiment": "stock-endtoend",
+ "system": "llamaindex-stock",
+ "chat_model": "llama3:latest",
+ "embedding": "nomic-embed-text:latest",
+ "endpoint": "http://localhost:11435",
+ "temperature": 0.0,
+ "defaults": {
+  "llama_index_core": "0.14.25",
+  "chunk_size": 1024,
+  "chunk_overlap": 200,
+  "paragraph_separator": "\n\n\n",
+  "separator": " ",
+  "tokenizer": "tiktoken cl100k_base (library default)",
+  "similarity_top_k": 2,
+  "response_mode": "compact",
+  "embed_batch_size": 10,
+  "text_qa_template_plain": "Context information is below.\n---------------------\n{context_str}\n---------------------\nGiven the context information and not prior knowledge, answer the query.\nQuery: {query_str}\nAnswer: ",
+  "text_qa_template_chat": [
+   {
+    "role": "system",
+    "text": "You are an expert Q&A system that is trusted around the world.\nAlways answer the query using the provided context information, and not prior knowledge.\nSome rules to follow:\n1. Never directly reference the given context in your answer.\n2. Avoid statements like 'Based on the context, ...' or 'The context information ...' or anything along those lines."
+   },
+   {
+    "role": "user",
+    "text": "Context information is below.\n---------------------\n{context_str}\n---------------------\nGiven the context information and not prior knowledge, answer the query.\nQuery: {query_str}\nAnswer: "
+   }
+  ],
+  "refine_template_plain": "The original query is as follows: {query_str}\nWe have provided an existing answer: {existing_answer}\nWe have the opportunity to refine the existing answer (only if needed) with some more context below.\n------------\n{context_msg}\n------------\nGiven the new context, refine the original answer to better answer the query. If the context isn't useful, return the original answer.\nRefined Answer: ",
+  "empty_response": "Empty Response",
+  "prompt_used_with_ollama": "text_qa_template_chat (Ollama is a chat model, so the prompt selector picks the chat variant)"
+ },
+ "operational": {
+  "request_timeout_s": 900.0,
+  "context_window": 8192,
+  "embedding_options": {
+   "nomic-embed-text:latest": {},
+   "all-minilm:latest": {
+    "num_thread": 4
+   }
+  }
+ },
+ "cutoff": 0.0,
+ "cutoff_source": "paper/results/round8-timing/stock/cutoff-timing.json:scifact_nomic",
+ "claims": 300,
+ "order_seed": 20261205,
+ "removed_judged": {
+  "count": 283,
+  "ids": [
+   "10071552",
+   "10165258",
+   "10300888",
+   "1049501",
+   "10536636",
+   "10582939",
+   "10648422",
+   "10697096",
+   "1084345",
+   "10874408",
+   "10984005",
+   "10991183",
+   "11041152",
+   "11172205",
+   "1122279",
+   "11254556",
+   "11335781",
+   "11369420",
+   "11419230",
+   "1148122",
+   "11603066",
+   "11614737",
+   "11705328",
+   "11718220",
+   "1180972",
+   "11886686",
+   "11899391",
+   "12009265",
+   "1215116",
+   "123859",
+   "12428814",
+   "12471115",
+   "12486491",
+   "12580014",
+   "12631697",
+   "12640810",
+   "12670680",
+   "12779444",
+   "12789595",
+   "12804937",
+   "12827098",
+   "12885341",
+   "12956194",
+   "12991445",
+   "13071728",
+   "13230773",
+   "13282296",
+   "13519661",
+   "13619127",
+   "13625993",
+   "13639330",
+   "13734012",
+   "13768432",
+   "13770184",
+   "13777138",
+   "13843341",
+   "13900610",
+   "13905670",
+   "13906581",
+   "13923140",
+   "13940200",
+   "13980338",
+   "14079881",
+   "14241418",
+   "14376683",
+   "14407673",
+   "14437255",
+   "14637235",
+   "1469751",
+   "1471041",
+   "14717500",
+   "14767844",
+   "14803797",
+   "14819804",
+   "14924526",
+   "15305881",
+   "15319019",
+   "15476777",
+   "15482274",
+   "15663829",
+   "1568684",
+   "15928989",
+   "16056514",
+   "1606628",
+   "16256507",
+   "16280642",
+   "16284655",
+   "16322674",
+   "1642727",
+   "16472469",
+   "16495649",
+   "16626264",
+   "16737210",
+   "16760369",
+   "16787954",
+   "16927286",
+   "16966326",
+   "16999023",
+   "17000834",
+   "17077004",
+   "17081238",
+   "17450673",
+   "17587795",
+   "17628888",
+   "17717391",
+   "17741440",
+   "17755060",
+   "17930286",
+   "17934082",
+   "17997584",
+   "1805641",
+   "18174210",
+   "18340282",
+   "1834762",
+   "18399038",
+   "18421962",
+   "18678095",
+   "18750453",
+   "18810195",
+   "18855191",
+   "18872233",
+   "18909530",
+   "1897324",
+   "19005293",
+   "19307912",
+   "195689316",
+   "19675911",
+   "19736671",
+   "19799455",
+   "1982286",
+   "2014909",
+   "20231138",
+   "20310709",
+   "20381484",
+   "20532591",
+   "20888849",
+   "2095573",
+   "2119889",
+   "21366394",
+   "21598000",
+   "2177022",
+   "22038539",
+   "22180793",
+   "2251426",
+   "22543403",
+   "23349986",
+   "23460562",
+   "23557241",
+   "2356950",
+   "23649163",
+   "23895668",
+   "24088502",
+   "24142891",
+   "24221369",
+   "2425364",
+   "24294572",
+   "24338780",
+   "24341590",
+   "24512064",
+   "25007443",
+   "25254425",
+   "25649714",
+   "2565138",
+   "25742130",
+   "26016929",
+   "26851674",
+   "27123743",
+   "27393799",
+   "27731651",
+   "27768226",
+   "27873158",
+   "27910499",
+   "2831620",
+   "28617573",
+   "28937856",
+   "29025270",
+   "29564505",
+   "2988714",
+   "30303335",
+   "306006",
+   "30655442",
+   "3067015",
+   "30774694",
+   "31141365",
+   "31272411",
+   "31554917",
+   "31715818",
+   "3203590",
+   "32159283",
+   "32275758",
+   "3315558",
+   "33370",
+   "33387953",
+   "33499189",
+   "33872649",
+   "3441524",
+   "3475317",
+   "34873974",
+   "3553087",
+   "36355784",
+   "36444198",
+   "36606083",
+   "37480103",
+   "37549932",
+   "38485364",
+   "38587347",
+   "3863543",
+   "3898784",
+   "39281140",
+   "39368721",
+   "39381118",
+   "40096222",
+   "40632104",
+   "4347374",
+   "4350400",
+   "4381486",
+   "4387784",
+   "4388470",
+   "4406819",
+   "4414547",
+   "44172171",
+   "4423559",
+   "4427392",
+   "4456756",
+   "45638119",
+   "464511",
+   "46695481",
+   "4687948",
+   "4709641",
+   "4883040",
+   "4942718",
+   "49556906",
+   "4961038",
+   "5152028",
+   "52873726",
+   "5289038",
+   "5304891",
+   "5373138",
+   "5476778",
+   "5483793",
+   "5531479",
+   "56893404",
+   "5884524",
+   "5912283",
+   "5953485",
+   "5956380",
+   "6076903",
+   "6157837",
+   "6173523",
+   "6277638",
+   "6309659",
+   "6372244",
+   "6421792",
+   "6828370",
+   "6923961",
+   "6955746",
+   "6969753",
+   "7370282",
+   "7521113",
+   "7662206",
+   "7662395",
+   "7873737",
+   "791050",
+   "7975937",
+   "8290953",
+   "8426046",
+   "8460275",
+   "8551160",
+   "8646760",
+   "8764879",
+   "8774475",
+   "8780599",
+   "8997410",
+   "9283422",
+   "9433958",
+   "9559146",
+   "9638032",
+   "9650982",
+   "970012",
+   "9745001",
+   "9764256",
+   "9767444",
+   "9955779"
+  ]
+ },
+ "indexed_documents": 4900,
+ "indexed_chunks": 4911,
+ "summary": {
+  "no_cutoff": {
+   "n": 2,
+   "empty_path": 0,
+   "mean_ms": 28945.0
+  },
+  "cutoff": {
+   "n": 3,
+   "empty_path": 0,
+   "mean_ms": 27136.333333333332
+  }
+ },
+ "query_embedding": "all questions embedded in one batch before the calls (same nomic call as the retriever's own)",
+ "query_embed_seconds": 38.3,
+ "limit": 5,
+ "seconds": 189,
+ "generated": "2026-12-05 13:54",
+ "records": [
+  {
+   "key": "1290|no_cutoff",
+   "id": "1290",
+   "claim": "There is an inverse relationship between hip fractures and statin use.",
+   "query": "Is it true that there is an inverse relationship between hip fractures and statin use?",
+   "condition": "no_cutoff",
+   "order": 1,
+   "relevant": [
+    "4687948"
+   ],
+   "answer": "No, the provided context does not suggest an inverse relationship between hip fractures and statin use. The context primarily discusses osteoporosis treatments and their efficacy in reducing the risk of non-vertebral fractures, as well as the pleiotropic effects of statins. There is no mention of hip fractures or any relationship between statin use and hip fractures.",
+   "retrieved": [
+    {
+     "node_id": "26000593#0",
+     "doc_id": "26000593",
+     "score": 0.6976630918700286
+    },
+    {
+     "node_id": "21557614#0",
+     "doc_id": "21557614",
+     "score": 0.6962151009989997
+    }
+   ],
+   "used": [
+    {
+     "node_id": "26000593#0",
+     "doc_id": "26000593",
+     "score": 0.6976630918700286
+    },
+    {
+     "node_id": "21557614#0",
+     "doc_id": "21557614",
+     "score": 0.6962151009989997
+    }
+   ],
+   "empty_path": false,
+   "ms": 30336,
+   "retrieve_ms": 185
+  },
+  {
+   "key": "1282|cutoff",
+   "id": "1282",
+   "claim": "Therapeutic use of the drug Dapsone to treat pyoderma gangrenous is based on anecdotal evidence.",
+   "query": "Is it true that therapeutic use of the drug Dapsone to treat pyoderma gangrenous is based on anecdotal evidence?",
+   "condition": "cutoff",
+   "order": 2,
+   "relevant": [
+    "23649163"
+   ],
+   "answer": "No, the query does not mention Dapsone or pyoderma gangrenous, so it is not possible to determine whether the therapeutic use of Dapsone to treat pyoderma gangrenous is based on anecdotal evidence or not.",
+   "retrieved": [
+    {
+     "node_id": "15048300#0",
+     "doc_id": "15048300",
+     "score": 0.6496163914797525
+    },
+    {
+     "node_id": "21958900#0",
+     "doc_id": "21958900",
+     "score": 0.637671947286628
+    }
+   ],
+   "used": [
+    {
+     "node_id": "15048300#0",
+     "doc_id": "15048300",
+     "score": 0.6496163914797525
+    },
+    {
+     "node_id": "21958900#0",
+     "doc_id": "21958900",
+     "score": 0.637671947286628
+    }
+   ],
+   "empty_path": false,
+   "ms": 26524,
+   "retrieve_ms": 305
+  },
+  {
+   "key": "628|cutoff",
+   "id": "628",
+   "claim": "Infection of human T-cell lymphotropic virus type 1 is most frequent in individuals of African origin.",
+   "query": "Is it true that infection of human T-cell lymphotropic virus type 1 is most frequent in individuals of African origin?",
+   "condition": "cutoff",
+   "order": 3,
+   "relevant": [
+    "24512064"
+   ],
+   "answer": "Yes, it is true that infection of human immunodeficiency retrovirus type 1 (HIV-1) is most frequent in individuals of African origin.",
+   "retrieved": [
+    {
+     "node_id": "1259359#0",
+     "doc_id": "1259359",
+     "score": 0.707458092291471
+    },
+    {
+     "node_id": "29134911#0",
+     "doc_id": "29134911",
+     "score": 0.6975413255648174
+    }
+   ],
+   "used": [
+    {
+     "node_id": "1259359#0",
+     "doc_id": "1259359",
+     "score": 0.707458092291471
+    },
+    {
+     "node_id": "29134911#0",
+     "doc_id": "29134911",
+     "score": 0.6975413255648174
+    }
+   ],
+   "empty_path": false,
+   "ms": 27897,
+   "retrieve_ms": 226
+  },
+  {
+   "key": "1262|no_cutoff",
+   "id": "1262",
+   "claim": "The repair of Cas9-induced double strand breaks in human DNA is error-prone.",
+   "query": "Is it true that the repair of Cas9-induced double strand breaks in human DNA is error-prone?",
+   "condition": "no_cutoff",
+   "order": 4,
+   "relevant": [
+    "44172171"
+   ],
+   "answer": "No, it is not true that the repair of Cas9-induced double strand breaks in human DNA is error-prone.",
+   "retrieved": [
+    {
+     "node_id": "42520882#0",
+     "doc_id": "42520882",
+     "score": 0.7633905031756125
+    },
+    {
+     "node_id": "461550#0",
+     "doc_id": "461550",
+     "score": 0.7460685011227115
+    }
+   ],
+   "used": [
+    {
+     "node_id": "42520882#0",
+     "doc_id": "42520882",
+     "score": 0.7633905031756125
+    },
+    {
+     "node_id": "461550#0",
+     "doc_id": "461550",
+     "score": 0.7460685011227115
+    }
+   ],
+   "empty_path": false,
+   "ms": 27554,
+   "retrieve_ms": 338
+  },
+  {
+   "key": "171|cutoff",
+   "id": "171",
+   "claim": "Basophils counteract disease development in patients with systemic lupus erythematosus (SLE).",
+   "query": "Is it true that basophils counteract disease development in patients with systemic lupus erythematosus (SLE)?",
+   "condition": "cutoff",
+   "order": 5,
+   "relevant": [
+    "12670680"
+   ],
+   "answer": "No, the context information does not suggest that basophils counteract disease development in patients with systemic lupus erythematosus (SLE). In fact, the context only discusses the role of neutrophils in the pathogenesis of SLE, and does not mention basophils at all.",
+   "retrieved": [
+    {
+     "node_id": "28149602#0",
+     "doc_id": "28149602",
+     "score": 0.7381466158817513
+    },
+    {
+     "node_id": "28015516#0",
+     "doc_id": "28015516",
+     "score": 0.6737371182705397
+    }
+   ],
+   "used": [
+    {
+     "node_id": "28149602#0",
+     "doc_id": "28149602",
+     "score": 0.7381466158817513
+    },
+    {
+     "node_id": "28015516#0",
+     "doc_id": "28015516",
+     "score": 0.6737371182705397
+    }
+   ],
+   "empty_path": false,
+   "ms": 26988,
+   "retrieve_ms": 209
+  }
+ ]
+}

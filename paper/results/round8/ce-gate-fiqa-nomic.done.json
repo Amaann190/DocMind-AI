@@ -1,0 +1,18 @@
+{
+ "experiment": "e10-ce-gate",
+ "sweep": "sweep-fiqa-nomic-embed-text-latest-round4-refill.json",
+ "dataset": "fiqa",
+ "embedder": "nomic",
+ "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+ "list": "refill_hybrid_no_floor",
+ "groups": [
+  "test",
+  "calib",
+  "offtopic",
+  "neg_quora",
+  "neg_squad"
+ ],
+ "queries": 1648,
+ "pairs_last_run": 13440,
+ "seconds_last_run": 891
+}

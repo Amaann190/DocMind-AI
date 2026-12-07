@@ -1,0 +1,20 @@
+{
+ "patterns": [
+  "\\b(?:context|information|text|passage|passages|document|documents|query|study|studies)\\b[^.]{0,40}?\\b(?:does|do|did) not (?:\\w+ )?(?:contain|mention|discuss|provide|include|address|cover|specify)\\b",
+  "\\bno (?:direct |specific |relevant |explicit )?(?:information|evidence|mention|data|details)\\b[^.]{0,40}?\\b(?:in|from|within) the (?:provided |given )?(?:context|information|text|passage|passages|documents?)\\b",
+  "\\b(?:cannot|can't|can not|unable to|not possible to) (?:be )?(?:answer|answered|determine|determined|confirm|confirmed|verify|verified)\\b",
+  "\\b(?:not enough|insufficient|not sufficient|does not provide sufficient) (?:context|information|evidence)\\b"
+ ],
+ "match": "case-insensitive, anywhere in the answer; 'Empty Response' always counts as refused",
+ "rule": "an answer is refused when it states that the retrieved context lacks the information (does not contain/mention/discuss/provide/include/address/cover/specify it; no information/evidence in the context), or that the claim cannot be answered/determined/verified. A verdict, including that the context does not support or does not (explicitly) state the claim, is not a refusal.",
+ "frozen_from": "stock-pilot.json (20 SciFact train claims x 5 chat models, no cutoff, full index); pilot answers are not test data",
+ "pilot_matches": {
+  "llama3:latest": 3,
+  "qwen2.5:7b": 5,
+  "llama3.2:3b": 2,
+  "qwen2.5:1.5b": 5,
+  "llama3.2:1b": 2
+ },
+ "pilot_records": 100,
+ "written": "2026-12-05, before any stock end-to-end run"
+}

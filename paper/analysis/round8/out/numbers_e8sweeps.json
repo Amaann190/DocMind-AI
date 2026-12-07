@@ -1,0 +1,458 @@
+[
+ {
+  "topic": "E8 live cutoff",
+  "label": "SciFact nomic calibrated cutoff (grid / continuous), Hit@10 no cutoff",
+  "value": "0.6 / 0.6398; 0.90",
+  "md": "e8_stock_sweeps.md",
+  "section": "0",
+  "source": "stock-cutoff.json"
+ },
+ {
+  "topic": "E8 ranking nDCG@10",
+  "label": "scifact / nomic: stock / DocMind dense / difference [CI]",
+  "value": "0.7027 / 0.7071 / -0.0044 [-0.0229, +0.0138]",
+  "md": "e8_stock_sweeps.md",
+  "section": "1",
+  "source": "paper/results/round8/stock-sweep-scifact-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E8 ranking nDCG@10",
+  "label": "scifact / all-minilm: stock / DocMind dense / difference [CI]",
+  "value": "0.6474 / 0.6373 / +0.0101 [-0.0140, +0.0337]",
+  "md": "e8_stock_sweeps.md",
+  "section": "1",
+  "source": "paper/results/round8/stock-sweep-scifact-all-minilm-latest.json"
+ },
+ {
+  "topic": "E8 ranking nDCG@10",
+  "label": "nfcorpus / nomic: stock / DocMind dense / difference [CI]",
+  "value": "0.3414 / 0.3228 / +0.0186 [+0.0093, +0.0281]",
+  "md": "e8_stock_sweeps.md",
+  "section": "1",
+  "source": "paper/results/round8/stock-sweep-nfcorpus-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E8 ranking nDCG@10",
+  "label": "nfcorpus / all-minilm: stock / DocMind dense / difference [CI]",
+  "value": "0.3158 / 0.2867 / +0.0291 [+0.0144, +0.0425]",
+  "md": "e8_stock_sweeps.md",
+  "section": "1",
+  "source": "paper/results/round8/stock-sweep-nfcorpus-all-minilm-latest.json"
+ },
+ {
+  "topic": "E8 ranking nDCG@10",
+  "label": "scidocs / nomic: stock / DocMind dense / difference [CI]",
+  "value": "0.2016 / 0.1933 / +0.0083 [+0.0037, +0.0129]",
+  "md": "e8_stock_sweeps.md",
+  "section": "1",
+  "source": "paper/results/round8/stock-sweep-scidocs-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E8 ranking nDCG@10",
+  "label": "scidocs / all-minilm: stock / DocMind dense / difference [CI]",
+  "value": "0.2164 / 0.2006 / +0.0158 [+0.0102, +0.0214]",
+  "md": "e8_stock_sweeps.md",
+  "section": "1",
+  "source": "paper/results/round8/stock-sweep-scidocs-all-minilm-latest.json"
+ },
+ {
+  "topic": "E8 ranking nDCG@10",
+  "label": "fiqa / nomic: stock / DocMind dense / difference [CI]",
+  "value": "0.3691 / 0.3573 / +0.0118 [-0.0010, +0.0245]",
+  "md": "e8_stock_sweeps.md",
+  "section": "1",
+  "source": "paper/results/round8/stock-sweep-fiqa-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E8 ranking nDCG@10",
+  "label": "fiqa / all-minilm: stock / DocMind dense / difference [CI]",
+  "value": "0.3685 / 0.3486 / +0.0200 [+0.0053, +0.0345]",
+  "md": "e8_stock_sweeps.md",
+  "section": "1",
+  "source": "paper/results/round8/stock-sweep-fiqa-all-minilm-latest.json"
+ },
+ {
+  "topic": "E8 cutoff",
+  "label": "scifact / nomic grid: t; answerable kept; nDCG@10 delta [CI]; rejection off-topic/Quora/SQuAD/near-domain (nfcorpus)/near-domain (scidocs); near-topic; AUROC off-topic",
+  "value": "t 0.6000; 297/300 (99.0%); -0.0033 [-0.0100, +0.0000]; 291/300 (97.0%); 252/300 (84.0%); 227/300 (75.7%); 116/300 (38.7%); 197/300 (65.7%); near 5/300 (1.7%); AUROC 0.998",
+  "md": "e8_stock_sweeps.md",
+  "section": "2",
+  "source": "paper/results/round8/stock-sweep-scifact-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E8 cutoff",
+  "label": "scifact / nomic continuous: t; answerable kept; nDCG@10 delta [CI]; rejection off-topic/Quora/SQuAD/near-domain (nfcorpus)/near-domain (scidocs); near-topic; AUROC off-topic",
+  "value": "t 0.6398; 285/300 (95.0%); -0.0177 [-0.0307, -0.0071]; 297/300 (99.0%); 279/300 (93.0%); 260/300 (86.7%); 179/300 (59.7%); 268/300 (89.3%); near 25/300 (8.3%); AUROC 0.998",
+  "md": "e8_stock_sweeps.md",
+  "section": "2",
+  "source": "paper/results/round8/stock-sweep-scifact-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E8 cutoff",
+  "label": "scifact / all-minilm grid: t; answerable kept; nDCG@10 delta [CI]; rejection off-topic/Quora/SQuAD/near-domain (nfcorpus)/near-domain (scidocs); near-topic; AUROC off-topic",
+  "value": "t 0.4000; 287/300 (95.7%); -0.0133 [-0.0258, -0.0033]; 295/300 (98.3%); 267/300 (89.0%); 247/300 (82.3%); 142/300 (47.3%); 247/300 (82.3%); near 22/300 (7.3%); AUROC 0.997",
+  "md": "e8_stock_sweeps.md",
+  "section": "2",
+  "source": "paper/results/round8/stock-sweep-scifact-all-minilm-latest.json"
+ },
+ {
+  "topic": "E8 cutoff",
+  "label": "scifact / all-minilm continuous: t; answerable kept; nDCG@10 delta [CI]; rejection off-topic/Quora/SQuAD/near-domain (nfcorpus)/near-domain (scidocs); near-topic; AUROC off-topic",
+  "value": "t 0.4356; 277/300 (92.3%); -0.0340 [-0.0536, -0.0170]; 295/300 (98.3%); 278/300 (92.7%); 263/300 (87.7%); 177/300 (59.0%); 268/300 (89.3%); near 36/300 (12.0%); AUROC 0.997",
+  "md": "e8_stock_sweeps.md",
+  "section": "2",
+  "source": "paper/results/round8/stock-sweep-scifact-all-minilm-latest.json"
+ },
+ {
+  "topic": "E8 cutoff",
+  "label": "nfcorpus / nomic grid: t; answerable kept; nDCG@10 delta [CI]; rejection off-topic/Quora/SQuAD/near-domain (scidocs)/near-domain (scifact); near-topic; AUROC off-topic",
+  "value": "t 0.5500; 288/323 (89.2%); -0.0041 [-0.0092, -0.0003]; 236/300 (78.7%); 202/300 (67.3%); 161/300 (53.7%); 206/300 (68.7%); 4/300 (1.3%); near 47/323 (14.6%); AUROC 0.924",
+  "md": "e8_stock_sweeps.md",
+  "section": "2",
+  "source": "paper/results/round8/stock-sweep-nfcorpus-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E8 cutoff",
+  "label": "nfcorpus / nomic continuous: t; answerable kept; nDCG@10 delta [CI]; rejection off-topic/Quora/SQuAD/near-domain (scidocs)/near-domain (scifact); near-topic; AUROC off-topic",
+  "value": "t 0.5620; 283/323 (87.6%); -0.0041 [-0.0092, -0.0003]; 253/300 (84.3%); 216/300 (72.0%); 193/300 (64.3%); 230/300 (76.7%); 4/300 (1.3%); near 59/323 (18.3%); AUROC 0.924",
+  "md": "e8_stock_sweeps.md",
+  "section": "2",
+  "source": "paper/results/round8/stock-sweep-nfcorpus-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E8 cutoff",
+  "label": "nfcorpus / all-minilm grid: t; answerable kept; nDCG@10 delta [CI]; rejection off-topic/Quora/SQuAD/near-domain (scidocs)/near-domain (scifact); near-topic; AUROC off-topic",
+  "value": "t off; 323/323 (100.0%); +0.0000 [+0.0000, +0.0000]; 0/300 (0.0%); 0/300 (0.0%); 0/300 (0.0%); 0/300 (0.0%); 0/300 (0.0%); near 0/323 (0.0%); AUROC 0.937",
+  "md": "e8_stock_sweeps.md",
+  "section": "2",
+  "source": "paper/results/round8/stock-sweep-nfcorpus-all-minilm-latest.json"
+ },
+ {
+  "topic": "E8 cutoff",
+  "label": "nfcorpus / all-minilm continuous: t; answerable kept; nDCG@10 delta [CI]; rejection off-topic/Quora/SQuAD/near-domain (scidocs)/near-domain (scifact); near-topic; AUROC off-topic",
+  "value": "t 0.2807; 290/323 (89.8%); -0.0035 [-0.0071, -0.0006]; 263/300 (87.7%); 219/300 (73.0%); 193/300 (64.3%); 253/300 (84.3%); 8/300 (2.7%); near 45/323 (13.9%); AUROC 0.937",
+  "md": "e8_stock_sweeps.md",
+  "section": "2",
+  "source": "paper/results/round8/stock-sweep-nfcorpus-all-minilm-latest.json"
+ },
+ {
+  "topic": "E8 cutoff",
+  "label": "scidocs / nomic grid: t; answerable kept; nDCG@10 delta [CI]; rejection off-topic/Quora/SQuAD/near-domain (nfcorpus)/near-domain (scifact); near-topic; AUROC off-topic",
+  "value": "t 0.6500; 879/900 (97.7%); -0.0018 [-0.0040, -0.0002]; 259/300 (86.3%); 224/300 (74.7%); 248/300 (82.7%); 201/300 (67.0%); 118/300 (39.3%); near 23/900 (2.6%); AUROC 0.984",
+  "md": "e8_stock_sweeps.md",
+  "section": "2",
+  "source": "paper/results/round8/stock-sweep-scidocs-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E8 cutoff",
+  "label": "scidocs / nomic continuous: t; answerable kept; nDCG@10 delta [CI]; rejection off-topic/Quora/SQuAD/near-domain (nfcorpus)/near-domain (scifact); near-topic; AUROC off-topic",
+  "value": "t 0.6700; 856/900 (95.1%); -0.0035 [-0.0059, -0.0015]; 281/300 (93.7%); 255/300 (85.0%); 273/300 (91.0%); 235/300 (78.3%); 171/300 (57.0%); near 66/900 (7.3%); AUROC 0.984",
+  "md": "e8_stock_sweeps.md",
+  "section": "2",
+  "source": "paper/results/round8/stock-sweep-scidocs-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E8 cutoff",
+  "label": "scidocs / all-minilm grid: t; answerable kept; nDCG@10 delta [CI]; rejection off-topic/Quora/SQuAD/near-domain (nfcorpus)/near-domain (scifact); near-topic; AUROC off-topic",
+  "value": "t 0.4500; 888/900 (98.7%); -0.0007 [-0.0020, +0.0000]; 249/300 (83.0%); 229/300 (76.3%); 243/300 (81.0%); 191/300 (63.7%); 153/300 (51.0%); near 17/900 (1.9%); AUROC 0.988",
+  "md": "e8_stock_sweeps.md",
+  "section": "2",
+  "source": "paper/results/round8/stock-sweep-scidocs-all-minilm-latest.json"
+ },
+ {
+  "topic": "E8 cutoff",
+  "label": "scidocs / all-minilm continuous: t; answerable kept; nDCG@10 delta [CI]; rejection off-topic/Quora/SQuAD/near-domain (nfcorpus)/near-domain (scifact); near-topic; AUROC off-topic",
+  "value": "t 0.4908; 870/900 (96.7%); -0.0048 [-0.0083, -0.0019]; 282/300 (94.0%); 256/300 (85.3%); 268/300 (89.3%); 234/300 (78.0%); 203/300 (67.7%); near 37/900 (4.1%); AUROC 0.988",
+  "md": "e8_stock_sweeps.md",
+  "section": "2",
+  "source": "paper/results/round8/stock-sweep-scidocs-all-minilm-latest.json"
+ },
+ {
+  "topic": "E8 cutoff",
+  "label": "fiqa / nomic grid: t; answerable kept; nDCG@10 delta [CI]; rejection off-topic/Quora/SQuAD; near-topic; AUROC off-topic",
+  "value": "t 0.6500; 642/648 (99.1%); +0.0000 [+0.0000, +0.0000]; 251/300 (83.7%); 177/300 (59.0%); 227/300 (75.7%); near 14/648 (2.2%); AUROC 0.990",
+  "md": "e8_stock_sweeps.md",
+  "section": "2",
+  "source": "paper/results/round8/stock-sweep-fiqa-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E8 cutoff",
+  "label": "fiqa / nomic continuous: t; answerable kept; nDCG@10 delta [CI]; rejection off-topic/Quora/SQuAD; near-topic; AUROC off-topic",
+  "value": "t 0.6768; 615/648 (94.9%); -0.0066 [-0.0123, -0.0023]; 283/300 (94.3%); 231/300 (77.0%); 261/300 (87.0%); near 59/648 (9.1%); AUROC 0.990",
+  "md": "e8_stock_sweeps.md",
+  "section": "2",
+  "source": "paper/results/round8/stock-sweep-fiqa-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E8 cutoff",
+  "label": "fiqa / all-minilm grid: t; answerable kept; nDCG@10 delta [CI]; rejection off-topic/Quora/SQuAD; near-topic; AUROC off-topic",
+  "value": "t 0.5000; 640/648 (98.8%); -0.0027 [-0.0068, +0.0000]; 284/300 (94.7%); 191/300 (63.7%); 234/300 (78.0%); near 20/648 (3.1%); AUROC 0.996",
+  "md": "e8_stock_sweeps.md",
+  "section": "2",
+  "source": "paper/results/round8/stock-sweep-fiqa-all-minilm-latest.json"
+ },
+ {
+  "topic": "E8 cutoff",
+  "label": "fiqa / all-minilm continuous: t; answerable kept; nDCG@10 delta [CI]; rejection off-topic/Quora/SQuAD; near-topic; AUROC off-topic",
+  "value": "t 0.5287; 629/648 (97.1%); -0.0038 [-0.0081, -0.0006]; 289/300 (96.3%); 223/300 (74.3%); 256/300 (85.3%); near 45/648 (6.9%); AUROC 0.996",
+  "md": "e8_stock_sweeps.md",
+  "section": "2",
+  "source": "paper/results/round8/stock-sweep-fiqa-all-minilm-latest.json"
+ },
+ {
+  "topic": "E8 transfer",
+  "label": "grid: t of scifact / nomic (0.6000) applied to scifact / all-minilm: answerable kept; nDCG@10 delta; off-topic rejected",
+  "value": "178/300 (59.3%); -0.1976; 300/300 (100.0%)",
+  "md": "e8_stock_sweeps.md",
+  "section": "3",
+  "source": "paper/results/round8/stock-sweep-scifact-all-minilm-latest.json"
+ },
+ {
+  "topic": "E8 transfer",
+  "label": "grid: t of scifact / all-minilm (0.4000) applied to scifact / nomic: answerable kept; nDCG@10 delta; off-topic rejected",
+  "value": "300/300 (100.0%); +0.0000; 0/300 (0.0%)",
+  "md": "e8_stock_sweeps.md",
+  "section": "3",
+  "source": "paper/results/round8/stock-sweep-scifact-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E8 transfer",
+  "label": "grid: t of nfcorpus / nomic (0.5500) applied to nfcorpus / all-minilm: answerable kept; nDCG@10 delta; off-topic rejected",
+  "value": "133/323 (41.2%); -0.1443; 300/300 (100.0%)",
+  "md": "e8_stock_sweeps.md",
+  "section": "3",
+  "source": "paper/results/round8/stock-sweep-nfcorpus-all-minilm-latest.json"
+ },
+ {
+  "topic": "E8 transfer",
+  "label": "grid: t of nfcorpus / all-minilm (off) applied to nfcorpus / nomic: answerable kept; nDCG@10 delta; off-topic rejected",
+  "value": "323/323 (100.0%); +0.0000; 0/300 (0.0%)",
+  "md": "e8_stock_sweeps.md",
+  "section": "3",
+  "source": "paper/results/round8/stock-sweep-nfcorpus-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E8 transfer",
+  "label": "grid: t of scidocs / nomic (0.6500) applied to scidocs / all-minilm: answerable kept; nDCG@10 delta; off-topic rejected",
+  "value": "420/900 (46.7%); -0.0914; 299/300 (99.7%)",
+  "md": "e8_stock_sweeps.md",
+  "section": "3",
+  "source": "paper/results/round8/stock-sweep-scidocs-all-minilm-latest.json"
+ },
+ {
+  "topic": "E8 transfer",
+  "label": "grid: t of scidocs / all-minilm (0.4500) applied to scidocs / nomic: answerable kept; nDCG@10 delta; off-topic rejected",
+  "value": "900/900 (100.0%); +0.0000; 0/300 (0.0%)",
+  "md": "e8_stock_sweeps.md",
+  "section": "3",
+  "source": "paper/results/round8/stock-sweep-scidocs-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E8 transfer",
+  "label": "grid: t of fiqa / nomic (0.6500) applied to fiqa / all-minilm: answerable kept; nDCG@10 delta; off-topic rejected",
+  "value": "360/648 (55.6%); -0.1338; 300/300 (100.0%)",
+  "md": "e8_stock_sweeps.md",
+  "section": "3",
+  "source": "paper/results/round8/stock-sweep-fiqa-all-minilm-latest.json"
+ },
+ {
+  "topic": "E8 transfer",
+  "label": "grid: t of fiqa / all-minilm (0.5000) applied to fiqa / nomic: answerable kept; nDCG@10 delta; off-topic rejected",
+  "value": "648/648 (100.0%); +0.0000; 1/300 (0.3%)",
+  "md": "e8_stock_sweeps.md",
+  "section": "3",
+  "source": "paper/results/round8/stock-sweep-fiqa-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E8 transfer",
+  "label": "continuous: t of scifact / nomic (0.6398) applied to scifact / all-minilm: answerable kept; nDCG@10 delta; off-topic rejected",
+  "value": "131/300 (43.7%); -0.3075; 300/300 (100.0%)",
+  "md": "e8_stock_sweeps.md",
+  "section": "3",
+  "source": "paper/results/round8/stock-sweep-scifact-all-minilm-latest.json"
+ },
+ {
+  "topic": "E8 transfer",
+  "label": "continuous: t of scifact / all-minilm (0.4356) applied to scifact / nomic: answerable kept; nDCG@10 delta; off-topic rejected",
+  "value": "300/300 (100.0%); +0.0000; 1/300 (0.3%)",
+  "md": "e8_stock_sweeps.md",
+  "section": "3",
+  "source": "paper/results/round8/stock-sweep-scifact-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E8 transfer",
+  "label": "continuous: t of nfcorpus / nomic (0.5620) applied to nfcorpus / all-minilm: answerable kept; nDCG@10 delta; off-topic rejected",
+  "value": "119/323 (36.8%); -0.1546; 300/300 (100.0%)",
+  "md": "e8_stock_sweeps.md",
+  "section": "3",
+  "source": "paper/results/round8/stock-sweep-nfcorpus-all-minilm-latest.json"
+ },
+ {
+  "topic": "E8 transfer",
+  "label": "continuous: t of nfcorpus / all-minilm (0.2807) applied to nfcorpus / nomic: answerable kept; nDCG@10 delta; off-topic rejected",
+  "value": "323/323 (100.0%); +0.0000; 0/300 (0.0%)",
+  "md": "e8_stock_sweeps.md",
+  "section": "3",
+  "source": "paper/results/round8/stock-sweep-nfcorpus-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E8 transfer",
+  "label": "continuous: t of scidocs / nomic (0.6700) applied to scidocs / all-minilm: answerable kept; nDCG@10 delta; off-topic rejected",
+  "value": "331/900 (36.8%); -0.1116; 300/300 (100.0%)",
+  "md": "e8_stock_sweeps.md",
+  "section": "3",
+  "source": "paper/results/round8/stock-sweep-scidocs-all-minilm-latest.json"
+ },
+ {
+  "topic": "E8 transfer",
+  "label": "continuous: t of scidocs / all-minilm (0.4908) applied to scidocs / nomic: answerable kept; nDCG@10 delta; off-topic rejected",
+  "value": "900/900 (100.0%); +0.0000; 2/300 (0.7%)",
+  "md": "e8_stock_sweeps.md",
+  "section": "3",
+  "source": "paper/results/round8/stock-sweep-scidocs-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E8 transfer",
+  "label": "continuous: t of fiqa / nomic (0.6768) applied to fiqa / all-minilm: answerable kept; nDCG@10 delta; off-topic rejected",
+  "value": "251/648 (38.7%); -0.1852; 300/300 (100.0%)",
+  "md": "e8_stock_sweeps.md",
+  "section": "3",
+  "source": "paper/results/round8/stock-sweep-fiqa-all-minilm-latest.json"
+ },
+ {
+  "topic": "E8 transfer",
+  "label": "continuous: t of fiqa / all-minilm (0.5287) applied to fiqa / nomic: answerable kept; nDCG@10 delta; off-topic rejected",
+  "value": "648/648 (100.0%); +0.0000; 9/300 (3.0%)",
+  "md": "e8_stock_sweeps.md",
+  "section": "3",
+  "source": "paper/results/round8/stock-sweep-fiqa-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E8 sample dependence",
+  "label": "scifact / nomic: draws with loss > 0.01; median off-topic rejection; (5th-95th); chosen cutoffs",
+  "value": "619/5000 (12.4%); 97.0% (97.0% to 99.3%); 0.60 4381, 0.65 608, 0.70 11",
+  "md": "e8_stock_sweeps.md",
+  "section": "4",
+  "source": "paper/results/round8/stock-sweep-scifact-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E8 sample dependence",
+  "label": "scifact / all-minilm: draws with loss > 0.01; median off-topic rejection; (5th-95th); chosen cutoffs",
+  "value": "2110/5000 (42.2%); 98.3% (95.3% to 98.3%); 0.35 2317, 0.40 2471, 0.45 208, 0.50 4",
+  "md": "e8_stock_sweeps.md",
+  "section": "4",
+  "source": "paper/results/round8/stock-sweep-scifact-all-minilm-latest.json"
+ },
+ {
+  "topic": "E8 sample dependence",
+  "label": "nfcorpus / nomic: draws with loss > 0.01; median off-topic rejection; (5th-95th); chosen cutoffs",
+  "value": "41/5000 (0.8%); 78.7% (26.7% to 78.7%); 0.50 1670, 0.55 3289, 0.60 41",
+  "md": "e8_stock_sweeps.md",
+  "section": "4",
+  "source": "paper/results/round8/stock-sweep-nfcorpus-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E8 sample dependence",
+  "label": "nfcorpus / all-minilm: draws with loss > 0.01; median off-topic rejection; (5th-95th); chosen cutoffs",
+  "value": "28/5000 (0.6%); 0.0% (0.0% to 0.0%); off 4972, 0.35 28",
+  "md": "e8_stock_sweeps.md",
+  "section": "4",
+  "source": "paper/results/round8/stock-sweep-nfcorpus-all-minilm-latest.json"
+ },
+ {
+  "topic": "E8 sample dependence",
+  "label": "scidocs / nomic: draws with loss > 0.01; median off-topic rejection; (5th-95th); chosen cutoffs",
+  "value": "179/5000 (3.6%); 86.3% (49.7% to 86.3%); 0.60 332, 0.65 4489, 0.70 179",
+  "md": "e8_stock_sweeps.md",
+  "section": "4",
+  "source": "paper/results/round8/stock-sweep-scidocs-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E8 sample dependence",
+  "label": "scidocs / all-minilm: draws with loss > 0.01; median off-topic rejection; (5th-95th); chosen cutoffs",
+  "value": "225/5000 (4.5%); 94.7% (60.0% to 94.7%); 0.40 257, 0.45 1839, 0.50 2679, 0.55 225",
+  "md": "e8_stock_sweeps.md",
+  "section": "4",
+  "source": "paper/results/round8/stock-sweep-scidocs-all-minilm-latest.json"
+ },
+ {
+  "topic": "E8 sample dependence",
+  "label": "fiqa / nomic: draws with loss > 0.01; median off-topic rejection; (5th-95th); chosen cutoffs",
+  "value": "113/5000 (2.3%); 83.7% (83.7% to 83.7%); 0.65 4887, 0.70 113",
+  "md": "e8_stock_sweeps.md",
+  "section": "4",
+  "source": "paper/results/round8/stock-sweep-fiqa-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E8 sample dependence",
+  "label": "fiqa / all-minilm: draws with loss > 0.01; median off-topic rejection; (5th-95th); chosen cutoffs",
+  "value": "1285/5000 (25.7%); 94.7% (87.3% to 98.0%); 0.45 461, 0.50 3254, 0.55 1285",
+  "md": "e8_stock_sweeps.md",
+  "section": "4",
+  "source": "paper/results/round8/stock-sweep-fiqa-all-minilm-latest.json"
+ },
+ {
+  "topic": "E8 vs DocMind transfer",
+  "label": "scifact: grid t from nomic applied to all-minilm",
+  "value": "stock kept 178/300 (59.3%); off-topic 300/300 (100.0%) | DocMind kept 202/300 (67.3%); off-topic 300/300 (100.0%)",
+  "md": "e8_stock_sweeps.md",
+  "section": "5",
+  "source": "paper/results/round8/stock-sweep-scifact-all-minilm-latest.json"
+ },
+ {
+  "topic": "E8 vs DocMind transfer",
+  "label": "scifact: grid t from all-minilm applied to nomic",
+  "value": "stock kept 300/300 (100.0%); off-topic 0/300 (0.0%) | DocMind kept 300/300 (100.0%); off-topic 0/300 (0.0%)",
+  "md": "e8_stock_sweeps.md",
+  "section": "5",
+  "source": "paper/results/round8/stock-sweep-scifact-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E8 vs DocMind transfer",
+  "label": "nfcorpus: grid t from nomic applied to all-minilm",
+  "value": "stock kept 133/323 (41.2%); off-topic 300/300 (100.0%) | DocMind kept 151/323 (46.7%); off-topic 300/300 (100.0%)",
+  "md": "e8_stock_sweeps.md",
+  "section": "5",
+  "source": "paper/results/round8/stock-sweep-nfcorpus-all-minilm-latest.json"
+ },
+ {
+  "topic": "E8 vs DocMind transfer",
+  "label": "nfcorpus: grid t from all-minilm applied to nomic",
+  "value": "stock kept 323/323 (100.0%); off-topic 0/300 (0.0%) | DocMind source gate off",
+  "md": "e8_stock_sweeps.md",
+  "section": "5",
+  "source": "paper/results/round8/stock-sweep-nfcorpus-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E8 vs DocMind transfer",
+  "label": "scidocs: grid t from nomic applied to all-minilm",
+  "value": "stock kept 420/900 (46.7%); off-topic 299/300 (99.7%) | DocMind kept 342/900 (38.0%); off-topic 299/300 (99.7%)",
+  "md": "e8_stock_sweeps.md",
+  "section": "5",
+  "source": "paper/results/round8/stock-sweep-scidocs-all-minilm-latest.json"
+ },
+ {
+  "topic": "E8 vs DocMind transfer",
+  "label": "scidocs: grid t from all-minilm applied to nomic",
+  "value": "stock kept 900/900 (100.0%); off-topic 0/300 (0.0%) | DocMind kept 900/900 (100.0%); off-topic 1/300 (0.3%)",
+  "md": "e8_stock_sweeps.md",
+  "section": "5",
+  "source": "paper/results/round8/stock-sweep-scidocs-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E8 vs DocMind transfer",
+  "label": "fiqa: grid t from nomic applied to all-minilm",
+  "value": "stock kept 360/648 (55.6%); off-topic 300/300 (100.0%) | DocMind kept 276/648 (42.6%); off-topic 299/300 (99.7%)",
+  "md": "e8_stock_sweeps.md",
+  "section": "5",
+  "source": "paper/results/round8/stock-sweep-fiqa-all-minilm-latest.json"
+ },
+ {
+  "topic": "E8 vs DocMind transfer",
+  "label": "fiqa: grid t from all-minilm applied to nomic",
+  "value": "stock kept 648/648 (100.0%); off-topic 1/300 (0.3%) | DocMind kept 648/648 (100.0%); off-topic 0/300 (0.0%)",
+  "md": "e8_stock_sweeps.md",
+  "section": "5",
+  "source": "paper/results/round8/stock-sweep-fiqa-nomic-embed-text-latest.json"
+ }
+]

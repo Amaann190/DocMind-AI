@@ -1,0 +1,114 @@
+[
+ {
+  "topic": "E9 near-topic judges",
+  "label": "scifact: near-topic queries; qwen3 Yes/No/unparsed; gemma3 Yes/No/unparsed; verified unanswerable (both No); both Yes; Cohen kappa",
+  "value": "300; 40/260/0; 155/145/0; 145 (48.3%); both Yes 40; kappa 0.252",
+  "md": "e9_verified.md",
+  "section": "1",
+  "source": "judge-scifact-*.jsonl group near_topic"
+ },
+ {
+  "topic": "E9 near-topic judges",
+  "label": "nfcorpus: near-topic queries; qwen3 Yes/No/unparsed; gemma3 Yes/No/unparsed; verified unanswerable (both No); both Yes; Cohen kappa",
+  "value": "323; 128/185/10; 223/90/10; 90 (27.9%); both Yes 128; kappa 0.437",
+  "md": "e9_verified.md",
+  "section": "1",
+  "source": "judge-nfcorpus-*.jsonl group near_topic"
+ },
+ {
+  "topic": "E9 near-topic judges",
+  "label": "scidocs: near-topic queries; qwen3 Yes/No/unparsed; gemma3 Yes/No/unparsed; verified unanswerable (both No); both Yes; Cohen kappa",
+  "value": "900; 181/719/0; 654/246/0; 244 (27.1%); both Yes 179; kappa 0.166",
+  "md": "e9_verified.md",
+  "section": "1",
+  "source": "judge-scidocs-*.jsonl group near_topic"
+ },
+ {
+  "topic": "E9 near-topic judges",
+  "label": "fiqa: near-topic queries; qwen3 Yes/No/unparsed; gemma3 Yes/No/unparsed; verified unanswerable (both No); both Yes; Cohen kappa",
+  "value": "648; 340/308/0; 583/65/0; 58 (9.0%); both Yes 333; kappa 0.174",
+  "md": "e9_verified.md",
+  "section": "1",
+  "source": "judge-fiqa-*.jsonl group near_topic"
+ },
+ {
+  "topic": "E9 validation (answerable queries)",
+  "label": "scifact: Yes by qwen3 / gemma3 / both / either (of 100)",
+  "value": "38 / 82 / 38 / 82",
+  "md": "e9_verified.md",
+  "section": "1",
+  "source": "judge-scifact-*.jsonl group validation"
+ },
+ {
+  "topic": "E9 validation (answerable queries)",
+  "label": "nfcorpus: Yes by qwen3 / gemma3 / both / either (of 100)",
+  "value": "62 / 81 / 61 / 82",
+  "md": "e9_verified.md",
+  "section": "1",
+  "source": "judge-nfcorpus-*.jsonl group validation"
+ },
+ {
+  "topic": "E9 validation (answerable queries)",
+  "label": "scidocs: Yes by qwen3 / gemma3 / both / either (of 100)",
+  "value": "24 / 70 / 24 / 70",
+  "md": "e9_verified.md",
+  "section": "1",
+  "source": "judge-scidocs-*.jsonl group validation"
+ },
+ {
+  "topic": "E9 validation (answerable queries)",
+  "label": "fiqa: Yes by qwen3 / gemma3 / both / either (of 100)",
+  "value": "59 / 90 / 59 / 90",
+  "md": "e9_verified.md",
+  "section": "1",
+  "source": "judge-fiqa-*.jsonl group validation"
+ },
+ {
+  "topic": "E9 X per collection",
+  "label": "scifact: max near-topic rejection, all queries / verified subset (gate; answerable kept)",
+  "value": "37/300 (12.3%) / 34/145 (23.4%) (scifact / nomic: sufficiency llama3.1:8b prompt 1 (threshold -7.8563); kept 292/300 (97.3%))",
+  "md": "e9_verified.md",
+  "section": "3",
+  "source": "paper/results/round8/judge-<collection>-<qwen3-8b|gemma3-4b>.jsonl (answer); gate decisions from the sweeps, scores and stock sweeps listed in the md header"
+ },
+ {
+  "topic": "E9 X per collection",
+  "label": "nfcorpus: max near-topic rejection, all queries / verified subset (gate; answerable kept)",
+  "value": "109/323 (33.7%) / 70/90 (77.8%) (nfcorpus / nomic: sufficiency qwen2.5:7b prompt 1 (threshold -20.2262); kept 283/323 (87.6%))",
+  "md": "e9_verified.md",
+  "section": "3",
+  "source": "paper/results/round8/judge-<collection>-<qwen3-8b|gemma3-4b>.jsonl (answer); gate decisions from the sweeps, scores and stock sweeps listed in the md header"
+ },
+ {
+  "topic": "E9 X per collection",
+  "label": "scidocs: max near-topic rejection, all queries / verified subset (gate; answerable kept)",
+  "value": "126/900 (14.0%) / 63/244 (25.8%) (scidocs / nomic: cross-encoder gate (threshold -1.2376); kept 806/900 (89.6%))",
+  "md": "e9_verified.md",
+  "section": "3",
+  "source": "paper/results/round8/judge-<collection>-<qwen3-8b|gemma3-4b>.jsonl (answer); gate decisions from the sweeps, scores and stock sweeps listed in the md header"
+ },
+ {
+  "topic": "E9 X per collection",
+  "label": "fiqa: max near-topic rejection, all queries / verified subset (gate; answerable kept)",
+  "value": "62/648 (9.6%) / 26/58 (44.8%) (fiqa / nomic: sufficiency qwen2.5:7b prompt 1 (threshold -18.1494); kept 619/648 (95.5%))",
+  "md": "e9_verified.md",
+  "section": "3",
+  "source": "paper/results/round8/judge-<collection>-<qwen3-8b|gemma3-4b>.jsonl (answer); gate decisions from the sweeps, scores and stock sweeps listed in the md header"
+ },
+ {
+  "topic": "E9 X",
+  "label": "X on all queries (same gate set) / X on verified subsets",
+  "value": "109/323 (33.7%) / 70/90 (77.8%) (nfcorpus / nomic: sufficiency qwen2.5:7b prompt 1 (threshold -20.2262))",
+  "md": "e9_verified.md",
+  "section": "3",
+  "source": "paper/results/round8/judge-<collection>-<qwen3-8b|gemma3-4b>.jsonl (answer); gate decisions from the sweeps, scores and stock sweeps listed in the md header"
+ },
+ {
+  "topic": "E9 rule",
+  "label": "Majority of verified near-topic rejected at >= 90% answerable kept",
+  "value": "FIRED: nfcorpus / nomic: sufficiency qwen2.5:7b prompt 2 (threshold -20.6079) (verified near-topic rejected 51/90 (56.7%), Wilson 95% [46.4%, 66.4%]; answerable kept 298/323 (92.3%)); rows with a majority: 3",
+  "md": "e9_verified.md",
+  "section": "3",
+  "source": "paper/results/round8/judge-<collection>-<qwen3-8b|gemma3-4b>.jsonl (answer); gate decisions from the sweeps, scores and stock sweeps listed in the md header"
+ }
+]

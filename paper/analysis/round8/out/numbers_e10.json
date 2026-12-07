@@ -1,0 +1,258 @@
+[
+ {
+  "topic": "E10 rerank (test)",
+  "label": "nomic: nDCG@10 re-rank of top-50 plain RRF",
+  "value": "0.3747 (Hit@10 424/648)",
+  "md": "e10_fiqa.md",
+  "section": "1",
+  "source": "paper/results/round8/e10-rerank-fiqa-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E10 rerank (test)",
+  "label": "nomic: re-rank minus RRF plain (same E10 run) [paired bootstrap CI]",
+  "value": "+0.0539 [+0.0367, +0.0712] (baseline 0.3207)",
+  "md": "e10_fiqa.md",
+  "section": "1",
+  "source": "paper/results/round8/e10-rerank-fiqa-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E10 rerank (test)",
+  "label": "nomic: re-rank minus DocMind dense [paired bootstrap CI]",
+  "value": "+0.0174 [-0.0008, +0.0357] (baseline 0.3573)",
+  "md": "e10_fiqa.md",
+  "section": "1",
+  "source": "paper/results/round8/e10-rerank-fiqa-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E10 rerank (test)",
+  "label": "nomic: re-rank minus DocMind hybrid (no floor) [paired bootstrap CI]",
+  "value": "+0.0380 [+0.0217, +0.0544] (baseline 0.3367)",
+  "md": "e10_fiqa.md",
+  "section": "1",
+  "source": "paper/results/round8/e10-rerank-fiqa-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E10 rerank (test)",
+  "label": "nomic: re-rank minus BM25 plain [paired bootstrap CI]",
+  "value": "+0.1539 [+0.1330, +0.1758] (baseline 0.2208)",
+  "md": "e10_fiqa.md",
+  "section": "1",
+  "source": "paper/results/round8/e10-rerank-fiqa-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E10 rerank (test)",
+  "label": "nomic: re-rank minus Dense plain [paired bootstrap CI]",
+  "value": "+0.0152 [-0.0031, +0.0335] (baseline 0.3595)",
+  "md": "e10_fiqa.md",
+  "section": "1",
+  "source": "paper/results/round8/e10-rerank-fiqa-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E10 rerank (test)",
+  "label": "nomic: re-rank minus RRF plain (round 7) [paired bootstrap CI]",
+  "value": "+0.0543 [+0.0371, +0.0716] (baseline 0.3204)",
+  "md": "e10_fiqa.md",
+  "section": "1",
+  "source": "paper/results/round8/e10-rerank-fiqa-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E10 rerank (test)",
+  "label": "nomic: re-rank minus Convex [paired bootstrap CI]",
+  "value": "+0.0017 [-0.0154, +0.0188] (baseline 0.3729)",
+  "md": "e10_fiqa.md",
+  "section": "1",
+  "source": "paper/results/round8/e10-rerank-fiqa-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E10 rerank (calibration)",
+  "label": "nomic: nDCG@10 re-rank / plain RRF (100 dev queries)",
+  "value": "0.3529 / 0.3002",
+  "md": "e10_fiqa.md",
+  "section": "1",
+  "source": "paper/results/round8/e10-rerank-fiqa-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E10 rerank (test)",
+  "label": "nomic: plain RRF lists identical to round 7",
+  "value": "551/648",
+  "md": "e10_fiqa.md",
+  "section": "1",
+  "source": "paper/results/round8/e10-rerank-fiqa-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E10 rerank (test)",
+  "label": "minilm: nDCG@10 re-rank of top-50 plain RRF",
+  "value": "0.3760 (Hit@10 424/648)",
+  "md": "e10_fiqa.md",
+  "section": "1",
+  "source": "paper/results/round8/e10-rerank-fiqa-all-minilm-latest.json"
+ },
+ {
+  "topic": "E10 rerank (test)",
+  "label": "minilm: re-rank minus RRF plain (same E10 run) [paired bootstrap CI]",
+  "value": "+0.0465 [+0.0284, +0.0653] (baseline 0.3294)",
+  "md": "e10_fiqa.md",
+  "section": "1",
+  "source": "paper/results/round8/e10-rerank-fiqa-all-minilm-latest.json"
+ },
+ {
+  "topic": "E10 rerank (test)",
+  "label": "minilm: re-rank minus DocMind dense [paired bootstrap CI]",
+  "value": "+0.0274 [+0.0092, +0.0457] (baseline 0.3486)",
+  "md": "e10_fiqa.md",
+  "section": "1",
+  "source": "paper/results/round8/e10-rerank-fiqa-all-minilm-latest.json"
+ },
+ {
+  "topic": "E10 rerank (test)",
+  "label": "minilm: re-rank minus DocMind hybrid (no floor) [paired bootstrap CI]",
+  "value": "+0.0300 [+0.0133, +0.0475] (baseline 0.3459)",
+  "md": "e10_fiqa.md",
+  "section": "1",
+  "source": "paper/results/round8/e10-rerank-fiqa-all-minilm-latest.json"
+ },
+ {
+  "topic": "E10 rerank (test)",
+  "label": "minilm: re-rank minus BM25 plain [paired bootstrap CI]",
+  "value": "+0.1552 [+0.1341, +0.1768] (baseline 0.2208)",
+  "md": "e10_fiqa.md",
+  "section": "1",
+  "source": "paper/results/round8/e10-rerank-fiqa-all-minilm-latest.json"
+ },
+ {
+  "topic": "E10 rerank (test)",
+  "label": "minilm: re-rank minus Dense plain [paired bootstrap CI]",
+  "value": "+0.0249 [+0.0066, +0.0433] (baseline 0.3511)",
+  "md": "e10_fiqa.md",
+  "section": "1",
+  "source": "paper/results/round8/e10-rerank-fiqa-all-minilm-latest.json"
+ },
+ {
+  "topic": "E10 rerank (test)",
+  "label": "minilm: re-rank minus RRF plain (round 7) [paired bootstrap CI]",
+  "value": "+0.0463 [+0.0282, +0.0651] (baseline 0.3296)",
+  "md": "e10_fiqa.md",
+  "section": "1",
+  "source": "paper/results/round8/e10-rerank-fiqa-all-minilm-latest.json"
+ },
+ {
+  "topic": "E10 rerank (test)",
+  "label": "minilm: re-rank minus Convex [paired bootstrap CI]",
+  "value": "+0.0089 [-0.0079, +0.0261] (baseline 0.3671)",
+  "md": "e10_fiqa.md",
+  "section": "1",
+  "source": "paper/results/round8/e10-rerank-fiqa-all-minilm-latest.json"
+ },
+ {
+  "topic": "E10 rerank (calibration)",
+  "label": "minilm: nDCG@10 re-rank / plain RRF (100 dev queries)",
+  "value": "0.3695 / 0.3295",
+  "md": "e10_fiqa.md",
+  "section": "1",
+  "source": "paper/results/round8/e10-rerank-fiqa-all-minilm-latest.json"
+ },
+ {
+  "topic": "E10 rerank (test)",
+  "label": "minilm: plain RRF lists identical to round 7",
+  "value": "589/648",
+  "md": "e10_fiqa.md",
+  "section": "1",
+  "source": "paper/results/round8/e10-rerank-fiqa-all-minilm-latest.json"
+ },
+ {
+  "topic": "E10 CE gate",
+  "label": "fiqa / nomic: threshold; Hit@10 kept on calibration",
+  "value": "-3.4650; 55 of 56",
+  "md": "e10_fiqa.md",
+  "section": "2",
+  "source": "paper/results/round8/ce-gate-fiqa-nomic.jsonl"
+ },
+ {
+  "topic": "E10 CE gate",
+  "label": "fiqa / nomic: answerable kept; nDCG@10 delta [CI]; rejected SciFact claims (off-topic)/Quora/SQuAD; near-topic",
+  "value": "631/648 (97.4%); -0.0021 [-0.0050, +0.0000]; 291/300 (97.0%); 143/300 (47.7%); 247/300 (82.3%); near 41/648 (6.3%)",
+  "md": "e10_fiqa.md",
+  "section": "2",
+  "source": "paper/results/round8/ce-gate-fiqa-nomic.jsonl"
+ },
+ {
+  "topic": "E10 CE gate",
+  "label": "fiqa / nomic: AUROC vs SciFact claims (off-topic)/Quora/SQuAD/near-topic",
+  "value": "0.992; 0.881; 0.971; 0.599",
+  "md": "e10_fiqa.md",
+  "section": "2",
+  "source": "paper/results/round8/ce-gate-fiqa-nomic.jsonl"
+ },
+ {
+  "topic": "E10 CE gate",
+  "label": "fiqa / minilm: threshold; Hit@10 kept on calibration",
+  "value": "-2.5829; 59 of 60",
+  "md": "e10_fiqa.md",
+  "section": "2",
+  "source": "paper/results/round8/ce-gate-fiqa-minilm.jsonl"
+ },
+ {
+  "topic": "E10 CE gate",
+  "label": "fiqa / minilm: answerable kept; nDCG@10 delta [CI]; rejected SciFact claims (off-topic)/Quora/SQuAD; near-topic",
+  "value": "618/648 (95.4%); -0.0100 [-0.0170, -0.0043]; 295/300 (98.3%); 173/300 (57.7%); 263/300 (87.7%); near 62/648 (9.6%)",
+  "md": "e10_fiqa.md",
+  "section": "2",
+  "source": "paper/results/round8/ce-gate-fiqa-minilm.jsonl"
+ },
+ {
+  "topic": "E10 CE gate",
+  "label": "fiqa / minilm: AUROC vs SciFact claims (off-topic)/Quora/SQuAD/near-topic",
+  "value": "0.993; 0.887; 0.974; 0.602",
+  "md": "e10_fiqa.md",
+  "section": "2",
+  "source": "paper/results/round8/ce-gate-fiqa-minilm.jsonl"
+ },
+ {
+  "topic": "E10 classifier",
+  "label": "fiqa / nomic: C; out-of-fold AUROC (dev vs SciFact train); threshold; Hit@10 kept",
+  "value": "31.62; 1.000; 2.0698; 55 of 56",
+  "md": "e10_fiqa.md",
+  "section": "3",
+  "source": "paper/results/round8/e10-scifact-train-fiqa-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E10 classifier",
+  "label": "fiqa / nomic: answerable kept; nDCG@10 delta [CI]; rejected SciFact claims (off-topic)/Quora/SQuAD",
+  "value": "611/648 (94.3%); -0.0258 [-0.0372, -0.0159]; 297/300 (99.0%); 222/300 (74.0%); 263/300 (87.7%)",
+  "md": "e10_fiqa.md",
+  "section": "3",
+  "source": "paper/results/round8/e10-scifact-train-fiqa-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E10 classifier",
+  "label": "fiqa / nomic: AUROC vs SciFact claims (off-topic)/Quora/SQuAD",
+  "value": "0.997; 0.942; 0.972",
+  "md": "e10_fiqa.md",
+  "section": "3",
+  "source": "paper/results/round8/e10-scifact-train-fiqa-nomic-embed-text-latest.json"
+ },
+ {
+  "topic": "E10 classifier",
+  "label": "fiqa / minilm: C; out-of-fold AUROC (dev vs SciFact train); threshold; Hit@10 kept",
+  "value": "10; 1.000; 0.5857; 59 of 60",
+  "md": "e10_fiqa.md",
+  "section": "3",
+  "source": "paper/results/round8/e10-scifact-train-fiqa-all-minilm-latest.json"
+ },
+ {
+  "topic": "E10 classifier",
+  "label": "fiqa / minilm: answerable kept; nDCG@10 delta [CI]; rejected SciFact claims (off-topic)/Quora/SQuAD",
+  "value": "635/648 (98.0%); -0.0079 [-0.0145, -0.0026]; 298/300 (99.3%); 230/300 (76.7%); 247/300 (82.3%)",
+  "md": "e10_fiqa.md",
+  "section": "3",
+  "source": "paper/results/round8/e10-scifact-train-fiqa-all-minilm-latest.json"
+ },
+ {
+  "topic": "E10 classifier",
+  "label": "fiqa / minilm: AUROC vs SciFact claims (off-topic)/Quora/SQuAD",
+  "value": "0.999; 0.964; 0.976",
+  "md": "e10_fiqa.md",
+  "section": "3",
+  "source": "paper/results/round8/e10-scifact-train-fiqa-all-minilm-latest.json"
+ }
+]

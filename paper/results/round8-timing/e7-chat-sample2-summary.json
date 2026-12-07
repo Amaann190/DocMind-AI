@@ -1,0 +1,51 @@
+{
+ "index_seconds": 173.1,
+ "models": {
+  "llama3:latest": {
+   "model": "llama3:latest",
+   "claims": 5,
+   "ms_each": [
+    15159,
+    6736,
+    4662,
+    3938,
+    3900
+   ],
+   "first_ms": 15159,
+   "mean_ms_after_first": 4809.0,
+   "mean_ms_all": 6879.0,
+   "retrieve_ms": [
+    2587,
+    3378,
+    444,
+    444,
+    514
+   ],
+   "refused": 4,
+   "retrieval_same_as_chunk_file": 5
+  },
+  "qwen2.5:7b": {
+   "model": "qwen2.5:7b",
+   "claims": 5,
+   "ms_each": [
+    13454,
+    9367,
+    10928,
+    5831,
+    3680
+   ],
+   "first_ms": 13454,
+   "mean_ms_after_first": 7451.5,
+   "mean_ms_all": 8652.0,
+   "retrieve_ms": [
+    610,
+    3386,
+    2432,
+    2452,
+    481
+   ],
+   "refused": 4,
+   "retrieval_same_as_chunk_file": 5
+  }
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "experiment": "e7-validate-round7",
+ "index_docs": 5076,
+ "removed": 107,
+ "claims": 100,
+ "emulation_vs_live_rerun": {
+  "0.60": {
+   "n": 100,
+   "agree_empty_decision": 100,
+   "emulated_empty": 2,
+   "live_empty": 2,
+   "docs_agree": 97,
+   "docs_compared": 98
+  },
+  "0.50": {
+   "n": 100,
+   "agree_empty_decision": 100,
+   "emulated_empty": 0,
+   "live_empty": 0,
+   "docs_agree": 100,
+   "docs_compared": 100
+  }
+ },
+ "round7": {
+  "endtoend-llama3-latest-noevidence.json": {
+   "chat_model": "llama3:latest",
+   "compared": 100,
+   "round7_floor_0.60_empty": 2,
+   "emulated_floor_0.60_empty": 2,
+   "empty_decisions_agree": 100,
+   "disagreeing_ids": [],
+   "no_floor_retrieved_docs_same": 100,
+   "no_floor_compared": 100,
+   "floor_0.60_docs_same_as_live_rerun": 100
+  },
+  "endtoend-qwen2.5-7b-noevidence.json": {
+   "chat_model": "qwen2.5:7b",
+   "compared": 100,
+   "round7_floor_0.60_empty": 2,
+   "emulated_floor_0.60_empty": 2,
+   "empty_decisions_agree": 100,
+   "disagreeing_ids": [],
+   "no_floor_retrieved_docs_same": 100,
+   "no_floor_compared": 100,
+   "floor_0.60_docs_same_as_live_rerun": 100
+  },
+  "endtoend-llama3.2-3b-noevidence.json": {
+   "chat_model": "llama3.2:3b",
+   "compared": 100,
+   "round7_floor_0.60_empty": 2,
+   "emulated_floor_0.60_empty": 2,
+   "empty_decisions_agree": 100,
+   "disagreeing_ids": [],
+   "no_floor_retrieved_docs_same": 100,
+   "no_floor_compared": 100,
+   "floor_0.60_docs_same_as_live_rerun": 100
+  }
+ },
+ "seconds": 289
+}

@@ -1,0 +1,35 @@
+2026-12-07 00:47:47 SKIP  e7-chunks-noevidence (output exists: e7-chunks-noevidence.json)
+2026-12-07 00:47:47 SKIP  e7-chunks-full (output exists: e7-chunks-full.json)
+2026-12-07 00:47:47 SKIP  e7-validate-round7 (output exists: e7-validate-round7.json)
+2026-12-07 00:47:47 SKIP  endtoend-llama3-latest-e7 (output exists: endtoend-llama3-latest-e7.json)
+2026-12-07 00:47:47 SKIP  endtoend-qwen2.5-7b-e7 (output exists: endtoend-qwen2.5-7b-e7.json)
+2026-12-07 00:47:47 SKIP  endtoend-llama3.2-3b-e7 (output exists: endtoend-llama3.2-3b-e7.json)
+2026-12-07 00:47:47 SKIP  endtoend-qwen2.5-1.5b-e7 (output exists: endtoend-qwen2.5-1.5b-e7.json)
+2026-12-07 00:47:47 SKIP  endtoend-llama3.2-1b-e7 (output exists: endtoend-llama3.2-1b-e7.json)
+2026-12-07 00:47:47 SKIP  e7-sufficiency-llama3.1-8b-p1 (output exists: e7-sufficiency-llama3.1-8b-p1.done.json)
+2026-12-07 00:47:47 SKIP  e7-sufficiency-qwen2.5-7b-p2 (output exists: e7-sufficiency-qwen2.5-7b-p2.done.json)
+2026-12-07 00:47:47 SKIP  stock-sweep-scifact-nomic (output exists: stock-sweep-scifact-nomic-embed-text-latest.json)
+2026-12-07 00:47:47 SKIP  stock-pilot (output exists: stock-pilot.json)
+2026-12-07 00:47:47 SKIP  stock-sweep-nfcorpus-nomic (output exists: stock-sweep-nfcorpus-nomic-embed-text-latest.json)
+2026-12-07 00:47:47 SKIP  stock-sweep-scidocs-nomic (output exists: stock-sweep-scidocs-nomic-embed-text-latest.json)
+2026-12-07 00:47:47 SKIP  stock-sweep-fiqa-nomic (output exists: stock-sweep-fiqa-nomic-embed-text-latest.json)
+2026-12-07 00:47:47 SKIP  stock-endtoend-llama3.2-3b (output exists: stock-endtoend-llama3.2-3b.json)
+2026-12-07 00:47:47 SKIP  judge-scifact-qwen3-8b (output exists: judge-scifact-qwen3-8b.done.json)
+2026-12-07 00:47:47 SKIP  judge-scifact-gemma3-4b (output exists: judge-scifact-gemma3-4b.done.json)
+2026-12-07 00:47:47 SKIP  judge-nfcorpus-qwen3-8b (output exists: judge-nfcorpus-qwen3-8b.done.json)
+2026-12-07 00:47:47 SKIP  judge-nfcorpus-gemma3-4b (output exists: judge-nfcorpus-gemma3-4b.done.json)
+2026-12-07 00:47:47 SKIP  judge-scidocs-qwen3-8b (output exists: judge-scidocs-qwen3-8b.done.json)
+2026-12-07 00:47:47 SKIP  judge-scidocs-gemma3-4b (output exists: judge-scidocs-gemma3-4b.done.json)
+2026-12-07 00:47:47 SKIP  judge-fiqa-qwen3-8b (output exists: judge-fiqa-qwen3-8b.done.json)
+2026-12-07 00:47:47 SKIP  judge-fiqa-gemma3-4b (output exists: judge-fiqa-gemma3-4b.done.json)
+2026-12-07 00:47:47 SKIP  e10-fiqa-nomic-embed-text-latest (output exists: e10-rerank-fiqa-nomic-embed-text-latest.json)
+2026-12-07 00:47:51 START stock-endtoend-llama3-latest [1/4] endtoend --chat-model llama3:latest --endpoint http://localhost:11435 --out {out}
+2026-12-07 01:50:51 END   stock-endtoend-llama3-latest ok in 63.0 min -> stock-endtoend-llama3-latest.json
+2026-12-07 01:50:56 START stock-endtoend-qwen2.5-7b [2/4] endtoend --chat-model qwen2.5:7b --endpoint http://localhost:11435 --out {out}
+2026-12-07 01:51:14 ERROR stock-endtoend-qwen2.5-7b: exit 1, output missing: ) | ^ | File "C:\Users\Amaan\.virtualenvs\DocMind-AI-eval-ZDIzRjsJ\Lib\site-packages\llama_index\core\indices\query\embedding_utils.py", line 26, in get_top_k_embeddings | embeddings_np = np.array(embeddings) | numpy._core._exceptions._ArrayMemoryError: Unable to allocate 28.8 MiB for an array with shape (4911, 768) and data type float64 | embedded 300 distinct queries in 6s
+2026-12-07 01:51:18 START stock-endtoend-qwen2.5-1.5b [3/4] endtoend --chat-model qwen2.5:1.5b --endpoint http://localhost:11435 --out {out}
+2026-12-07 02:09:16 END   stock-endtoend-qwen2.5-1.5b ok in 18.0 min -> stock-endtoend-qwen2.5-1.5b.json
+2026-12-07 02:09:20 START stock-endtoend-llama3.2-1b [4/4] endtoend --chat-model llama3.2:1b --endpoint http://localhost:11435 --out {out}
+2026-12-07 02:24:05 END   stock-endtoend-llama3.2-1b ok in 14.8 min -> stock-endtoend-llama3.2-1b.json
+2026-12-07 02:24:05 DONE  3 ran, 25 skipped, 1 failed: stock-endtoend-qwen2.5-7b
+2026-12-07 02:24:07 models unloaded, starting cpu_after

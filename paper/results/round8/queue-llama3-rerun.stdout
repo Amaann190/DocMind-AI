@@ -1,0 +1,4 @@
+2026-12-07 04:10:53 chain done, starting llama3 E7 rerun
+2026-12-07 04:10:59 START endtoend-llama3-latest-e7 [1/1] endtoend --chat-model llama3:latest --endpoint http://localhost:11435 --n-claims 300 --n-offtopic 0 --remove-judged --query-form question --gates no_floor --save-chunks --randomise-order 20261205 --shuffle-items 20261205 --output-variant e7
+2026-12-07 04:42:07 END   endtoend-llama3-latest-e7 ok in 31.1 min -> endtoend-llama3-latest-e7.json
+2026-12-07 04:42:07 DONE  1 ran, 0 skipped, 0 failed

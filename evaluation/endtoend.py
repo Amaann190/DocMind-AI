@@ -20,6 +20,11 @@ Round seven adds two modes (pre-registration "R7 pre-registration" in ``.claude/
   corpus (ids saved in the output); ``--near-nfcorpus N`` adds N NFCorpus test queries (the seeded sample of the
   300-query ``neg_near_nfcorpus`` group) as items of kind ``nfcorpus_near``; ``--gates`` picks the conditions.
   Output ``endtoend-<model>-noevidence.json``. Both modes store the verdict by rule v2 (``verdict``) and rule v1.
+
+Round eight (E7, "R8 pre-registration" in ``.claude/plans/claims.md``) reuses ``--remove-judged`` with 300 claims and adds three
+options: ``--save-chunks`` stores, per item, the chunks DocMind passed to the model plus the pre-floor candidate list
+(``evaluation.e7.ChunkRecorder``), so gates can be decided offline; ``--shuffle-items SEED`` shuffles the order of the calls inside
+each condition (the one-condition E7 run has no condition order to shuffle); ``--output-variant`` names the output file (``e7``).
 """
 import json
 import random
@@ -63,6 +68,11 @@ def add_arguments(p):
     p.add_argument("--near-nfcorpus", type=int, default=0, metavar="N",
                    help="E3: also ask N NFCorpus test queries (sample of the neg_near_nfcorpus group, --sample-seed) of the index")
     p.add_argument("--gates", default=None, help="Comma-separated conditions to run (default: all of floor_0.50, floor_0.60, no_floor)")
+    p.add_argument("--save-chunks", action="store_true",
+                   help="E7: store per item the retrieved chunks (text, document, dense similarity, keyword flag) and the pre-floor candidates")
+    p.add_argument("--shuffle-items", type=int, default=None, metavar="SEED",
+                   help="E7: shuffle the order of the items within each condition with this seed (default: fixed order)")
+    p.add_argument("--output-variant", default="", help="Output file suffix replacing the query-form suffix (e.g. e7)")
 
 
 def select_gates(labels=None):
@@ -72,6 +82,14 @@ def select_gates(labels=None):
     if unknown:
         raise SystemExit(f"unknown gate(s) {unknown}; choose from {[label for label, _ in GATES]}")
     return [gate for gate in GATES if not wanted or gate[0] in wanted]
+
+
+def item_order(items, seed=None):
+    """``items`` in a fixed order, or shuffled with ``seed`` (a copy; the input list is not changed)."""
+    items = list(items)
+    if seed is not None:
+        random.Random(seed).shuffle(items)
+    return items
 
 
 def gate_order(seed=None, gates=GATES):
@@ -238,13 +256,15 @@ def verdict_fields(answer, refused):
     return {"verdict": None if refused else parse_verdict_v2(answer), "verdict_v1": None if refused else parse_verdict(answer)}
 
 
-def answer_item(st, context_chat, item, rules="v1"):
+def answer_item(st, context_chat, item, rules="v1", recorder=None):
     """One call through the DocMind answer path; returns the per-item record (see the module docstring).
 
     ``rules`` = ``v1`` keeps the rounds-four-to-six record (SciFact items carry ``verdict`` by the first-word rule);
-    ``v2`` stores the round-seven verdicts (``verdict_fields``).
+    ``v2`` stores the round-seven verdicts (``verdict_fields``). ``recorder`` (``e7.ChunkRecorder``) adds ``retrieval``.
     """
     st.session_state.update(messages=[], rag_history_start=0, last_doc_sources=[], last_doc_passages=[])
+    if recorder is not None:
+        recorder.last = None
     begun = time.perf_counter()
     answer = "".join(context_chat(item["query"], query_engine=None))
     ms = round((time.perf_counter() - begun) * 1000)
@@ -258,6 +278,8 @@ def answer_item(st, context_chat, item, rules="v1"):
         record.update(verdict_fields(answer, refused) if rules == "v2" else {"verdict": parse_verdict(answer)})
     elif rules == "v2":
         record.update(verdict_fields(answer, refused))
+    if recorder is not None:
+        record["retrieval"] = recorder.last
     return record
 
 
@@ -322,15 +344,24 @@ def run(args):
     gates = select_gates(args.gates)
     results = {}
     with pipeline(args, corpus, started) as (st, hybrid, context_chat, index_seconds):
+        recorder = None
+        if args.save_chunks:
+            from evaluation import e7
+            recorder = e7.ChunkRecorder(hybrid)
+            st.session_state["retriever"] = recorder  # context_chat only calls .retrieve; the floor is still set on ``hybrid``
         run_order = gate_order(args.randomise_order, gates)
         print("  condition order: " + ", ".join(label for label, _ in run_order), flush=True)
         for label, floor in run_order:
             hybrid.evidence_floor = floor
             records = []
-            for number, item in enumerate(items, 1):
-                records.append(answer_item(st, context_chat, item, rules))
+            call_order = item_order(items, args.shuffle_items)
+            for number, item in enumerate(call_order, 1):
+                records.append(answer_item(st, context_chat, item, rules, recorder))
                 if number % 50 == 0:
                     print(f"  {label}: {number}/{len(items)}", flush=True)
+            if args.shuffle_items is not None:  # the file lists the items in their canonical order whatever the call order was
+                canonical = {item["id"]: number for number, item in enumerate(items)}
+                records.sort(key=lambda record: canonical[record["id"]])
             results[label] = {"floor": floor, "summary": summarize_gate(records), "records": records}
             s = results[label]["summary"]
             print(f"  {label:11s} FiQA refused {s['appropriate_refusals_fiqa']['rate']:.0%}  SciFact refused "
@@ -346,12 +377,17 @@ def run(args):
         payload["experiment"] = "endtoend-noevidence"
     if args.seed is not None:
         payload["seed"] = args.seed
+    if args.shuffle_items is not None:
+        payload["item_order_seed"] = args.shuffle_items
+        payload["call_order"] = [item["id"] for item in item_order(items, args.shuffle_items)]
+    if args.save_chunks:
+        payload["chunks_saved"] = True
     if args.randomise_order is not None:
         payload["condition_order"] = [label for label, _ in run_order]
         payload["condition_order_seed"] = args.randomise_order
         payload["gates"] = {label: results[label] for label, _ in gates}  # canonical key order
     research.write(args.out, endtoend_output_name(args.chat_model, args.temperature, args.seed, args.query_form,
-                                                  NOEVIDENCE if args.remove_judged else ""), payload)
+                                                  args.output_variant or (NOEVIDENCE if args.remove_judged else "")), payload)
 
 
 def run_wordmix(args):

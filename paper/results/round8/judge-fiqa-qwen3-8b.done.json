@@ -1,0 +1,40 @@
+{
+ "experiment": "judge-near",
+ "sweep": "sweep-fiqa-nomic-embed-text-latest-round4-refill.json",
+ "dataset": "fiqa",
+ "model": "qwen3:8b",
+ "config": "refill_hybrid_no_floor",
+ "top_docs": 5,
+ "word_budget": 300,
+ "temperature": 0,
+ "seed": 0,
+ "num_predict": 16,
+ "num_ctx": 4096,
+ "think": false,
+ "prompt": "You will see numbered passages and then a query (a question or a claim).\n\nPassages:\n{passages}\n\nQuery: {query}\n\nUsing only the passages, can the query be answered, or the claim be supported or refuted? Answer Yes only if a passage states the needed information; a passage on a related topic that does not state it does not count. Answer with one word: Yes or No.",
+ "groups": [
+  "near_topic",
+  "validation"
+ ],
+ "validation": {
+  "n": 100,
+  "seed": 13
+ },
+ "summary": {
+  "near_topic": {
+   "n": 648,
+   "yes": 340,
+   "no": 308,
+   "unparsed": 0,
+   "truncated": 0
+  },
+  "validation": {
+   "n": 100,
+   "yes": 59,
+   "no": 41,
+   "unparsed": 0,
+   "truncated": 0
+  }
+ },
+ "seconds_last_run": 3370
+}

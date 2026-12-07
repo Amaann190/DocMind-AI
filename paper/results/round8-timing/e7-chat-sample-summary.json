@@ -1,0 +1,85 @@
+{
+ "index_seconds": 308.8,
+ "models": {
+  "llama3:latest": {
+   "model": "llama3:latest",
+   "claims": 5,
+   "ms_each": [
+    33746,
+    38733,
+    23257,
+    7035,
+    3855
+   ],
+   "first_ms": 33746,
+   "mean_ms_after_first": 18220.0,
+   "mean_ms_all": 21325.2,
+   "refused": 4,
+   "retrieval_same_as_chunk_file": 5
+  },
+  "qwen2.5:7b": {
+   "model": "qwen2.5:7b",
+   "claims": 5,
+   "ms_each": [
+    30549,
+    34158,
+    40268,
+    6963,
+    3906
+   ],
+   "first_ms": 30549,
+   "mean_ms_after_first": 21323.75,
+   "mean_ms_all": 23168.8,
+   "refused": 4,
+   "retrieval_same_as_chunk_file": 5
+  },
+  "llama3.2:3b": {
+   "model": "llama3.2:3b",
+   "claims": 5,
+   "ms_each": [
+    17326,
+    5209,
+    3376,
+    4546,
+    3447
+   ],
+   "first_ms": 17326,
+   "mean_ms_after_first": 4144.5,
+   "mean_ms_all": 6780.8,
+   "refused": 3,
+   "retrieval_same_as_chunk_file": 5
+  },
+  "qwen2.5:1.5b": {
+   "model": "qwen2.5:1.5b",
+   "claims": 5,
+   "ms_each": [
+    6526,
+    6442,
+    3274,
+    3387,
+    3710
+   ],
+   "first_ms": 6526,
+   "mean_ms_after_first": 4203.25,
+   "mean_ms_all": 4667.8,
+   "refused": 0,
+   "retrieval_same_as_chunk_file": 5
+  },
+  "llama3.2:1b": {
+   "model": "llama3.2:1b",
+   "claims": 5,
+   "ms_each": [
+    6891,
+    5396,
+    3354,
+    3441,
+    3970
+   ],
+   "first_ms": 6891,
+   "mean_ms_after_first": 4040.25,
+   "mean_ms_all": 4610.4,
+   "refused": 0,
+   "retrieval_same_as_chunk_file": 5
+  }
+ }
+}

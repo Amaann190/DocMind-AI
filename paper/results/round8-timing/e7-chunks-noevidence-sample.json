@@ -1,0 +1,1373 @@
+{
+ "experiment": "e7-chunks",
+ "index": "noevidence",
+ "embedding": "nomic-embed-text:latest",
+ "endpoint": "http://localhost:11435",
+ "top_k": 3,
+ "cutoff": 0.3,
+ "floor_grid": [
+  0.35,
+  0.4,
+  0.45,
+  0.5,
+  0.55,
+  0.6,
+  0.65,
+  0.7
+ ],
+ "query_form": "question",
+ "sample_seed": 13,
+ "corpus_docs": 4900,
+ "index_seconds": 315.8,
+ "seconds": 349,
+ "groups": {
+  "test": {
+   "n": 8,
+   "seconds": 33.3,
+   "items": {
+    "1352": {
+     "id": "1352",
+     "claim": "Upregulation of mosGCTL-1 is induced upon infection with West Nile virus.",
+     "query": "Is it true that upregulation of mosGCTL-1 is induced upon infection with West Nile virus?",
+     "relevant": [
+      "12885341"
+     ],
+     "retrieval": {
+      "query": "Is it true that upregulation of mosGCTL-1 is induced upon infection with West Nile virus?",
+      "chunks": [
+       {
+        "rank": 1,
+        "node_id": "25817944-b4d9-4b40-9a29-bdfd22d49edb",
+        "doc": "34287602",
+        "sim": 0.6639194351442753,
+        "kw": true,
+        "text": "34287602.\n\nGenetic variation in West Nile virus from naturally infected mosquitoes and birds suggests quasispecies structure and strong purifying selection.\n\nIntrahost genetic diversity was analysed in naturally infected mosquitoes and birds to determine whether West Nile virus (WNV) exists in nature as a quasispecies and to quantify selective pressures within and between hosts. WNV was sampled from ten infected birds and ten infected mosquito pools collected on Long Island, NY, USA, during the peak of the 2003 WNV transmission season. A 1938 nt fragment comprising the 3' 1159 nt of the WNV envelope (E) coding region and the 5' 779 nt of the non-structural protein 1 (NS1) coding region was amplified and cloned and 20 clones per specimen were sequenced. Results from this analysis demonstrate that WNV infections are derived from a genetically diverse population of genomes in nature. The mean nucleotide diversity was 0.016 % within individual specimens and the mean percentage of clones that differed from the consensus sequence was 19.5 %. WNV sequences in mosquitoes were significantly more genetically diverse than WNV in birds."
+       },
+       {
+        "rank": 2,
+        "node_id": "813eb7fc-3f45-4940-98b8-efde68b0cc33",
+        "doc": "10559501",
+        "sim": 0.6549582379924789,
+        "kw": false,
+        "text": "10559501.\n\nBeta interferon controls West Nile virus infection and pathogenesis in mice.\n\nStudies with mice lacking the common plasma membrane receptor for type I interferon (IFN-\u03b1\u03b2R(-)(/)(-)) have revealed that IFN signaling restricts tropism, dissemination, and lethality after infection with West Nile virus (WNV) or several other pathogenic viruses. However, the specific functions of individual IFN subtypes remain uncertain. Here, using IFN-\u03b2(-)(/)(-) mice, we defined the antiviral and immunomodulatory function of this IFN subtype in restricting viral infection. IFN-\u03b2(-)(/)(-) mice were more vulnerable to WNV infection than wild-type mice, succumbing more quickly and with greater overall mortality, although the phenotype was less severe than that of IFN-\u03b1\u03b2R(-)(/)(-) mice. The increased susceptibility of IFN-\u03b2(-)(/)(-) mice was accompanied by enhanced viral replication in different tissues."
+       },
+       {
+        "rank": 3,
+        "node_id": "5c52a17a-1a3b-4065-aa0e-969e9c9e657b",
+        "doc": "42065070",
+        "sim": 0.6817825563932116,
+        "kw": false,
+        "text": "42065070.\n\nHigh levels of viral replication contrast with only transient changes in CD4(+) and CD8(+) cell numbers during the early phase of experimental infection with simian immunodeficiency virus SIVmnd-1 in Mandrillus sphinx.\n\nEarly events during human immunodeficiency virus infections are considered to reflect the capacity of the host to control infection. We have studied early virus and host parameters during the early phase of simian immunodeficiency virus SIVmnd-1 nonpathogenic infection in its natural host, Mandrillus sphinx. Four mandrills were experimentally infected with a primary SIVmnd-1 strain derived from a naturally infected mandrill. Two noninfected control animals were monitored in parallel. Blood and lymph nodes were collected at three time points before infection, twice a week during the first month, and at days 60, 180, and 360 postinfection (p.i.). Anti-SIVmnd-1 antibodies were detected starting from days 28 to 32 p.i. Neither elevated temperature nor increased lymph node size were observed. The viral load in plasma peaked between days 7 to 10 p.i."
+       }
+      ],
+      "candidates": [
+       {
+        "node_id": "25817944-b4d9-4b40-9a29-bdfd22d49edb",
+        "doc": "34287602",
+        "sim": 0.6639194351442753,
+        "kw": true
+       },
+       {
+        "node_id": "813eb7fc-3f45-4940-98b8-efde68b0cc33",
+        "doc": "10559501",
+        "sim": 0.6549582379924789,
+        "kw": false
+       },
+       {
+        "node_id": "5c52a17a-1a3b-4065-aa0e-969e9c9e657b",
+        "doc": "42065070",
+        "sim": 0.6817825563932116,
+        "kw": false
+       },
+       {
+        "node_id": "90f38c1f-f548-4541-8b44-7c93ead5fc57",
+        "doc": "44737533",
+        "sim": 0.6809017654979742,
+        "kw": false
+       },
+       {
+        "node_id": "bbe4e0e1-3006-4120-998c-9b98176f6c33",
+        "doc": "42065070",
+        "sim": 0.6939230037336032,
+        "kw": false
+       },
+       {
+        "node_id": "1e097c51-eea0-4499-b679-12c5456f80ab",
+        "doc": "2603304",
+        "sim": 0.6707992914124121,
+        "kw": false
+       },
+       {
+        "node_id": "c19b8098-cdb8-4a79-a1f3-bcd946797076",
+        "doc": "5137019",
+        "sim": 0.655850587740373,
+        "kw": false
+       },
+       {
+        "node_id": "7db2e909-4528-47c2-8418-19bc98deb4cd",
+        "doc": "42065070",
+        "sim": 0.6547581299647613,
+        "kw": false
+       },
+       {
+        "node_id": "d91d0b32-f394-4c18-84d5-298d73a5fa9f",
+        "doc": "21274496",
+        "sim": 0.6525845478611724,
+        "kw": false
+       },
+       {
+        "node_id": "95bbf45f-1155-42df-8a58-98de4a815522",
+        "doc": "10617916",
+        "sim": 0.6512466676487308,
+        "kw": false
+       }
+      ],
+      "n_ranked": 14,
+      "n_pass": {
+       "0.35": 14,
+       "0.40": 14,
+       "0.45": 14,
+       "0.50": 14,
+       "0.55": 14,
+       "0.60": 14,
+       "0.65": 13,
+       "0.70": 3
+      },
+      "empty": false,
+      "live_floor": {
+       "0.60": {
+        "empty": false,
+        "docs": [
+         "34287602",
+         "10559501",
+         "42065070"
+        ]
+       },
+       "0.50": {
+        "empty": false,
+        "docs": [
+         "34287602",
+         "10559501",
+         "42065070"
+        ]
+       }
+      }
+     }
+    },
+    "598": {
+     "id": "598",
+     "claim": "Incidence rates of cervical cancer have increased due to nationwide screening programs based primarily on cytology to detect uterine cervical cancer.",
+     "query": "Is it true that incidence rates of cervical cancer have increased due to nationwide screening programs based primarily on cytology to detect uterine cervical cancer?",
+     "relevant": [
+      "25742130"
+     ],
+     "retrieval": {
+      "query": "Is it true that incidence rates of cervical cancer have increased due to nationwide screening programs based primarily on cytology to detect uterine cervical cancer?",
+      "chunks": [
+       {
+        "rank": 1,
+        "node_id": "2d283b73-2531-4d6b-a5ba-efbecaab0592",
+        "doc": "27446873",
+        "sim": 0.7266197784068867,
+        "kw": false,
+        "text": "27446873.\n\nRESULTS In the HPV and conventional arms there were 95 600 and 95 700 woman years of follow-up and 76 and 53 cases of CIN III+, respectively (of which six and eight were cervical cancers). The relative rate of CIN III+ in the HPV arm versus the conventional arm was 1.44 (95% confidence interval 1.01 to 2.05) among all women invited for screening and 1.77 (1.16 to 2.74) among those who attended. Among women with a normal or negative test result, the relative rate of subsequent CIN III+ was 0.28 (0.04 to 1.17). The rate of cervical cancer between arms was 0.75 (0.25 to 2.16) among women invited for screening and 1.98 (0.52 to 9.38) among those who attended. CONCLUSIONS When incorporated into a well established organised screening programme, primary HPV screening with cytology triage was more sensitive than conventional cytology in detecting CIN III+ lesions."
+       },
+       {
+        "rank": 2,
+        "node_id": "a4b6b62a-105b-422a-b7b5-14550cadcbb1",
+        "doc": "27446873",
+        "sim": 0.7039312080186094,
+        "kw": false,
+        "text": "27446873.\n\nRate of cervical cancer, severe intraepithelial neoplasia, and adenocarcinoma in situ in primary HPV DNA screening with cytology triage: randomised study within organised screening programme.\n\nOBJECTIVE To assess the performance and impact of primary human papillomavirus (HPV) DNA screening with cytology triage compared with conventional cytology on cervical cancer and severe pre-cancerous lesions. DESIGN Randomised trial. SETTING Population based screening programme for cervical cancer in southern Finland in 2003-5. PARTICIPANTS 58 076 women, aged 30-60, invited to the routine population based screening programme for cervical cancer. INTERVENTIONS Primary HPV DNA test (hybrid capture II) with cytology triage if the result was positive or conventional cytological screening (reference). MAIN OUTCOME MEASURES Rate of cervical cancer, cervical intraepithelial neoplasia (CIN) grade III, and adenocarcinoma in situ (as a composite outcome referred to as CIN III+) during 2003-7 through record linkage between files from the screening registry and the national cancer registry."
+       },
+       {
+        "rank": 3,
+        "node_id": "591c1bb5-1989-4b4e-b529-2e9656205e1d",
+        "doc": "76415938",
+        "sim": 0.7391410045489879,
+        "kw": false,
+        "text": "76415938.\n\nBaseline cytology, human papillomavirus testing, and risk for cervical neoplasia: A 10-year cohort analysis\n\nAs more is learned about the development of cervical cancer, the value of annual Pap smear screening for all women is being questioned. This study was conducted to investigate whether women at higher risk for the development of cervical cancer could be identified by testing for the presence of human papillomavirus (HPV) in the cervical smear. These women could be followed annually, and the interval between screening Pap smears for women at lower risk could be increased. Study participants were women enrolled in the Kaiser Permanente healthcare plan in Portland, Oregon, who underwent annual Pap smear screening between April 1989, and November 1990. More than 20,000 women (20,810 of 23,702) had satisfactory cervical smears with sufficient samples for HPV testing, which was conducted using a polymerase chain reaction-based method with MYO9/11 primers."
+       }
+      ],
+      "candidates": [
+       {
+        "node_id": "2d283b73-2531-4d6b-a5ba-efbecaab0592",
+        "doc": "27446873",
+        "sim": 0.7266197784068867,
+        "kw": false
+       },
+       {
+        "node_id": "a4b6b62a-105b-422a-b7b5-14550cadcbb1",
+        "doc": "27446873",
+        "sim": 0.7039312080186094,
+        "kw": false
+       },
+       {
+        "node_id": "591c1bb5-1989-4b4e-b529-2e9656205e1d",
+        "doc": "76415938",
+        "sim": 0.7391410045489879,
+        "kw": false
+       },
+       {
+        "node_id": "cdd021e9-9895-4ce2-8d97-f43ff919daec",
+        "doc": "7650066",
+        "sim": 0.724876111173879,
+        "kw": false
+       },
+       {
+        "node_id": "4d73a64a-d380-4eae-b605-b97c17087cdb",
+        "doc": "5433667",
+        "sim": 0.6956535424591656,
+        "kw": false
+       },
+       {
+        "node_id": "8b4044e3-ef91-4919-8da2-94cd80e58c65",
+        "doc": "23136735",
+        "sim": 0.6948465201487902,
+        "kw": false
+       },
+       {
+        "node_id": "6c1d8968-ca2b-4d4f-82f0-b4d0b1709156",
+        "doc": "829646",
+        "sim": 0.715586565982522,
+        "kw": false
+       },
+       {
+        "node_id": "570aeb9f-963d-4945-a291-2452acb6832f",
+        "doc": "5433667",
+        "sim": 0.6981533119779477,
+        "kw": false
+       },
+       {
+        "node_id": "ef886a39-e5dc-4048-8f9e-4e5f65f4a5ce",
+        "doc": "23136735",
+        "sim": 0.6905802466282235,
+        "kw": false
+       },
+       {
+        "node_id": "8db1abeb-e8e1-4b59-bc0c-317a5b8a52b5",
+        "doc": "19140422",
+        "sim": 0.6983157683104172,
+        "kw": false
+       }
+      ],
+      "n_ranked": 12,
+      "n_pass": {
+       "0.35": 12,
+       "0.40": 12,
+       "0.45": 12,
+       "0.50": 12,
+       "0.55": 12,
+       "0.60": 12,
+       "0.65": 12,
+       "0.70": 5
+      },
+      "empty": false,
+      "live_floor": {
+       "0.60": {
+        "empty": false,
+        "docs": [
+         "27446873",
+         "27446873",
+         "76415938"
+        ]
+       },
+       "0.50": {
+        "empty": false,
+        "docs": [
+         "27446873",
+         "27446873",
+         "76415938"
+        ]
+       }
+      }
+     }
+    },
+    "1180": {
+     "id": "1180",
+     "claim": "The PRR MDA5 is a sensor of RNA virus infection.",
+     "query": "Is it true that the PRR MDA5 is a sensor of RNA virus infection?",
+     "relevant": [
+      "31272411"
+     ],
+     "retrieval": {
+      "query": "Is it true that the PRR MDA5 is a sensor of RNA virus infection?",
+      "chunks": [
+       {
+        "rank": 1,
+        "node_id": "840adaa0-7718-475c-ad22-8bdf54fa869c",
+        "doc": "44366096",
+        "sim": 0.7279294399476794,
+        "kw": true,
+        "text": "44366096.\n\nRIG-I-mediated antiviral responses to single-stranded RNA bearing 5'-phosphates.\n\nDouble-stranded RNA (dsRNA) produced during viral replication is believed to be the critical trigger for activation of antiviral immunity mediated by the RNA helicase enzymes retinoic acid-inducible gene I (RIG-I) and melanoma differentiation-associated gene 5 (MDA5). We showed that influenza A virus infection does not generate dsRNA and that RIG-I is activated by viral genomic single-stranded RNA (ssRNA) bearing 5'-phosphates. This is blocked by the influenza protein nonstructured protein 1 (NS1), which is found in a complex with RIG-I in infected cells. These results identify RIG-I as a ssRNA sensor and potential target of viral immune evasion and suggest that its ability to sense 5'-phosphorylated RNA evolved in the innate immune system as a means of discriminating between self and nonself."
+       },
+       {
+        "rank": 2,
+        "node_id": "0c95314e-954f-4212-86b9-461deb81de6f",
+        "doc": "10627801",
+        "sim": 0.685181303239201,
+        "kw": true,
+        "text": "10627801.\n\nLoss of DExD/H box RNA helicase LGP2 manifests disparate antiviral responses.\n\nThe DExD/H box RNA helicase retinoic acid-inducible gene I (RIG-I) and the melanoma differentiation-associated gene 5 (MDA5) are key intracellular receptors that recognize virus infection to produce type I IFN. A third helicase gene, Lgp2, is homologous to Rig-I and Mda5 but lacks a caspase activation and recruitment domain. We generated Lgp2-deficient mice and report that the loss of this gene greatly sensitizes cells to cytosolic polyinosinic/polycytidylic acid-mediated induction of type I IFN. However, negative feedback inhibition of IFN-beta transcription was found to be normal in the absence of LGP2, indicating that LGP2 is not the primary negative regulator of type I IFN production. Our data further indicate that Lgp2-/- mice exhibited resistance to lethal vesicular stomatitis virus infection, a virus whose replicative RNA intermediates are recognized specifically by RIG-I rather than by MDA5 to trigger the production of type I IFN."
+       },
+       {
+        "rank": 3,
+        "node_id": "cb0d2cdd-2183-44ea-b1ef-f2ccd6f682cf",
+        "doc": "2566674",
+        "sim": 0.7202577149194181,
+        "kw": false,
+        "text": "2566674.\n\nThis link between Mda5-mediated sensing of viral RNA and 2\u2032-O-methylation of mRNA suggests that RNA modifications such as 2\u2032-O-methylation provide a molecular signature for the discrimination of self and non-self mRNA."
+       }
+      ],
+      "candidates": [
+       {
+        "node_id": "840adaa0-7718-475c-ad22-8bdf54fa869c",
+        "doc": "44366096",
+        "sim": 0.7279294399476794,
+        "kw": true
+       },
+       {
+        "node_id": "0c95314e-954f-4212-86b9-461deb81de6f",
+        "doc": "10627801",
+        "sim": 0.685181303239201,
+        "kw": true
+       },
+       {
+        "node_id": "cb0d2cdd-2183-44ea-b1ef-f2ccd6f682cf",
+        "doc": "2566674",
+        "sim": 0.7202577149194181,
+        "kw": false
+       },
+       {
+        "node_id": "38feb66d-f59d-4264-a0e7-ecee4fefe642",
+        "doc": "2566674",
+        "sim": 0.6815909767896114,
+        "kw": false
+       },
+       {
+        "node_id": "81d35a2b-eb95-4738-ab75-8bdd9ef78388",
+        "doc": "8005007",
+        "sim": 0.7366924849806891,
+        "kw": false
+       },
+       {
+        "node_id": "78f89558-7643-4739-adf9-d0440178ceef",
+        "doc": "15419873",
+        "sim": 0.6858282002046633,
+        "kw": false
+       },
+       {
+        "node_id": "4831b250-27cf-41e4-b3fb-2993b8fa048a",
+        "doc": "7820043",
+        "sim": 0.6749560472702726,
+        "kw": false
+       },
+       {
+        "node_id": "d3246c89-c321-42fe-a14c-469d5afc17f7",
+        "doc": "8005007",
+        "sim": 0.729874800901484,
+        "kw": false
+       },
+       {
+        "node_id": "26c9c5e8-3a34-45ca-8159-43acf163e76d",
+        "doc": "6182947",
+        "sim": 0.6797258234327505,
+        "kw": false
+       },
+       {
+        "node_id": "6946bce4-5131-484a-9189-a71c1b3f434b",
+        "doc": "9591368",
+        "sim": 0.7045828496966433,
+        "kw": false
+       }
+      ],
+      "n_ranked": 14,
+      "n_pass": {
+       "0.35": 14,
+       "0.40": 14,
+       "0.45": 14,
+       "0.50": 14,
+       "0.55": 14,
+       "0.60": 14,
+       "0.65": 14,
+       "0.70": 8
+      },
+      "empty": false,
+      "live_floor": {
+       "0.60": {
+        "empty": false,
+        "docs": [
+         "44366096",
+         "10627801",
+         "2566674"
+        ]
+       },
+       "0.50": {
+        "empty": false,
+        "docs": [
+         "44366096",
+         "10627801",
+         "2566674"
+        ]
+       }
+      }
+     }
+    },
+    "1221": {
+     "id": "1221",
+     "claim": "The genomic aberrations found in matasteses are very similar to those found in the primary tumor.",
+     "query": "Is it true that the genomic aberrations found in matasteses are very similar to those found in the primary tumor?",
+     "relevant": [
+      "19736671"
+     ],
+     "retrieval": {
+      "query": "Is it true that the genomic aberrations found in matasteses are very similar to those found in the primary tumor?",
+      "chunks": [
+       {
+        "rank": 1,
+        "node_id": "42f1e763-0224-45b7-9d4f-1fff14c80c8a",
+        "doc": "21479575",
+        "sim": 0.6813927952115907,
+        "kw": false,
+        "text": "21479575.\n\nFour hotspots of chromosomal aberrations were detected: full trisomy 11 (with a minimally recurrent gain in 11qE2), full trisomy 8, and deletions in chromosomes 10qB and 14qC-14qE. The most recurrent aberration in mouse PSCs, gain 11qE2, turned out to be fully syntenic to the common aberration 17q25 in human PSCs, while other recurrent aberrations were found to be species specific. Analysis of chromosomal aberrations in 74 samples of rhesus macaque PSCs revealed a gain in chromosome 16q, syntenic to the hotspot in human 17q. Importantly, these common aberrations jeopardize the interpretation of published comparisons of PSCs, which were unintentionally conducted between normal and aberrant cells. Therefore, this work emphasizes the need to carefully monitor genomic integrity of PSCs from all species, for their proper use in biomedical research."
+       },
+       {
+        "rank": 2,
+        "node_id": "170d1f8e-3ca2-4288-923d-54c11f66dc0a",
+        "doc": "42836872",
+        "sim": 0.6740162674296387,
+        "kw": true,
+        "text": "42836872.\n\nDiverse tumorigenic pathways in ovarian serous carcinoma.\n\nThis study was undertaken to analyze genetic alterations in 108 sporadic serous ovarian neoplasms to elucidate ovarian serous carcinogenesis. Our results demonstrate that K-ras mutations occur in approximately 50% of serous borderline tumors (SBTs), non-invasive micropapillary serous carcinomas (MPSCs), and invasive micropapillary serous carcinomas, which represent a morphological continuum of tumor progression. Moreover, progressive increase in the degree of allelic imbalance of chromosomes 1p, 5q, 8p, 18q, 22q, and Xp was observed comparing serous borderline tumors to noninvasive and invasive micropapillary serous carcinomas. In contrast, high-grade (conventional serous carcinoma) tumors contained wild-type K-ras in all 23 cases studied and a high frequency of allelic imbalance even in small (early) primary tumors similar to that found in advanced stage tumors. Based on these findings, we propose a dualistic model for ovarian serous carcinogenesis."
+       },
+       {
+        "rank": 3,
+        "node_id": "4f693d65-a438-41f7-ac93-bc59b0c15289",
+        "doc": "4489217",
+        "sim": 0.6769181300372569,
+        "kw": false,
+        "text": "4489217.\n\nIntratumor heterogeneity and branched evolution revealed by multiregion sequencing.\n\nBACKGROUND Intratumor heterogeneity may foster tumor evolution and adaptation and hinder personalized-medicine strategies that depend on results from single tumor-biopsy samples. METHODS To examine intratumor heterogeneity, we performed exome sequencing, chromosome aberration analysis, and ploidy profiling on multiple spatially separated samples obtained from primary renal carcinomas and associated metastatic sites. We characterized the consequences of intratumor heterogeneity using immunohistochemical analysis, mutation functional analysis, and profiling of messenger RNA expression. RESULTS Phylogenetic reconstruction revealed branched evolutionary tumor growth, with 63 to 69% of all somatic mutations not detectable across every tumor region. Intratumor heterogeneity was observed for a mutation within an autoinhibitory domain of the mammalian target of rapamycin (mTOR) kinase, correlating with S6 and 4EBP phosphorylation in vivo and constitutive activation of mTOR kinase activity in vitro."
+       }
+      ],
+      "candidates": [
+       {
+        "node_id": "42f1e763-0224-45b7-9d4f-1fff14c80c8a",
+        "doc": "21479575",
+        "sim": 0.6813927952115907,
+        "kw": false
+       },
+       {
+        "node_id": "170d1f8e-3ca2-4288-923d-54c11f66dc0a",
+        "doc": "42836872",
+        "sim": 0.6740162674296387,
+        "kw": true
+       },
+       {
+        "node_id": "4f693d65-a438-41f7-ac93-bc59b0c15289",
+        "doc": "4489217",
+        "sim": 0.6769181300372569,
+        "kw": false
+       },
+       {
+        "node_id": "7e69c7ff-6b95-4069-8470-6475a12ed7ef",
+        "doc": "4489217",
+        "sim": 0.6674880098143723,
+        "kw": false
+       },
+       {
+        "node_id": "ef7938eb-aeb2-4022-b011-7e9a073ab853",
+        "doc": "8385277",
+        "sim": 0.6670432842236024,
+        "kw": false
+       },
+       {
+        "node_id": "4b48f586-a265-49df-94b8-c68642707156",
+        "doc": "11359243",
+        "sim": 0.6795520515070961,
+        "kw": false
+       },
+       {
+        "node_id": "8be9bb60-69b8-4d2d-9bf4-e2e2f854faec",
+        "doc": "2360905",
+        "sim": 0.6716422347808614,
+        "kw": false
+       },
+       {
+        "node_id": "4f4766cc-7997-4c0e-9423-c453a115e7f1",
+        "doc": "9038803",
+        "sim": 0.6661805182382654,
+        "kw": false
+       },
+       {
+        "node_id": "6315ee0e-d828-4612-8229-681156f73d3f",
+        "doc": "31634628",
+        "sim": 0.6681782797473159,
+        "kw": false
+       },
+       {
+        "node_id": "79226967-c651-4e61-a5fd-78a24e6d9c2b",
+        "doc": "2494748",
+        "sim": 0.6806389105422158,
+        "kw": false
+       }
+      ],
+      "n_ranked": 16,
+      "n_pass": {
+       "0.35": 16,
+       "0.40": 16,
+       "0.45": 16,
+       "0.50": 16,
+       "0.55": 16,
+       "0.60": 16,
+       "0.65": 16,
+       "0.70": 5
+      },
+      "empty": false,
+      "live_floor": {
+       "0.60": {
+        "empty": false,
+        "docs": [
+         "21479575",
+         "42836872",
+         "4489217"
+        ]
+       },
+       "0.50": {
+        "empty": false,
+        "docs": [
+         "21479575",
+         "42836872",
+         "4489217"
+        ]
+       }
+      }
+     }
+    },
+    "386": {
+     "id": "386",
+     "claim": "Errors in peripheral IV drug administration are most common during bolus administration and multiple-step medicine preparations.",
+     "query": "Is it true that errors in peripheral IV drug administration are most common during bolus administration and multiple-step medicine preparations?",
+     "relevant": [
+      "16495649"
+     ],
+     "retrieval": {
+      "query": "Is it true that errors in peripheral IV drug administration are most common during bolus administration and multiple-step medicine preparations?",
+      "chunks": [
+       {
+        "rank": 1,
+        "node_id": "c7068fef-9055-4864-bf75-7ebbaf9ee189",
+        "doc": "42404093",
+        "sim": 0.6947129079882592,
+        "kw": false,
+        "text": "42404093.\n\nCONCLUSION Adverse drug events were common and often preventable; serious ADEs were more likely to be preventable. Most resulted from errors at the ordering stage, but many also occurred at the administration stage. Prevention strategies should target both stages of the drug delivery process."
+       },
+       {
+        "rank": 2,
+        "node_id": "e2c343c7-adeb-4d16-9feb-7fbb9e91215e",
+        "doc": "21260231",
+        "sim": 0.7159790393623647,
+        "kw": false,
+        "text": "21260231.\n\nValidity and reliability of observational methods for studying medication administration errors.\n\nThe validity and reliability of observational methods for studying medication administration errors (MAEs) were studied. Between January and June 1998, two pharmacists observed consecutive drug administration rounds by nurses on two wards in a U.K. hospital and recorded all MAEs identified. The observers intervened in cases of potentially harmful errors. MAE records were audited to determine the percentage of omitted doses for which a corresponding reason was documented for the observation periods and for nonobservation periods. Error rates for each drug administration round were analyzed according to whether they were for the nurse's first, second, third (and so on) observed round. Error rates were calculated before and after the first intervention with nurses for whom an intervention was made. Observer reliability was calculated by comparing the rates of errors identified by the two observers. There was no difference between the observation and nonobservation periods in the percentage of omitted doses for which a reason was documented, and there was no change in the error rate with repeated observations. There was no difference in error rates before and after the first intervention for each nurse."
+       },
+       {
+        "rank": 3,
+        "node_id": "99b5746e-df11-4fea-9b7f-0996f7c591da",
+        "doc": "34544514",
+        "sim": 0.6803860149896324,
+        "kw": false,
+        "text": "34544514.\n\nTransient renal insufficiency was less common in infants who received ibuprofen compared with indomethacin. High dose versus standard dose of iv ibuprofen, early versus expectant administration of iv ibuprofen, echocardiographically guided iv ibuprofen treatment vs. standard iv ibuprofen treatment and continuous infusion of ibuprofen vs. intermittent boluses of ibuprofen and long-term follow-up were studied in too few trials to draw any conclusions. AUTHORS' CONCLUSIONS Ibuprofen is as effective as indomethacin in closing a PDA and currently appears to be the drug of choice. Ibuprofen reduces the risk of NEC and transient renal insufficiency. Oro-gastric administration of ibuprofen appears as effective as iv administration. To make further recommendations, studies are needed to assess the effectiveness of high-dose versus standard-dose ibuprofen, early versus expectant administration of ibuprofen, echocardiographically guided versus standard iv ibuprofen, and continuous infusion versus intermittent boluses of ibuprofen. Studies are lacking evaluating the effect of ibuprofen on longer-term outcomes in infants with PDA."
+       }
+      ],
+      "candidates": [
+       {
+        "node_id": "c7068fef-9055-4864-bf75-7ebbaf9ee189",
+        "doc": "42404093",
+        "sim": 0.6947129079882592,
+        "kw": false
+       },
+       {
+        "node_id": "e2c343c7-adeb-4d16-9feb-7fbb9e91215e",
+        "doc": "21260231",
+        "sim": 0.7159790393623647,
+        "kw": false
+       },
+       {
+        "node_id": "99b5746e-df11-4fea-9b7f-0996f7c591da",
+        "doc": "34544514",
+        "sim": 0.6803860149896324,
+        "kw": false
+       },
+       {
+        "node_id": "c08042e7-e3fa-40d9-bd6e-c2667c779610",
+        "doc": "38799797",
+        "sim": 0.6809131790553438,
+        "kw": false
+       },
+       {
+        "node_id": "fba4c5fa-ae12-4a43-9d83-9cf5d7dc73ed",
+        "doc": "12258338",
+        "sim": 0.6721818886487375,
+        "kw": false
+       },
+       {
+        "node_id": "39dd957e-058f-4dc1-80b4-c474cc05ad57",
+        "doc": "38799797",
+        "sim": 0.6559596206179423,
+        "kw": false
+       },
+       {
+        "node_id": "898a4ebc-e270-49bc-8104-68225beebe47",
+        "doc": "12258338",
+        "sim": 0.6746344068987427,
+        "kw": false
+       },
+       {
+        "node_id": "c5490ea5-08ad-4f4c-bb0d-5851e0ac81eb",
+        "doc": "35301079",
+        "sim": 0.6539760924971848,
+        "kw": false
+       },
+       {
+        "node_id": "1df660dc-01a1-411d-ad1c-eafb7cf3e3a4",
+        "doc": "12258338",
+        "sim": 0.6593105991952123,
+        "kw": false
+       },
+       {
+        "node_id": "6ee29197-cb6a-4126-946c-8dedd951e7fe",
+        "doc": "35186640",
+        "sim": 0.6579141918204545,
+        "kw": false
+       }
+      ],
+      "n_ranked": 12,
+      "n_pass": {
+       "0.35": 12,
+       "0.40": 12,
+       "0.45": 12,
+       "0.50": 12,
+       "0.55": 12,
+       "0.60": 12,
+       "0.65": 12,
+       "0.70": 1
+      },
+      "empty": false,
+      "live_floor": {
+       "0.60": {
+        "empty": false,
+        "docs": [
+         "42404093",
+         "21260231",
+         "34544514"
+        ]
+       },
+       "0.50": {
+        "empty": false,
+        "docs": [
+         "42404093",
+         "21260231",
+         "34544514"
+        ]
+       }
+      }
+     }
+    },
+    "775": {
+     "id": "775",
+     "claim": "Mice defective for deoxyribonucleic acid (DNA) polymerase I (polI) reveal increased sensitivity to ionizing radiation (IR).",
+     "query": "Is it true that mice defective for deoxyribonucleic acid (DNA) polymerase I (polI) reveal increased sensitivity to ionizing radiation (IR)?",
+     "relevant": [
+      "32275758"
+     ],
+     "retrieval": {
+      "query": "Is it true that mice defective for deoxyribonucleic acid (DNA) polymerase I (polI) reveal increased sensitivity to ionizing radiation (IR)?",
+      "chunks": [
+       {
+        "rank": 1,
+        "node_id": "0c6d5f1e-440c-449a-b028-fff9604cf2dd",
+        "doc": "11569583",
+        "sim": 0.7831886514478611,
+        "kw": true,
+        "text": "11569583.\n\nDeregulated DNA polymerase \u03b2 strengthens ionizing radiation-induced nucleotidic and chromosomal instabilities\n\nDNA polymerase \u03b2 (Pol \u03b2) is an error-prone enzyme which has been found to be overexpressed in several human tumors. By using a couple of recombinant CHO cells differing only from the exogenous expression of Pol \u03b2, we showed here that cells overexpressing Pol \u03b2 are much more sensitive to IR treatments by increasing apoptosis. We also found that the surviving cells displayed an hypermutator phenotype which could be explained by different pathways involving Pol \u03b2, such as (i) an increased capacity to incorporate into DNA the mutagenic dGTP analog, 8-oxo-dGTP, one of the most abundant purine-derived nucleotides exposed to \u03b3-irradiation, (ii) the induction of IR-induced DNA breaks and (iii) accumulation of chromosome aberrations induced by radiation. Alteration of Pol \u03b2 expression in irradiated cells thus appears to strengthen both cell death and genetic changes associated with a malignant phenotype. These data provide new insights into the cellular response to radiations and the associated carcinogenic consequences."
+       },
+       {
+        "rank": 2,
+        "node_id": "91cee1f6-7ea2-43b3-be49-2962f3c22a86",
+        "doc": "31293581",
+        "sim": 0.7598418038966838,
+        "kw": true,
+        "text": "31293581.\n\nIonizing radiation-induced long-term expression of senescence markers in mice is independent of p53 and immune status.\n\nExposure to IR has been shown to induce the formation of senescence markers, a phenotype that coincides with lifelong delayed repair and regeneration of irradiated tissues. We hypothesized that IR-induced senescence markers could persist long-term in vivo, possibly contributing to the permanent reduction in tissue functionality. Here, we show that mouse tissues exposed to a sublethal dose of IR display persistent (up to 45 weeks, the maximum time analyzed) DNA damage foci and increased p16(INK4a) expression, two hallmarks of cellular senescence and aging. BrdU-labeling experiments revealed that IR-induced damaged cells are preferentially eliminated, at least partially, in a tissue-dependent manner. Unexpectedly, the accumulation of damaged cells was found to occur independent from the DNA damage response modulator p53, and from an intact immune system, as their levels were similar in wild-type and Rag2(-/-) gammaC(-/-) mice, the latter being deficient in T, B, and NK cells."
+       },
+       {
+        "rank": 3,
+        "node_id": "8c70a6aa-b60e-499e-af6c-9a64094fecc6",
+        "doc": "27635177",
+        "sim": 0.74562888209336,
+        "kw": false,
+        "text": "27635177.\n\nAssociation of DNA polymerase mu (pol mu) with Ku and ligase IV: role for pol mu in end-joining double-strand break repair.\n\nMammalian DNA polymerase mu (pol mu) is related to terminal deoxynucleotidyl transferase, but its biological role is not yet clear. We show here that after exposure of cells to ionizing radiation (IR), levels of pol mu protein increase. pol mu also forms discrete nuclear foci after IR, and these foci are largely coincident with IR-induced foci of gammaH2AX, a previously characterized marker of sites of DNA double-strand breaks. pol mu is thus part of the cellular response to DNA double-strand breaks. pol mu also associates in cell extracts with the nonhomologous end-joining repair factor Ku and requires both Ku and another end-joining factor, XRCC4-ligase IV, to form a stable complex on DNA in vitro. pol mu in turn facilitates both stable recruitment of XRCC4-ligase IV to Ku-bound DNA and ligase IV-dependent end joining."
+       }
+      ],
+      "candidates": [
+       {
+        "node_id": "0c6d5f1e-440c-449a-b028-fff9604cf2dd",
+        "doc": "11569583",
+        "sim": 0.7831886514478611,
+        "kw": true
+       },
+       {
+        "node_id": "91cee1f6-7ea2-43b3-be49-2962f3c22a86",
+        "doc": "31293581",
+        "sim": 0.7598418038966838,
+        "kw": true
+       },
+       {
+        "node_id": "8c70a6aa-b60e-499e-af6c-9a64094fecc6",
+        "doc": "27635177",
+        "sim": 0.74562888209336,
+        "kw": false
+       },
+       {
+        "node_id": "b807130a-5255-42a1-9ddf-a96e372ae4c1",
+        "doc": "43014661",
+        "sim": 0.7627209618253925,
+        "kw": false
+       },
+       {
+        "node_id": "5d9237a5-b2ab-45bb-88d2-13f32fffb4a7",
+        "doc": "40901687",
+        "sim": 0.7494279175107734,
+        "kw": false
+       },
+       {
+        "node_id": "73319c2b-69d7-4aef-a205-9c40e9443d1c",
+        "doc": "12552297",
+        "sim": 0.7189787285006141,
+        "kw": true
+       },
+       {
+        "node_id": "cd1b9670-e5d9-46e4-a7b7-9ae329a7051d",
+        "doc": "28441310",
+        "sim": 0.7244373577743323,
+        "kw": false
+       },
+       {
+        "node_id": "80adeed6-b68c-4821-8933-db626429f222",
+        "doc": "5572127",
+        "sim": 0.7063434374655325,
+        "kw": false
+       },
+       {
+        "node_id": "77346a72-689a-4436-8c36-a35d8cc771ba",
+        "doc": "39758684",
+        "sim": 0.7096339018695728,
+        "kw": false
+       },
+       {
+        "node_id": "0c95314e-954f-4212-86b9-461deb81de6f",
+        "doc": "10627801",
+        "sim": 0.7139974624310484,
+        "kw": false
+       }
+      ],
+      "n_ranked": 12,
+      "n_pass": {
+       "0.35": 12,
+       "0.40": 12,
+       "0.45": 12,
+       "0.50": 12,
+       "0.55": 12,
+       "0.60": 12,
+       "0.65": 12,
+       "0.70": 12
+      },
+      "empty": false,
+      "live_floor": {
+       "0.60": {
+        "empty": false,
+        "docs": [
+         "11569583",
+         "31293581",
+         "27635177"
+        ]
+       },
+       "0.50": {
+        "empty": false,
+        "docs": [
+         "11569583",
+         "31293581",
+         "27635177"
+        ]
+       }
+      }
+     }
+    },
+    "1279": {
+     "id": "1279",
+     "claim": "The treatment of cancer patients with co-IR blockade precipitates adverse autoimmune events.",
+     "query": "Is it true that the treatment of cancer patients with co-IR blockade precipitates adverse autoimmune events?",
+     "relevant": [
+      "11335781"
+     ],
+     "retrieval": {
+      "query": "Is it true that the treatment of cancer patients with co-IR blockade precipitates adverse autoimmune events?",
+      "chunks": [
+       {
+        "rank": 1,
+        "node_id": "5dfedc67-4e81-43f4-ae82-1d4e82669782",
+        "doc": "5132358",
+        "sim": 0.685463834086165,
+        "kw": false,
+        "text": "5132358.\n\nEight grade 3 or 4 adverse events were noted. The cytokine-release syndrome and B-cell aplasia developed in both patients. In one child, the cytokine-release syndrome was severe; cytokine blockade with etanercept and tocilizumab was effective in reversing the syndrome and did not prevent expansion of chimeric antigen receptor T cells or reduce antileukemic efficacy. Complete remission was observed in both patients and is ongoing in one patient at 11 months after treatment. The other patient had a relapse, with blast cells that no longer expressed CD19, approximately 2 months after treatment. Chimeric antigen receptor-modified T cells are capable of killing even aggressive, treatment-refractory acute leukemia cells in vivo. The emergence of tumor cells that no longer express the target indicates a need to target other molecules in addition to CD19 in some patients with ALL."
+       },
+       {
+        "rank": 2,
+        "node_id": "ad217a6d-330a-4a08-9d58-e30160961ceb",
+        "doc": "21009874",
+        "sim": 0.6781929093749547,
+        "kw": false,
+        "text": "21009874.\n\nOverall and cancer related mortality among patients with ocular inflammation treated with immunosuppressive drugs: retrospective cohort study.\n\nCONTEXT Whether immunosuppressive treatment adversely affects survival is unclear. OBJECTIVE To assess whether immunosuppressive drugs increase mortality. DESIGN Retrospective cohort study evaluating overall and cancer mortality in relation to immunosuppressive drug exposure among patients with ocular inflammatory diseases. Demographic, clinical, and treatment data derived from medical records, and mortality results from United States National Death Index linkage. The cohort's mortality risk was compared with US vital statistics using standardised mortality ratios. Overall and cancer mortality in relation to use or non-use of immunosuppressive drugs within the cohort was studied with survival analysis. SETTING Five tertiary ocular inflammation clinics. Patients 7957 US residents with non-infectious ocular inflammation, 2340 of whom received immunosuppressive drugs during follow up. Exposures Use of antimetabolites, T cell inhibitors, alkylating agents, and tumour necrosis factor inhibitors. MAIN OUTCOME MEASURES Overall mortality, cancer mortality."
+       },
+       {
+        "rank": 3,
+        "node_id": "c3a4285a-c2c0-43c3-a0f0-734fb0913f82",
+        "doc": "17934603",
+        "sim": 0.6879609980374355,
+        "kw": false,
+        "text": "17934603.\n\nFinally, we show that the pharmacodynamic changes due to CCR2 antagonism were apparent after chronic dosing in mouse experimental autoimmune encephalomyelitis, a model in which CCR2 blockade demonstrated a dramatic reduction in disease severity, manifest in a reduced accumulation of monocytes and other cells in the CNS. CONCLUSION CCR2 antagonism in vivo has tractable pharmacodynamic effects that can be used to align target engagement with biologic effects on disease activity."
+       }
+      ],
+      "candidates": [
+       {
+        "node_id": "5dfedc67-4e81-43f4-ae82-1d4e82669782",
+        "doc": "5132358",
+        "sim": 0.685463834086165,
+        "kw": false
+       },
+       {
+        "node_id": "ad217a6d-330a-4a08-9d58-e30160961ceb",
+        "doc": "21009874",
+        "sim": 0.6781929093749547,
+        "kw": false
+       },
+       {
+        "node_id": "c3a4285a-c2c0-43c3-a0f0-734fb0913f82",
+        "doc": "17934603",
+        "sim": 0.6879609980374355,
+        "kw": false
+       },
+       {
+        "node_id": "43465b78-6847-4dc1-85bd-2e830cd94468",
+        "doc": "4468861",
+        "sim": 0.710094685802992,
+        "kw": false
+       },
+       {
+        "node_id": "e9a8abdc-9196-4b00-8667-89ba15f69aeb",
+        "doc": "10162553",
+        "sim": 0.6737808964578378,
+        "kw": false
+       },
+       {
+        "node_id": "e7f5634c-f5fb-407f-ae81-27ec284bd96a",
+        "doc": "6334188",
+        "sim": 0.6633027490837472,
+        "kw": false
+       },
+       {
+        "node_id": "4bbe358c-b52d-46f6-9880-3d1b549cdc2d",
+        "doc": "17934603",
+        "sim": 0.6639624064869282,
+        "kw": false
+       },
+       {
+        "node_id": "8ff8dd26-7ba8-4dc3-9cc9-f9985b535a12",
+        "doc": "4468861",
+        "sim": 0.6754260453522485,
+        "kw": false
+       },
+       {
+        "node_id": "50b0e82a-3c6a-4e87-ac3a-181f0ac12b84",
+        "doc": "12705056",
+        "sim": 0.6623570397034114,
+        "kw": false
+       },
+       {
+        "node_id": "7c0bef31-80b7-409c-a34b-ec6c04cad88b",
+        "doc": "5500086",
+        "sim": 0.673461485090229,
+        "kw": false
+       }
+      ],
+      "n_ranked": 12,
+      "n_pass": {
+       "0.35": 12,
+       "0.40": 12,
+       "0.45": 12,
+       "0.50": 12,
+       "0.55": 12,
+       "0.60": 12,
+       "0.65": 12,
+       "0.70": 1
+      },
+      "empty": false,
+      "live_floor": {
+       "0.60": {
+        "empty": false,
+        "docs": [
+         "5132358",
+         "21009874",
+         "17934603"
+        ]
+       },
+       "0.50": {
+        "empty": false,
+        "docs": [
+         "5132358",
+         "21009874",
+         "17934603"
+        ]
+       }
+      }
+     }
+    },
+    "859": {
+     "id": "859",
+     "claim": "Normal expression of RUNX1 has tumor-promoting effects.",
+     "query": "Is it true that normal expression of RUNX1 has tumor-promoting effects?",
+     "relevant": [
+      "1982286"
+     ],
+     "retrieval": {
+      "query": "Is it true that normal expression of RUNX1 has tumor-promoting effects?",
+      "chunks": [
+       {
+        "rank": 1,
+        "node_id": "246d64f1-d602-4be4-a09e-2eea57edc8f3",
+        "doc": "22049489",
+        "sim": 0.7199806621257426,
+        "kw": true,
+        "text": "22049489.\n\nThe long non-coding RNA H19-derived miR-675 modulates human gastric cancer cell proliferation by targeting tumor suppressor RUNX1.\n\nThe lncRNA H19 has been recently shown to be upregulated and play important roles in gastric cancer tumorigenesis. However, the precise molecular mechanism of H19 and its mature product miR-675 in the carcinogenesis of gastric cancer remains unclear. In this study, we found that miR-675 was positively expressed with H19 and was a pivotal mediator in H19-induced gastric cancer cell growth promotion. Subsequently, the tumor suppressor Runt Domain Transcription Factor1 (RUNX1) was confirmed to be a direct target of miR-675 using a luciferase reporter assay and Western blotting analyses. A series of rescue assays indicated that RUNX1 mediated H19/miR-67-induced gastric cancer cell phenotypic changes. Moreover, the inverse relationship between the expression of RUNX1 and H19/miR-675 was also revealed in gastric cancer tissues and gastric cancer cell lines."
+       },
+       {
+        "rank": 2,
+        "node_id": "af425fae-1255-42e1-ac70-fd1272a2a4e3",
+        "doc": "12315072",
+        "sim": 0.7073277281657373,
+        "kw": false,
+        "text": "12315072.\n\nEarly chromatin unfolding by RUNX1: a molecular explanation for differential requirements during specification versus maintenance of the hematopoietic gene expression program.\n\nAt the cellular level, development progresses through successive regulatory states, each characterized by their specific gene expression profile. However, the molecular mechanisms regulating first the priming and then maintenance of gene expression within one developmental pathway are essentially unknown. The hematopoietic system represents a powerful experimental model to address these questions and here we have focused on a regulatory circuit playing a central role in myelopoiesis: the transcription factor PU.1, its target gene colony-stimulating-factor 1 receptor (Csf1r), and key upstream regulators such as RUNX1. We find that during ontogeny, chromatin unfolding precedes the establishment of active histone marks and the formation of stable transcription factor complexes at the Pu.1 locus and we show that chromatin remodeling is mediated by the transient binding of RUNX1 to Pu.1 cis-elements. By contrast, chromatin reorganization of Csf1r requires prior expression of PU.1 together with RUNX1 binding."
+       },
+       {
+        "rank": 3,
+        "node_id": "211dd969-3997-4c36-9839-0320b1ea010e",
+        "doc": "12315072",
+        "sim": 0.6951848318204339,
+        "kw": false,
+        "text": "12315072.\n\nBy contrast, chromatin reorganization of Csf1r requires prior expression of PU.1 together with RUNX1 binding. Once the full hematopoietic program is established, stable transcription factor complexes and active chromatin can be maintained without RUNX1. Our experiments therefore demonstrate how individual transcription factors function in a differentiation stage-specific manner to differentially affect the initiation versus maintenance of a developmental program."
+       }
+      ],
+      "candidates": [
+       {
+        "node_id": "246d64f1-d602-4be4-a09e-2eea57edc8f3",
+        "doc": "22049489",
+        "sim": 0.7199806621257426,
+        "kw": true
+       },
+       {
+        "node_id": "af425fae-1255-42e1-ac70-fd1272a2a4e3",
+        "doc": "12315072",
+        "sim": 0.7073277281657373,
+        "kw": false
+       },
+       {
+        "node_id": "211dd969-3997-4c36-9839-0320b1ea010e",
+        "doc": "12315072",
+        "sim": 0.6951848318204339,
+        "kw": false
+       },
+       {
+        "node_id": "0e3f1cf3-21c3-4c68-b3b3-e8871d2bce17",
+        "doc": "243694",
+        "sim": 0.6404750386580409,
+        "kw": false
+       },
+       {
+        "node_id": "c31a8df7-3487-4020-bed7-6e4c590d164f",
+        "doc": "13048272",
+        "sim": 0.6675236190644256,
+        "kw": false
+       },
+       {
+        "node_id": "e6dc4db5-c3b1-43fd-9f02-9b37f060d491",
+        "doc": "22049489",
+        "sim": 0.7046302625481592,
+        "kw": false
+       },
+       {
+        "node_id": "f03d2a56-62f8-411e-83e2-d7c536e9089b",
+        "doc": "23830488",
+        "sim": 0.6329919199058102,
+        "kw": false
+       },
+       {
+        "node_id": "b2f2d48b-967b-4a1b-9569-7d29970da2c1",
+        "doc": "23830488",
+        "sim": 0.6549852425354846,
+        "kw": false
+       },
+       {
+        "node_id": "bf2ca834-2c4d-43b0-b72f-678212388f0a",
+        "doc": "13007205",
+        "sim": 0.0,
+        "kw": true
+       },
+       {
+        "node_id": "c209c2d9-f59e-40c5-80bf-626d7356a203",
+        "doc": "15832146",
+        "sim": 0.0,
+        "kw": true
+       }
+      ],
+      "n_ranked": 41,
+      "n_pass": {
+       "0.35": 41,
+       "0.40": 41,
+       "0.45": 41,
+       "0.50": 41,
+       "0.55": 41,
+       "0.60": 41,
+       "0.65": 36,
+       "0.70": 32
+      },
+      "empty": false,
+      "live_floor": {
+       "0.60": {
+        "empty": false,
+        "docs": [
+         "22049489",
+         "12315072",
+         "12315072"
+        ]
+       },
+       "0.50": {
+        "empty": false,
+        "docs": [
+         "22049489",
+         "12315072",
+         "12315072"
+        ]
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "generated": "2026-12-05 13:38",
+ "emulation_check": {
+  "test": {
+   "0.60": {
+    "n": 8,
+    "agree_empty_decision": 8,
+    "emulated_empty": 0,
+    "live_empty": 0,
+    "docs_agree": 6,
+    "docs_compared": 8
+   },
+   "0.50": {
+    "n": 8,
+    "agree_empty_decision": 8,
+    "emulated_empty": 0,
+    "live_empty": 0,
+    "docs_agree": 6,
+    "docs_compared": 8
+   }
+  }
+ },
+ "removed_judged": {
+  "count": 283,
+  "ids": [
+   "10071552",
+   "10165258",
+   "10300888",
+   "1049501",
+   "10536636",
+   "10582939",
+   "10648422",
+   "10697096",
+   "1084345",
+   "10874408",
+   "10984005",
+   "10991183",
+   "11041152",
+   "11172205",
+   "1122279",
+   "11254556",
+   "11335781",
+   "11369420",
+   "11419230",
+   "1148122",
+   "11603066",
+   "11614737",
+   "11705328",
+   "11718220",
+   "1180972",
+   "11886686",
+   "11899391",
+   "12009265",
+   "1215116",
+   "123859",
+   "12428814",
+   "12471115",
+   "12486491",
+   "12580014",
+   "12631697",
+   "12640810",
+   "12670680",
+   "12779444",
+   "12789595",
+   "12804937",
+   "12827098",
+   "12885341",
+   "12956194",
+   "12991445",
+   "13071728",
+   "13230773",
+   "13282296",
+   "13519661",
+   "13619127",
+   "13625993",
+   "13639330",
+   "13734012",
+   "13768432",
+   "13770184",
+   "13777138",
+   "13843341",
+   "13900610",
+   "13905670",
+   "13906581",
+   "13923140",
+   "13940200",
+   "13980338",
+   "14079881",
+   "14241418",
+   "14376683",
+   "14407673",
+   "14437255",
+   "14637235",
+   "1469751",
+   "1471041",
+   "14717500",
+   "14767844",
+   "14803797",
+   "14819804",
+   "14924526",
+   "15305881",
+   "15319019",
+   "15476777",
+   "15482274",
+   "15663829",
+   "1568684",
+   "15928989",
+   "16056514",
+   "1606628",
+   "16256507",
+   "16280642",
+   "16284655",
+   "16322674",
+   "1642727",
+   "16472469",
+   "16495649",
+   "16626264",
+   "16737210",
+   "16760369",
+   "16787954",
+   "16927286",
+   "16966326",
+   "16999023",
+   "17000834",
+   "17077004",
+   "17081238",
+   "17450673",
+   "17587795",
+   "17628888",
+   "17717391",
+   "17741440",
+   "17755060",
+   "17930286",
+   "17934082",
+   "17997584",
+   "1805641",
+   "18174210",
+   "18340282",
+   "1834762",
+   "18399038",
+   "18421962",
+   "18678095",
+   "18750453",
+   "18810195",
+   "18855191",
+   "18872233",
+   "18909530",
+   "1897324",
+   "19005293",
+   "19307912",
+   "195689316",
+   "19675911",
+   "19736671",
+   "19799455",
+   "1982286",
+   "2014909",
+   "20231138",
+   "20310709",
+   "20381484",
+   "20532591",
+   "20888849",
+   "2095573",
+   "2119889",
+   "21366394",
+   "21598000",
+   "2177022",
+   "22038539",
+   "22180793",
+   "2251426",
+   "22543403",
+   "23349986",
+   "23460562",
+   "23557241",
+   "2356950",
+   "23649163",
+   "23895668",
+   "24088502",
+   "24142891",
+   "24221369",
+   "2425364",
+   "24294572",
+   "24338780",
+   "24341590",
+   "24512064",
+   "25007443",
+   "25254425",
+   "25649714",
+   "2565138",
+   "25742130",
+   "26016929",
+   "26851674",
+   "27123743",
+   "27393799",
+   "27731651",
+   "27768226",
+   "27873158",
+   "27910499",
+   "2831620",
+   "28617573",
+   "28937856",
+   "29025270",
+   "29564505",
+   "2988714",
+   "30303335",
+   "306006",
+   "30655442",
+   "3067015",
+   "30774694",
+   "31141365",
+   "31272411",
+   "31554917",
+   "31715818",
+   "3203590",
+   "32159283",
+   "32275758",
+   "3315558",
+   "33370",
+   "33387953",
+   "33499189",
+   "33872649",
+   "3441524",
+   "3475317",
+   "34873974",
+   "3553087",
+   "36355784",
+   "36444198",
+   "36606083",
+   "37480103",
+   "37549932",
+   "38485364",
+   "38587347",
+   "3863543",
+   "3898784",
+   "39281140",
+   "39368721",
+   "39381118",
+   "40096222",
+   "40632104",
+   "4347374",
+   "4350400",
+   "4381486",
+   "4387784",
+   "4388470",
+   "4406819",
+   "4414547",
+   "44172171",
+   "4423559",
+   "4427392",
+   "4456756",
+   "45638119",
+   "464511",
+   "46695481",
+   "4687948",
+   "4709641",
+   "4883040",
+   "4942718",
+   "49556906",
+   "4961038",
+   "5152028",
+   "52873726",
+   "5289038",
+   "5304891",
+   "5373138",
+   "5476778",
+   "5483793",
+   "5531479",
+   "56893404",
+   "5884524",
+   "5912283",
+   "5953485",
+   "5956380",
+   "6076903",
+   "6157837",
+   "6173523",
+   "6277638",
+   "6309659",
+   "6372244",
+   "6421792",
+   "6828370",
+   "6923961",
+   "6955746",
+   "6969753",
+   "7370282",
+   "7521113",
+   "7662206",
+   "7662395",
+   "7873737",
+   "791050",
+   "7975937",
+   "8290953",
+   "8426046",
+   "8460275",
+   "8551160",
+   "8646760",
+   "8764879",
+   "8774475",
+   "8780599",
+   "8997410",
+   "9283422",
+   "9433958",
+   "9559146",
+   "9638032",
+   "9650982",
+   "970012",
+   "9745001",
+   "9764256",
+   "9767444",
+   "9955779"
+  ],
+  "corpus_docs": 4900
+ }
+}

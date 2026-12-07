@@ -1,0 +1,23 @@
+{
+ "experiment": "judge-near",
+ "sweep": "sweep-nfcorpus-nomic-embed-text-latest-round4-refill.json",
+ "dataset": "nfcorpus",
+ "model": "gemma3:4b",
+ "config": "refill_hybrid_no_floor",
+ "top_docs": 5,
+ "word_budget": 300,
+ "temperature": 0,
+ "seed": 0,
+ "num_predict": 16,
+ "num_ctx": 4096,
+ "think": null,
+ "prompt": "You will see numbered passages and then a query (a question or a claim).\n\nPassages:\n{passages}\n\nQuery: {query}\n\nUsing only the passages, can the query be answered, or the claim be supported or refuted? Answer Yes only if a passage states the needed information; a passage on a related topic that does not state it does not count. Answer with one word: Yes or No.",
+ "groups": [
+  "near_topic",
+  "validation"
+ ],
+ "validation": {
+  "n": 100,
+  "seed": 13
+ }
+}

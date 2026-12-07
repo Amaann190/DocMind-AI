@@ -1,0 +1,5 @@
+2026-12-05 17:49:27 START stock-sweep-scifact-nomic [1/2] sweep --dataset scifact --embedder nomic --endpoint http://localhost:11435 --out {out}
+2026-12-05 17:58:34 END   stock-sweep-scifact-nomic ok in 9.1 min -> stock-sweep-scifact-nomic-embed-text-latest.json
+2026-12-05 17:58:38 START stock-pilot [2/2] pilot --models llama3:latest,qwen2.5:7b,llama3.2:3b,qwen2.5:1.5b,llama3.2:1b --endpoint http://localhost:11435 --out {out}
+2026-12-05 18:16:33 END   stock-pilot ok in 17.9 min -> stock-pilot.json
+2026-12-05 18:16:33 DONE  2 ran, 0 skipped, 0 failed
